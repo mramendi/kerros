@@ -7,3 +7,6 @@ __pycache__/
 # Regenerable large artifacts of demo/test projects (the log is the truth).
 projects/*/checkpoints/
 projects/*/review/
+
+# fox reference photo: kept local only (6.8 MB; CC BY-SA 4.0, attributed by URL in the project README)
+projects/fox/reference/
