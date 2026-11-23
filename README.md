@@ -20,11 +20,14 @@ the loop protocol an agent follows at the canvas.
 ## Quickstart
 
 Python **3.13** is required (the box's default `python3` is 3.9 and has no
-OpenCV). The venv is local and not committed.
+OpenCV). The venv is local and not committed. Dependencies are in
+[`requirements.txt`](requirements.txt) (proven pins; `pyproject.toml` carries
+the loose ranges) — **install them before first use**:
 
 ```bash
 cd kerros
 python3.13 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 .venv/bin/pip install -e .
 .venv/bin/paint --version
 ```
@@ -51,6 +54,95 @@ paint --project projects/my_painting review --full                 # check image
 Every command accepts `--json` and emits
 `{"ok", "command", "data", "warnings", "errors"}`. Exit codes: `0` ok,
 `1` usage, `2` audit/verify/accept failure, `3` manifest/IO error.
+
+## Using kerros end to end (agent guide)
+
+You (an agent) are starting a painting in a fresh context. This section is
+the map; [`CLAUDE.md`](CLAUDE.md) is the **canonical loop protocol** — read
+it before batch 000 and follow it at the canvas; the pitfalls below are
+cross-referenced, not duplicated. [`projects/demo_smoke/`](projects/demo_smoke)
+is the worked example; `projects/fox/` is a full real session (11 batches,
+3 undos, with per-stage images and a project README).
+
+### 1. Set up the session
+
+1. **Study the reference first.** Get the subject's proportions from a real
+   image, not from memory (the kettu author's own recorded lesson). Put the
+   reference file in `projects/<name>/reference/` and **keep it out of git**
+   unless its license allows redistribution — attribute it by URL in the
+   project README either way.
+2. `paint init projects/<name>`, then write the project's **`geometry.py`** —
+   the name is forced: the audit allowlists exactly `kerros.api`,
+   `kerros.geometry`, project-local `geometry`, `math`, `numpy` (a
+   `masks.py` will be rejected). Transcribe the subject as named ellipse /
+   path masks with proportion notes from the reference, plus a `reach(mask)`
+   helper (`kerros.geometry.distance_field`).
+3. Plan the **layer list and stage order** before batch 000 (CLAUDE.md §3):
+   e.g. `underdrawing → snow/ground → body → socks → fur → face → sparkle →
+   light`. One intent per batch; the log order is the physical stacking.
+
+### 2. Geometry pitfalls (bit us on the fox; cheap to avoid)
+
+- Float masks are arrays, not bools: **combine with `np.maximum`**, never
+  `|` (TypeError at exec time).
+- `api.thick_path_poly` returns polygon **points**; rasterize with
+  `api.poly_mask(...)` before using as a mask.
+- Once a batch is accepted, the geometry entries it references are **frozen
+  in place** — later batches add NEW entries and never move, blur, or
+  re-position used ones (that would desync replay from checkpoints).
+
+### 3. Work the loop (see CLAUDE.md §1)
+
+`batch new` → write `commands(ctx)` → `accept` → **read the review PNGs** →
+continue / undo / toggle. Batch-level mechanics and the full pitfall list
+live in CLAUDE.md — including the reach-field rule (distance field in
+pixels, not a 0..1 mask) and the seeds rule (**literal integers only;
+`hash()` is process-randomized and `verify` will catch it as a mismatch**).
+
+Additional hard-won mechanics:
+
+- Read the **actual signature in `kerros/api.py`** before using a call you
+  haven't used this session (e.g. `hatch`'s `density` is a per-pixel array
+  field or `None` — a scalar float crashes inside the engine).
+- `paint batch new <slug>` **overwrites** `batches/NNN_<slug>.py` if it
+  already exists — never re-run it to "regenerate" a draft you are editing.
+- Batch exec errors are reported one-line (traceback suppressed): reproduce
+  by constructing a real `Ctx` and calling the batch's `commands(ctx)` under
+  `runpy` with the injected globals (`api`, `np`, `ctx`) — or read
+  `kerros/session.py`'s exec path first.
+- Review images are full-canvas (~2400 px, up to ~3 MB each). **Read only a
+  few per turn** and end the turn after big reads — providers cap request
+  size (base64 images ride in every request until context folds them), and
+  a 413/content-filter failure mid-painting is almost always payload, not
+  censorship (see the box incident notes).
+
+### 4. Finish honestly
+
+- `paint verify` at milestones and at the end: **OK = every checkpoint
+  reproduced bit-exactly**; MISMATCH = a batch is nondeterministic (usually
+  a non-literal seed) — fix and rebuild (below), never shrug.
+- Give the human the intermediaries they asked for: per-stage PNGs come
+  from checkpoints (`stages/NNN.png` via `cv2.imwrite` of the loaded
+  `.npy`, clipped to 0..1); the look-decide record is `review/`.
+- Write the **project README**: batch table (what / layer / what the review
+  showed and the decision), reference attribution, traps hit.
+- **The post-mortem is part of the method.** Before any second version in a
+  fresh context, study v1 against the reference and write down: what was
+  wrong (with `geometry.py` line receipts), what the reference actually
+  shows, and the construction plan that fixes it. A human painter does this
+  between versions subconsciously; an agent must write it down or the next
+  context repaints the same mistakes. (Fox v1's study lives in the box's
+  agent-memory `notes/drawing-fox.md`.)
+
+### 5. Rebuilding after a determinism fix
+
+Accepted checkpoints are derived state. After fixing a batch's seeds (or
+any content fix that can't go on top): preserve the session record
+(`review/` → `review_session/`, stage gallery → `stages_session/`,
+`batches/_undone/` stays), delete `checkpoints/` + `manifest.json`,
+`paint init` a fresh project dir, copy in `geometry.py` + `batches/` +
+preserved records, re-accept every batch in order, `paint verify` → OK,
+then swap directories. Bit-exactness beats patching history.
 
 ## How determinism is kept
 
