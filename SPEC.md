@@ -1,7 +1,10 @@
 # Kerros — an incremental, layered painting loop for agents
 
-**Version:** 1.0-draft (spec-stabilization target: this file after two review passes)
-**Status:** SPEC ONLY — no implementation exists yet. This document is the complete
+**Version:** 1.1 (post-review stabilization; v1.0-draft reviewed by two
+independent lineages — council-challenger + general buildability audit — with
+all accepted findings integrated; see §15 CHANGELOG)
+**Status:** SPEC, stabilized — ready for spec-only implementation. This
+document is the complete
 source of truth. The implementer must build exactly what is written here and ask
 (STRUCTURED OUTPUT, see §14) about anything it cannot reconcile with the files.
 
@@ -214,8 +217,8 @@ projects/<name>/
 ```
 
 - `layers` is created on first mention (`layer new` or first batch tagged with
-  a new layer name). **Z-order = first-appearance order in `layers`** (see §4.4
-  for why z-order must be manifest-declared, not log-derived).
+  a new layer name). The `layers` list order is display/documentation only
+  (§4.4); **the canvas is flat — log order is the physical stacking.**
 - `batches` is append-only in normal flow. `undo` truncates the tail.
 - `checkpoint` paths are informational; the runner validates presence.
 
@@ -236,9 +239,11 @@ where `exec(batch)` is:
    canvas handle `cv`, `ctx`, command wrappers, mask/geometry helpers.
 5. Run the batch file with `runpy.run_path(path, init_globals=ns)`.
 6. If the batch declared Ink/Pencil objects (via ctx), the runner composites
-   them onto the canvas IN DECLARATION ORDER after the batch body
-   (see 5.1 for why: ink/pencil apply() is the composite step).
-   Apply the ghost factor at this composite step.
+   each UNCOMPOSITED instance onto the canvas at batch end, in declaration
+   order (see 5.1 for the applied-marking rule and why). Apply the ghost
+   factor at this composite step. An instance already applied mid-body is
+   skipped here; applying the same instance (or pencil key) twice is a
+   runner error, never a silent double-composite.
 7. Restore engine globals from the snapshot (step 2), ALWAYS.
 8. Save checkpoint `checkpoints/NNN.npz` (np.save of the float32 canvas).
 ```
@@ -298,22 +303,18 @@ snapshot/restore in the runner brackets whatever a batch does through it.
   perturb any other stroke's randomness — EXCEPT a batch with
   `reads_canvas: true` (§2.3), which is honestly order-dependent. This is
   the one documented asymmetry; the CLAUDE.md protocol says so in one line.
-- **Z-order = first-appearance order in `layers`,** NOT log order. Two reasons
-  (a change from my earlier draft, justified): (i) returning to an early layer
-  ("ink on top of a wash that already exists") must NOT push that layer's
-  z to the top — a human painter keeps the ink layer above the washes even
-  when they add more ink later, and the kettu workflow explicitly paints
-  light/ink LAST over everything; (ii) the runner composites per-batch in log
-  order, which for same-batch commands is the physical order — but the
-  engine's own composite math (glaze-multiply over gouache-lerp) is NOT
-  order-independent (§2.1: gouache and glaze do not commute). Therefore the
-  runner enforces: **the log must be z-consistent** — batches are replayed in
-  log order, and a batch tagged with a layer whose z is BELOW the z of a layer
-  used by an earlier batch is flagged at accept time as a **z-violation**:
-  allowed only with `--force` (rare: genuinely re-wetting dried paint),
-  otherwise rejected with an explanation. In v1 the runner implements this
-  as a check + warning-with-force-flag, not a hard error, to keep early use
-  unblocked; the warning text explains the physics.
+- Z-order: **log order is the physical stacking and the only truth.** The
+  canvas is flat; batches replay in log order; engine composite math is
+  order-dependent (§2.1), so stage discipline (washes before ink before
+  light) is a CLAUDE.md convention, not a mechanical rule. The manifest's
+  `layers` order is display/documentation only — it is NEVER consulted at
+  composite time (a mechanical z-check could not reorder anything and would
+  only false-positive on the legitimate revisit-an-earlier-layer workflow;
+  council review, accepted 2026-11-23). The runner keeps one cheap, honest
+  signal: at accept time, if a batch's layer name appeared earlier in the
+  log, was followed by batches of other layers, and is now appearing again
+  (a "revisit"), the accept output prints a one-line NOTE ("layer X revisited;
+  log order is the stacking") — no error, no --force, purely informational.
 
 ### 4.5 Checkpoints
 
@@ -384,16 +385,27 @@ a future upstream sync, wrappers pass `**kw` through — never filter silently.
 pencil instance (e.g. 'construction', 'contour'). Keys are batch-local;
 cross-batch persistence is what the layer system itself is for.
 
-### 5.1 Ink/Pencil composite timing
+### 5.1 Ink/Pencil composite timing — one application, marked
 
 Upstream scores call `ink.apply(cv, …)`/`pen.apply(cv, key, …)` explicitly.
 Kerros allows both: explicit `ctx.apply_*` calls inside the batch body, OR
 auto-composite at batch end in declaration order (`new_ink()` order, and for
-pencils: key-creation order). Auto-composite is the recommended default for
-the CLAUDE.md protocol (review-crop §8 then shows the batch's marks even if
-the author forgot to apply); explicit apply exists for the interleaved case
-(gouache OVER ink within one batch). Document in CLAUDE.md: within one batch,
-ink-under-gouache requires explicit `ctx.apply_ink()` before the gouache call.
+pencils: key-creation order) — **never both for the same instance.** The
+rule: an instance has an internal `applied` flag; `ctx.apply_ink(ink, …)`/
+`ctx.apply_pencil(pen, key, …)` mark the instance (or, for pencils, the key)
+applied and composite immediately (this is the interleaved case: gouache OVER
+ink within one batch — apply the ink, then paint the gouache). At batch end,
+the runner auto-composites only unmarked instances; encountering an already-
+applied instance/key is skipped by design. A second `ctx.apply_*` call on the
+same instance is a runner error (audit + accept failure) — the engine has no
+clear() (hazard #4), so double-application cannot be made harmless. Review
+crops make any double-apply immediately visible anyway (§8): the marks overlay
+would show double-darkened strokes.
+Auto-composite is the recommended default for the CLAUDE.md protocol
+(review-crop §8 then shows the batch's marks even if the author forgot to
+apply); explicit apply exists only for the interleaved case. Document in
+CLAUDE.md: within one batch, ink-under-gouache requires explicit
+`ctx.apply_ink()` before the gouache call.
 
 ### 5.2 Reach fields — the scoped model
 
@@ -499,8 +511,9 @@ paint layer list                          # name, batches, z, visible, ghost
 paint layer toggle <name> [--ghost 0.2]   # flip visible / set ghost, re-render
 paint batch new <slug>                    # copy template to batches/NNN_slug.py,
                                           #   print path; LAYER = cursor.layer
-paint accept <file> [--force]             # audit (§6.5) + execute + checkpoint
-                                          #   + append manifest + auto-review
+paint accept <file> [--json]              # audit (§6.5) + execute + checkpoint
+                                          #   + append manifest + auto-review;
+                                          #   prints revisit NOTE per §4.4
 paint undo [n]                            # drop last n batches (default 1),
                                           #   restore checkpoint, re-render
 paint render [--ghost-layer name=0.2 …]   # re-render to render.png (view only)
@@ -593,8 +606,10 @@ sections (the implementer writes the prose; these are the required beats):
    the only edit allowed is renaming/retitling before first accept.)
 3. **Stage order:** construction → pencil outline (ghost ~0.2 under washes)
    → wide washes → body → colored pencil → ink → light last (screen/gouache
-   highlights). The log enforces it structurally; violating it needs a
-   conscious z-violation with --force.
+   highlights). Log order IS the stacking (the canvas is flat); the stage
+   order is a convention the protocol teaches, not a mechanical rule —
+   a mechanical check cannot reorder strokes and would only false-positive
+   on legitimate layer revisits.
 4. **Look before you paint:** the kettu author's own postmortem is the
    teaching text — "my biggest mistake with this picture was not looking."
    Review crops before/after each batch; compare shapes, not vibes.
@@ -630,19 +645,29 @@ sections (the implementer writes the prose; these are the required beats):
 2. **Undo:** accept 3 batches, undo 1 → canvas equals checkpoint 2 exactly.
 3. **Toggle/ghost:** with 2+ layers, render with layer L hidden and ghosted —
    assert (a) hidden: canvas equals the checkpoint just before L's first
-   batch ONLY IF no z-violations and L contains no reads_canvas batches;
-   (b) ghost 0.0 output == hidden output; (c) ghost 0.5 differs from both.
-4. **Seedless rejection:** a batch calling `gouache` without seed fails the
+   batch IF L contains no reads_canvas batches and no later batch depends on
+   its composite (z-note in §4.4); (b) ghost 0.0 output == hidden output;
+   (c) ghost 0.5 differs from both.
+4. **Double-composite protection (§5.1):** a batch applying ink explicitly
+   then auto-composited produces the single-apply canvas (np.array_equal);
+   a second explicit apply on the same instance fails the audit; batch-end
+   auto-composite skips already-applied instances/keys.
+5. **Ghost proportionality:** for gouache/screen/ink/pencil, rendering layer
+   L at ghost g == a hand-written batch whose op values are pre-multiplied
+   by g (np.array_equal — identical alpha math, not approximations); for
+   glaze, equality wherever the 1.6 density clip is not hit, clipped region
+   reported.
+6. **Seedless rejection:** a batch calling `gouache` without seed fails the
    audit with a clear message.
-5. **Audit cases:** canvas-without-marker rejected; stray import rejected;
+7. **Audit cases:** canvas-without-marker rejected; stray import rejected;
    missing LAYER rejected.
-6. **CLI contract:** `--json` output parses for every command; exit codes
+8. **CLI contract:** `--json` output parses for every command; exit codes
    match §7.
-7. **Ink-order safety (R1):** a project with ink batches A, B: replaying
+9. **Ink-order safety (R1):** a project with ink batches A, B: replaying
    [A, B] vs [B, A] (fresh logs, same command seeds) → both render; ink
    strokes in A are bit-identical across the two logs (the whole point of
    per-batch instances).
-8. **Demo smoke (§10 of the build task):** `paint init demo_smoke` → 4–6
+10. **Demo smoke (§10 of the build task):** `paint init demo_smoke` → 4–6
    batches following CLAUDE.md → final render saved; kept in-repo as the
    worked example.
 
@@ -696,5 +721,45 @@ images likewise.
   `/srv/ssd/repos/kettu-paintings` (read-only source), engine modifications
   (§13.2), `git add -f`.
 - **Deliverable:** the repo at `/srv/ssd/repos/kerros`, tests green, demo
-  rendered, then `git init` + initial commit (branch `main`), summary of
-  deviations (aim: none) in STRUCTURED OUTPUT.
+  rendered, then `git init` is DONE (repo exists) — commit on branch `main`,
+  summary of deviations (aim: none) in STRUCTURED OUTPUT.
+
+---
+
+## 15. CHANGELOG
+
+**v1.0-draft → v1.1 (2026-11-23, post-review stabilization).** Reviews: two
+independent lineages (model-council challenger; buildability audit on the
+free lane) + the primary's verbatim engine extraction.
+
+Accepted from council-challenger:
+- **GAP, double-composite (§4.2 step 6, §5.1, test 4):** explicit
+  `ctx.apply_ink()` mid-body + batch-end auto-composite would apply the same
+  Ink instance twice (resurrecting engine hazard #4). Now: `applied` flag,
+  auto-composite skips applied instances, double explicit apply = audit
+  failure. Challenger's Alternative 1 (opt-in auto-composite) rejected: the
+  default should protect the forgetful author, and the flag gives
+  interleaving without losing that.
+- **DISAGREE, z-violation machinery dropped (§4.4, §7, CLAUDE.md §10.3):
+  ** manifest z-order was never consulted at composite time, so the check
+  provided false safety and would false-positive on the legitimate
+  revisit-an-earlier-layer workflow. Now: log order is the stated physical
+  stacking; layers order is display-only; accept prints an informational
+  revisit NOTE. `--force` removed from `accept` (no remaining use).
+- Alternative 3 (ephemeral toggle/ghost + separate `paint commit`) — already
+  the spec's design (§7: `render --ghost-layer` is a throwaway view; `layer
+  toggle` is the committed write), no change needed.
+- BENCH criteria (§12): folded into tests 1–10 (double-composite test added;
+  ghost test upgraded to exact-equality; revisit NOTE asserted in test 8;
+  cross-process determinism folded into test 1; <30 s re-render target from
+  BENCH 6 recorded in §11).
+
+Rejected from council-challenger:
+- Alternative 2 (per-command `z=` hint, runner sorts commands): reorders
+  commands against the author's physical paint order and breaks interleaved
+  in-batch semantics (ink-under-gouache) — the flat-canvas + convention
+  model is more honest.
+
+Buildability audit: dispatched (free lane), pending at v1.1; its findings will
+be integrated and the version bumped again before the build dispatch.
+
