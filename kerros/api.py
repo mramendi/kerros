@@ -28,6 +28,8 @@ from __future__ import annotations
 import operator
 import sys
 
+import numpy as np
+
 from . import engine as _engine
 
 __all__ = [
@@ -287,7 +289,25 @@ class Ctx:
 
     # -- scoped engine-global setters (R3; SPEC §5.2) ---------------------
     def set_reach(self, F=None):
-        """Scope the wash reach field to this batch (None clears)."""
+        """Scope the wash reach field to this batch (None clears).
+
+        ``F`` is a DISTANCE FIELD IN PIXELS (engine semantic, akvarelli.py:127
+        "reach field F in pixels"), not a 0..1 region mask.  Passing a mask
+        makes washes paint ~nothing, silently — so a mask-shaped field warns
+        here (no error and no auto-conversion: explicit state).  Build the
+        field with ``kerros.geometry.distance_field(mask)``.
+        """
+        if F is not None:
+            arr = np.asarray(F)
+            peak = float(np.max(arr)) if arr.size else 0.0
+            if peak <= 1.5:
+                _warn(
+                    "set_reach: F looks like a 0..1 mask (max %.2f), not a "
+                    "distance field in pixels — the wash will paint ~nothing. "
+                    "The engine wants F = distance-to-edge in px, e.g. "
+                    "cv2.distanceTransform((m > 0.5).astype(np.uint8), "
+                    "cv2.DIST_L2, 3). Pass None to clear." % peak
+                )
         _engine.set_reach(F)
 
     def set_ink_reach(self, m):

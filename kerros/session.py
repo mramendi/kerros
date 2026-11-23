@@ -775,6 +775,7 @@ class Session:
 
         notes_path = None
         if run.notes:
+            self.review_dir.mkdir(parents=True, exist_ok=True)
             notes_path = self.review_dir / ("%03d_notes.txt" % index)
             stamp = utc_now()
             with open(notes_path, "a", encoding="utf-8") as fh:

@@ -1,8 +1,8 @@
 # Kerros — an incremental, layered painting loop for agents
 
-**Version:** 1.2 (post-audit stabilization; reviewed by two independent
-lineages — council-challenger + general buildability audit with runtime
-probes — all accepted findings integrated; see §15 CHANGELOG)
+**Version:** 1.3 (v1.2 + the reach-field usability fix — `set_reach` warns on
+0..1 masks, `kerros.geometry.distance_field()` ships and the demo uses it;
+found by the primary's live ritual, probe-measured; see §15 CHANGELOG)
 **Status:** SPEC, stabilized — ready for spec-only implementation. This
 document is the complete source of truth. The implementer must build exactly
 what is written here and ask (STRUCTURED OUTPUT, see §14) about anything it
@@ -545,6 +545,16 @@ paints two areas with different reach calls `ctx.set_reach` between them —
 exactly the upstream habit, no new concept. `F=None` clears. Same for
 `set_ink_reach`, `set_vignette`, `set_rim`.
 
+**`F` is a DISTANCE FIELD IN PIXELS**, not a 0..1 region mask: upstream's
+comment is "reach field F in pixels: F > 0 where the wash reaches", and the
+engine derives its rim from `dR = F - uniform(-4,14) - 6*noise`. Passing the
+region mask (the obvious wrong input) makes `dR` strongly negative, so the
+wash silently paints ~nothing (probe-measured: max canvas delta 0.0048 with
+the mask vs 0.2117 with a proper field). `ctx.set_reach` therefore emits a
+warning when `F is not None and float(np.max(F)) <= 1.5` — never an error and
+never an automatic conversion (explicit state); build the field with
+`kerros.geometry.distance_field(mask)` (§9).
+
 ### 5.3 Canvas-reading batches — what counts, and the sanctioned handle
 
 The runner injects `cv` (the canvas object) into every batch's namespace.
@@ -791,11 +801,15 @@ ships a small example module (NOT a general library yet):
 # named example figure so the demo project reads like a real painting
 def demo_masks():      -> dict[str, np.ndarray]   # sky, ground, tree, trunk
 def demo_ink_paths():  -> list[(np.ndarray pts, float w)]
+def distance_field(mask) -> np.ndarray  # distance-to-edge in PIXELS for
+                                        # set_reach (cv2.distanceTransform L2)
 ```
 
 …built only from `api` helpers (`poly_mask`, `catmull`, `ellipse_mask`,
 `thick_path_poly`, `noise`) with explicit seeds — the seed-explicit procedural
-idiom from `hahmot.tail_poly(seed=7)`. Project-specific geometry lives in the
+idiom from `hahmot.tail_poly(seed=7)` — except `distance_field`, which uses
+cv2's L2 distance transform (cv2 is runner-side only, §6.3). Project-specific
+geometry lives in the
 project (a `geometry.py` next to the batches) — the runner adds the project
 dir to `sys.path` for batch execution, so `import geometry` works inside a
 project and stays per-project. Project geometry files follow the SAME import
@@ -959,6 +973,19 @@ images likewise.
 ---
 
 ## 15. CHANGELOG
+
+**v1.2 → v1.3 (2026-11-23, found by the primary's live ritual; probe-measured).**
+The ritual exposed a silent usability trap: `set_reach(F)` takes a DISTANCE
+FIELD IN PIXELS (engine comment `akvarelli.py:127`; internally
+`dR = F - uniform(-4,14) - 6*noise`), but nothing said so — and the demo's
+`001_sky.py` (then, surfaced by the same new warning, `002_ground.py` and
+`003_body.py`) passed a 0..1 region mask, making the reach-scoped glaze a
+no-op (measured max canvas delta 0.0048 vs 0.2117 with a proper field). Fixes: `ctx.set_reach`
+warns (stderr, no raise, no auto-conversion) when `max(F) <= 1.5` (§5.2);
+`kerros.geometry.distance_field(mask)` added (cv2 L2 distance transform;
+cv2 stays runner-side, batches never import it — §6.3/§9); the demo batch uses
+it; CLAUDE.md and §5.2 state the semantic; the demo project was rebuilt
+through `accept` (checkpoints/render). Engine untouched (still verbatim).
 
 **v1.1 → v1.2 (2026-11-23, post-buildability-audit).** The audit (free lane)
 verified engine claims against runtime probes (throwaway 3.13 venv, actual

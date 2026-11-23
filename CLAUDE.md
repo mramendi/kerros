@@ -91,5 +91,8 @@ marker; the manifest records `reads_canvas: true`.
   end. Never apply the same instance or pencil key twice.
 - `ctx.set_reach(F)`, `set_ink_reach`, `set_vignette`, `set_rim` are scoped to
   the current batch (the runner snapshots/restores engine globals).
+- Reach fields are DISTANCE FIELDS IN PIXELS (`kerros.geometry.distance_field(mask)`),
+  not 0..1 masks; a mask passed as reach makes washes silently paint ~nothing
+  (the api warns).
 - Seeds: `gouache`/`screen` REQUIRE `seed=`; `glaze`/`hatch` should carry one;
   `ink.line` is exempt (each batch has a fresh instance).

@@ -50,7 +50,7 @@
         2400,
         1018
       ],
-      "accepted_at": "2026-11-23T17:44:05Z",
+      "accepted_at": "2026-11-23T18:12:35Z",
       "checkpoint": "checkpoints/000.npy"
     },
     {
@@ -64,7 +64,7 @@
         2400,
         846
       ],
-      "accepted_at": "2026-11-23T17:44:07Z",
+      "accepted_at": "2026-11-23T18:12:37Z",
       "checkpoint": "checkpoints/001.npy"
     },
     {
@@ -76,9 +76,9 @@
         0,
         754,
         2400,
-        1130
+        1350
       ],
-      "accepted_at": "2026-11-23T17:44:09Z",
+      "accepted_at": "2026-11-23T18:12:39Z",
       "checkpoint": "checkpoints/002.npy"
     },
     {
@@ -92,7 +92,7 @@
         1659,
         1029
       ],
-      "accepted_at": "2026-11-23T17:44:11Z",
+      "accepted_at": "2026-11-23T18:12:41Z",
       "checkpoint": "checkpoints/003.npy"
     },
     {
@@ -106,7 +106,7 @@
         2400,
         1018
       ],
-      "accepted_at": "2026-11-23T17:44:12Z",
+      "accepted_at": "2026-11-23T18:12:42Z",
       "checkpoint": "checkpoints/004.npy"
     },
     {
@@ -115,12 +115,12 @@
       "note": "reserved-light screens on canopy and ground.",
       "reads_canvas": false,
       "bbox": [
-        17,
-        354,
+        16,
+        353,
         1381,
-        1137
+        1140
       ],
-      "accepted_at": "2026-11-23T17:44:14Z",
+      "accepted_at": "2026-11-23T18:12:44Z",
       "checkpoint": "checkpoints/005.npy"
     }
   ],

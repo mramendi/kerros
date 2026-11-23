@@ -8,11 +8,14 @@ belongs next to the project's batches in a project-local ``geometry.py``
 this module is the shipped example the demo project uses.
 
 Only the Canvas API helpers do the mask work — plus numpy for combining the
-resulting float masks, exactly as upstream ``hahmot.py`` does.
+resulting float masks, exactly as upstream ``hahmot.py`` does, and OpenCV's
+L2 distance transform for ``distance_field`` (cv2 is allowed in this runner
+module, never in batch code — SPEC §6.3).
 """
 
 from __future__ import annotations
 
+import cv2
 import numpy as np
 
 from . import api
@@ -21,6 +24,18 @@ W, H = api.W, api.H
 HORIZON = 790.0
 TRUNK_CENTER = np.array([(1185.0, 1005.0), (1195.0, 875.0), (1205.0, 735.0)])
 CANOPY = (1195.0, 620.0, 330.0, 235.0)
+
+
+def distance_field(mask):
+    """Distance-to-edge in PIXELS — the field ``ctx.set_reach`` expects.
+
+    The engine's reach is a distance field in pixels (``akvarelli.py:127``),
+    NOT a 0..1 region mask: a mask passed as reach makes the wash paint
+    ~nothing.  This is the L2 distance transform of ``mask > 0.5``, the
+    recipe the API warning prints.  Returns float32, same shape as ``mask``.
+    """
+    m = (np.asarray(mask) > 0.5).astype(np.uint8)
+    return cv2.distanceTransform(m, cv2.DIST_L2, 3).astype(np.float32)
 
 
 def _ellipse_outline(cx, cy, rx, ry, n=24):
