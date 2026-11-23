@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "name": "demo_smoke",
+  "canvas": {
+    "w": 2400,
+    "h": 1350
+  },
+  "review_round": 6,
+  "layers": [
+    {
+      "name": "underdrawing",
+      "visible": true,
+      "ghost": 0.2
+    },
+    {
+      "name": "sky",
+      "visible": true,
+      "ghost": 1.0
+    },
+    {
+      "name": "ground",
+      "visible": true,
+      "ghost": 1.0
+    },
+    {
+      "name": "body",
+      "visible": true,
+      "ghost": 1.0
+    },
+    {
+      "name": "ink",
+      "visible": true,
+      "ghost": 1.0
+    },
+    {
+      "name": "light",
+      "visible": true,
+      "ghost": 1.0
+    }
+  ],
+  "batches": [
+    {
+      "file": "000_foundation.py",
+      "layer": "underdrawing",
+      "note": "pencil construction: horizon, canopy, trunk.",
+      "reads_canvas": false,
+      "bbox": [
+        0,
+        376,
+        2400,
+        1018
+      ],
+      "accepted_at": "2026-11-23T17:44:05Z",
+      "checkpoint": "checkpoints/000.npy"
+    },
+    {
+      "file": "001_sky.py",
+      "layer": "sky",
+      "note": "cold graded sky wash, warm near the horizon.",
+      "reads_canvas": false,
+      "bbox": [
+        0,
+        0,
+        2400,
+        846
+      ],
+      "accepted_at": "2026-11-23T17:44:07Z",
+      "checkpoint": "checkpoints/001.npy"
+    },
+    {
+      "file": "002_ground.py",
+      "layer": "ground",
+      "note": "warm ground wash and a darker field band.",
+      "reads_canvas": false,
+      "bbox": [
+        0,
+        754,
+        2400,
+        1130
+      ],
+      "accepted_at": "2026-11-23T17:44:09Z",
+      "checkpoint": "checkpoints/002.npy"
+    },
+    {
+      "file": "003_body.py",
+      "layer": "body",
+      "note": "canopy body and the trunk's opaque body.",
+      "reads_canvas": false,
+      "bbox": [
+        718,
+        344,
+        1659,
+        1029
+      ],
+      "accepted_at": "2026-11-23T17:44:11Z",
+      "checkpoint": "checkpoints/003.npy"
+    },
+    {
+      "file": "004_ink.py",
+      "layer": "ink",
+      "note": "contour ink; the one canvas-reading batch (ink reach).",
+      "reads_canvas": true,
+      "bbox": [
+        0,
+        375,
+        2400,
+        1018
+      ],
+      "accepted_at": "2026-11-23T17:44:12Z",
+      "checkpoint": "checkpoints/004.npy"
+    },
+    {
+      "file": "005_light.py",
+      "layer": "light",
+      "note": "reserved-light screens on canopy and ground.",
+      "reads_canvas": false,
+      "bbox": [
+        17,
+        354,
+        1381,
+        1137
+      ],
+      "accepted_at": "2026-11-23T17:44:14Z",
+      "checkpoint": "checkpoints/005.npy"
+    }
+  ],
+  "cursor": {
+    "next_batch": 6,
+    "layer": "light"
+  }
+}
