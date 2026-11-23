@@ -1,0 +1,2 @@
+2026-11-23T20:23:08Z  underdrawing: topline, tail, chest, cheek, ears, legs, eye/nose placement, drift guides
+2026-11-23T20:25:41Z  underdrawing v2: connected rump-belly-hind gesture, closed head block, tail bottom trimmed before the tip

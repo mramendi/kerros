@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "name": "fox_rebuild",
+  "canvas": {
+    "w": 2400,
+    "h": 1350
+  },
+  "review_round": 10,
+  "layers": [
+    {
+      "name": "underdrawing",
+      "visible": true,
+      "ghost": 0.18
+    },
+    {
+      "name": "snow",
+      "visible": true,
+      "ghost": 1.0
+    },
+    {
+      "name": "coat",
+      "visible": true,
+      "ghost": 1.0
+    },
+    {
+      "name": "socks",
+      "visible": true,
+      "ghost": 1.0
+    },
+    {
+      "name": "fur",
+      "visible": true,
+      "ghost": 1.0
+    },
+    {
+      "name": "face",
+      "visible": true,
+      "ghost": 1.0
+    },
+    {
+      "name": "sparkle",
+      "visible": true,
+      "ghost": 1.0
+    },
+    {
+      "name": "light",
+      "visible": true,
+      "ghost": 1.0
+    },
+    {
+      "name": "polish",
+      "visible": true,
+      "ghost": 1.0
+    }
+  ],
+  "batches": [
+    {
+      "file": "000_underdrawing.py",
+      "layer": "underdrawing",
+      "note": "pencil construction of the fox (v2).",
+      "reads_canvas": false,
+      "bbox": [
+        171,
+        87,
+        2030,
+        1138
+      ],
+      "accepted_at": "2026-11-23T21:11:14Z",
+      "checkpoint": "checkpoints/000.npy"
+    },
+    {
+      "file": "001_drifts.py",
+      "layer": "snow",
+      "note": "snow field shadows: cool glazes, snow stays white paper.",
+      "reads_canvas": false,
+      "bbox": [
+        162,
+        828,
+        2370,
+        1350
+      ],
+      "accepted_at": "2026-11-23T21:11:18Z",
+      "checkpoint": "checkpoints/001.npy"
+    },
+    {
+      "file": "002_body.py",
+      "layer": "coat",
+      "note": "the orange coat: glaze-built, whites kept as paper.",
+      "reads_canvas": false,
+      "bbox": [
+        249,
+        204,
+        1946,
+        1169
+      ],
+      "accepted_at": "2026-11-23T21:11:22Z",
+      "checkpoint": "checkpoints/002.npy"
+    },
+    {
+      "file": "003_coat_done.py",
+      "layer": "coat",
+      "note": "ears, neck bridge, belly contact.",
+      "reads_canvas": false,
+      "bbox": [
+        950,
+        97,
+        1961,
+        826
+      ],
+      "accepted_at": "2026-11-23T21:11:26Z",
+      "checkpoint": "checkpoints/003.npy"
+    },
+    {
+      "file": "004_socks.py",
+      "layer": "socks",
+      "note": "ear tips, grizzled rump.",
+      "reads_canvas": false,
+      "bbox": [
+        276,
+        84,
+        1965,
+        1145
+      ],
+      "accepted_at": "2026-11-23T21:11:31Z",
+      "checkpoint": "checkpoints/004.npy"
+    },
+    {
+      "file": "005_fur.py",
+      "layer": "fur",
+      "note": "",
+      "reads_canvas": false,
+      "bbox": [
+        260,
+        212,
+        1942,
+        1159
+      ],
+      "accepted_at": "2026-11-23T21:11:35Z",
+      "checkpoint": "checkpoints/005.npy"
+    },
+    {
+      "file": "006_face.py",
+      "layer": "face",
+      "note": "ear-edge rims, anchored mouth.",
+      "reads_canvas": false,
+      "bbox": [
+        1703,
+        97,
+        1954,
+        475
+      ],
+      "accepted_at": "2026-11-23T21:11:38Z",
+      "checkpoint": "checkpoints/006.npy"
+    },
+    {
+      "file": "007_sparkle.py",
+      "layer": "sparkle",
+      "note": "",
+      "reads_canvas": false,
+      "bbox": [
+        985,
+        226,
+        1966,
+        447
+      ],
+      "accepted_at": "2026-11-23T21:11:41Z",
+      "checkpoint": "checkpoints/007.npy"
+    },
+    {
+      "file": "008_light.py",
+      "layer": "light",
+      "note": "",
+      "reads_canvas": false,
+      "bbox": [
+        250,
+        204,
+        1943,
+        1169
+      ],
+      "accepted_at": "2026-11-23T21:11:44Z",
+      "checkpoint": "checkpoints/008.npy"
+    },
+    {
+      "file": "009_polish.py",
+      "layer": "polish",
+      "note": "The final review showed two things a painter would not leave: 1. the pale bib reads as a hard circular disc at the chest; 2. the head mass floats unseated on top of it. Both are \"define the whites by what surrounds them\" fixes: fur strokes crossing the bib boundary dissolve the circle into the coat, and a soft cool shadow under the chin seats the head. Nothing dark goes over paint that must stay light \u2014 hatch only, and glaze only in the throat notch.",
+      "reads_canvas": false,
+      "bbox": [
+        1529,
+        369,
+        1871,
+        673
+      ],
+      "accepted_at": "2026-11-23T21:18:06Z",
+      "checkpoint": "checkpoints/009.npy"
+    }
+  ],
+  "cursor": {
+    "next_batch": 10,
+    "layer": "polish"
+  }
+}
