@@ -1,0 +1,5 @@
+# Kerros — proven pins from the working 2026-11-23 environment (Python 3.13).
+# (pyproject.toml carries the loose ranges; these are the versions the box runs.)
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+pytest>=8          # needed only for the acceptance suite (tests/)
