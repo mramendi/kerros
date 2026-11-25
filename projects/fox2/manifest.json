@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "name": "fox2",
+  "canvas": {
+    "w": 2400,
+    "h": 1350
+  },
+  "review_round": 4,
+  "layers": [
+    {
+      "name": "underdrawing",
+      "visible": true,
+      "ghost": 0.18
+    }
+  ],
+  "batches": [
+    {
+      "file": "000_heads.py",
+      "layer": "underdrawing",
+      "note": "shared head block for all fox2 underdrawing variants.",
+      "reads_canvas": false,
+      "bbox": [
+        1701,
+        197,
+        2182,
+        690
+      ],
+      "accepted_at": "2026-11-25T04:11:50Z",
+      "checkpoint": "checkpoints/000.npy"
+    },
+    {
+      "file": "001_body.py",
+      "layer": "underdrawing",
+      "note": "contour-first: one continuous body silhouette + four legs.",
+      "reads_canvas": false,
+      "bbox": [
+        416,
+        85,
+        1997,
+        1070
+      ],
+      "accepted_at": "2026-11-25T04:17:27Z",
+      "checkpoint": "checkpoints/001.npy"
+    },
+    {
+      "file": "002_tail_edges.py",
+      "layer": "underdrawing",
+      "note": "gate fix: true tail upper edge + tip cap.",
+      "reads_canvas": false,
+      "bbox": [
+        406,
+        168,
+        1037,
+        1092
+      ],
+      "accepted_at": "2026-11-25T04:46:17Z",
+      "checkpoint": "checkpoints/002.npy"
+    }
+  ],
+  "cursor": {
+    "next_batch": 3,
+    "layer": "underdrawing"
+  }
+}

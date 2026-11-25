@@ -8,5 +8,5 @@ __pycache__/
 projects/*/checkpoints/
 projects/*/review/
 
-# fox reference photo: kept local only (6.8 MB; CC BY-SA 4.0, attributed by URL in the project README)
-projects/fox/reference/
+# reference photos: kept local only (CC BY-SA 4.0, attributed by URL in project READMEs)
+projects/*/reference/
