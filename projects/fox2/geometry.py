@@ -88,6 +88,13 @@ def fox_masks():
         "drift_left": _e(450, 1150, 280, 60, blur=40),
         "drift_right": _e(2050, 1000, 300, 65, blur=40),
         "drift_far": _e(250, 900, 250, 60, blur=36),
+        # -- 007 saddle + root bridge (washes gate 2026-11-25): the photo's
+        #    grey-brown grizzle runs as ONE mass from the withers along the
+        #    back onto the tail's upper side; the wash masks had a paper gap
+        #    at the tail root (torso ellipse edge vs tail band root) -- the
+        #    same unseated-appendage defect class that killed v1's tail.
+        "saddle": _e(1280, 215, 240, 95, ang=-7.0, blur=18),
+        "root_bridge": _e(1050, 250, 130, 110, ang=-0.35, blur=14),
     }
 
 
@@ -200,4 +207,6 @@ def ink_paths():
         #    tail_bottom's end and tail_upper's end.
         "tail_upper": [(1027, 177), (780, 270), (570, 500), (430, 790), (415, 1080)],
         "tail_cap": [(480, 1030), (445, 1068), (415, 1082)],
+        # (007's saddle/root_bridge MASKS live in fox_masks(), not here --
+        # the first draft of that batch appended them to the wrong dict.)
     }

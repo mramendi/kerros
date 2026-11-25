@@ -5,12 +5,32 @@
     "w": 2400,
     "h": 1350
   },
-  "review_round": 4,
+  "review_round": 11,
   "layers": [
     {
       "name": "underdrawing",
       "visible": true,
       "ghost": 0.18
+    },
+    {
+      "name": "snow",
+      "visible": true,
+      "ghost": 1.0
+    },
+    {
+      "name": "coat",
+      "visible": true,
+      "ghost": 1.0
+    },
+    {
+      "name": "socks",
+      "visible": true,
+      "ghost": 1.0
+    },
+    {
+      "name": "fur",
+      "visible": true,
+      "ghost": 1.0
     }
   ],
   "batches": [
@@ -55,10 +75,94 @@
       ],
       "accepted_at": "2026-11-25T04:46:17Z",
       "checkpoint": "checkpoints/002.npy"
+    },
+    {
+      "file": "003_drifts.py",
+      "layer": "snow",
+      "note": "snow field shadows: cool glazes, snow stays white paper.",
+      "reads_canvas": false,
+      "bbox": [
+        0,
+        767,
+        2400,
+        1350
+      ],
+      "accepted_at": "2026-11-25T05:14:52Z",
+      "checkpoint": "checkpoints/003.npy"
+    },
+    {
+      "file": "004_coat.py",
+      "layer": "coat",
+      "note": "the orange coat: glaze-built, whites kept as paper.",
+      "reads_canvas": false,
+      "bbox": [
+        344,
+        55,
+        2158,
+        1096
+      ],
+      "accepted_at": "2026-11-25T05:19:32Z",
+      "checkpoint": "checkpoints/004.npy"
+    },
+    {
+      "file": "005_coat_done.py",
+      "layer": "coat",
+      "note": "ears (outer + dark inners), neck bridge, throat pooling, belly contact.",
+      "reads_canvas": false,
+      "bbox": [
+        1246,
+        170,
+        2173,
+        981
+      ],
+      "accepted_at": "2026-11-25T05:31:56Z",
+      "checkpoint": "checkpoints/005.npy"
+    },
+    {
+      "file": "006_socks.py",
+      "layer": "socks",
+      "note": "saddle, ear tips, grizzled rump.",
+      "reads_canvas": false,
+      "bbox": [
+        365,
+        100,
+        2150,
+        1084
+      ],
+      "accepted_at": "2026-11-25T05:53:05Z",
+      "checkpoint": "checkpoints/006.npy"
+    },
+    {
+      "file": "007_saddle_bridge.py",
+      "layer": "coat",
+      "note": "washes gate fix: back saddle + tail-root bridge.",
+      "reads_canvas": false,
+      "bbox": [
+        857,
+        58,
+        1598,
+        426
+      ],
+      "accepted_at": "2026-11-25T06:20:48Z",
+      "checkpoint": "checkpoints/007.npy"
+    },
+    {
+      "file": "008_fur.py",
+      "layer": "fur",
+      "note": "recipe + a fox2 haunch-softening fifth pass.",
+      "reads_canvas": false,
+      "bbox": [
+        357,
+        83,
+        2142,
+        1087
+      ],
+      "accepted_at": "2026-11-25T06:28:12Z",
+      "checkpoint": "checkpoints/008.npy"
     }
   ],
   "cursor": {
-    "next_batch": 3,
-    "layer": "underdrawing"
+    "next_batch": 9,
+    "layer": "fur"
   }
 }

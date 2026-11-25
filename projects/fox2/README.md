@@ -38,6 +38,11 @@ misread and is corrected here.
 | 000 | heads | underdrawing | shared head block (skull, cheeks, ears, eye/nose guides). First attempt had eye/nose coords from a mislabeled dark-blob pass (ear rims read as eyes) — caught by landmark overlay before forking; undone, re-measured, re-accepted. |
 | 001 | body | underdrawing | WINNER of the 3-way fork farm (contour-first silhouette, from fork fox2-c; runners-up A/B in `studies/` with FORK verdicts). |
 | 002 | tail_edges | underdrawing | gate fix-forward: `tail_top` was the tail's SPINE (worker A's catch), so the band read ~half measured width; added true upper edge + tip cap. |
+| 003 | drifts | snow | 4 cool pools (3 drifts + under_shadow), warm reflection on drift_right; snow stays paper. |
+| 004 | coat | coat | sienna base + pooled body darks + red head/neck + grey-brown tail (v1 recipe, seeds 201–206). |
+| 005 | coat_done | coat | ears + dark inners, neck bridge, throat pooling, belly contact (seeds 211–217). |
+| 006 | socks | socks | leg darks/paw tips cut with (1−bib) after redo #1 (first accept crossed the white bib); saddle, ear tips, grizzled haunch. |
+| 007 | saddle_bridge | coat | washes-gate fix: the photo's grizzle is ONE mass withers→back→tail-top; also seats the tail root (19k px of paper gap filled) — v1's unseated-tail defect class caught at this gate. |
 
 ## Gate record (2026-11-25)
 
