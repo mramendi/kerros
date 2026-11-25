@@ -95,6 +95,11 @@ def fox_masks():
         #    same unseated-appendage defect class that killed v1's tail.
         "saddle": _e(1280, 215, 240, 95, ang=-7.0, blur=18),
         "root_bridge": _e(1050, 250, 130, 110, ang=-0.35, blur=14),
+        # -- 013 polish (tail phases 2026-11-25): throat_seat/bib_ring and
+        #    friends above still carry v1 coordinates (stale, frozen).
+        #    throat_seat2 is the MEASURED fox2 notch: below the chin
+        #    (head_outline bottom ~y672), on the bib's upper lobe.
+        "throat_seat2": _e(1929, 700, 90, 45, ang=0.0, blur=10),
     }
 
 

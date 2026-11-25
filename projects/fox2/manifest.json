@@ -5,7 +5,7 @@
     "w": 2400,
     "h": 1350
   },
-  "review_round": 15,
+  "review_round": 19,
   "layers": [
     {
       "name": "underdrawing",
@@ -34,6 +34,21 @@
     },
     {
       "name": "face",
+      "visible": true,
+      "ghost": 1.0
+    },
+    {
+      "name": "sparkle",
+      "visible": true,
+      "ghost": 1.0
+    },
+    {
+      "name": "light",
+      "visible": true,
+      "ghost": 1.0
+    },
+    {
+      "name": "polish",
       "visible": true,
       "ghost": 1.0
     }
@@ -192,10 +207,52 @@
       ],
       "accepted_at": "2026-11-25T07:49:03Z",
       "checkpoint": "checkpoints/010.npy"
+    },
+    {
+      "file": "011_sparkle.py",
+      "layer": "sparkle",
+      "note": "flecks resting on fox2's painted back edge.",
+      "reads_canvas": false,
+      "bbox": [
+        1038,
+        68,
+        2064,
+        620
+      ],
+      "accepted_at": "2026-11-25T08:17:30Z",
+      "checkpoint": "checkpoints/011.npy"
+    },
+    {
+      "file": "012_light.py",
+      "layer": "light",
+      "note": "",
+      "reads_canvas": false,
+      "bbox": [
+        348,
+        59,
+        2155,
+        1096
+      ],
+      "accepted_at": "2026-11-25T08:20:16Z",
+      "checkpoint": "checkpoints/012.npy"
+    },
+    {
+      "file": "013_polish.py",
+      "layer": "polish",
+      "note": "The tail-phase review shows two things a painter would not leave: 1. the pale bib reads as a hard circular disc at the chest; 2. the head mass floats unseated on top of it. Both are \"define the whites by what surrounds them\" fixes: fur strokes crossing the bib boundary dissolve the circle into the coat, and a soft cool shadow under the chin seats the head. Nothing dark goes over paint that must stay light \u2014 hatch only, and glaze only in the throat notch.",
+      "reads_canvas": false,
+      "bbox": [
+        1709,
+        559,
+        2141,
+        971
+      ],
+      "accepted_at": "2026-11-25T08:26:12Z",
+      "checkpoint": "checkpoints/013.npy"
     }
   ],
   "cursor": {
-    "next_batch": 11,
-    "layer": "coat"
+    "next_batch": 14,
+    "layer": "polish"
   }
 }
