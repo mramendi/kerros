@@ -5,7 +5,7 @@
     "w": 2400,
     "h": 1350
   },
-  "review_round": 11,
+  "review_round": 15,
   "layers": [
     {
       "name": "underdrawing",
@@ -29,6 +29,11 @@
     },
     {
       "name": "fur",
+      "visible": true,
+      "ghost": 1.0
+    },
+    {
+      "name": "face",
       "visible": true,
       "ghost": 1.0
     }
@@ -159,10 +164,38 @@
       ],
       "accepted_at": "2026-11-25T06:28:12Z",
       "checkpoint": "checkpoints/008.npy"
+    },
+    {
+      "file": "009_face.py",
+      "layer": "face",
+      "note": "eyes with amber iris glazes, filled nose blob, converging tear marks, outer ear rims, anchored W mouth, whisker follicle dots, cheek ticks.",
+      "reads_canvas": false,
+      "bbox": [
+        1717,
+        207,
+        2140,
+        671
+      ],
+      "accepted_at": "2026-11-25T07:38:24Z",
+      "checkpoint": "checkpoints/009.npy"
+    },
+    {
+      "file": "010_tone_whites.py",
+      "layer": "coat",
+      "note": "face gate fix: warm the face whites toward cream.",
+      "reads_canvas": false,
+      "bbox": [
+        1714,
+        446,
+        2125,
+        679
+      ],
+      "accepted_at": "2026-11-25T07:49:03Z",
+      "checkpoint": "checkpoints/010.npy"
     }
   ],
   "cursor": {
-    "next_batch": 9,
-    "layer": "fur"
+    "next_batch": 11,
+    "layer": "coat"
   }
 }
