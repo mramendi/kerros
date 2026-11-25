@@ -144,6 +144,42 @@ any content fix that can't go on top): preserve the session record
 preserved records, re-accept every batch in order, `paint verify` → OK,
 then swap directories. Bit-exactness beats patching history.
 
+### 6. Forking: A/B on any decision
+
+When a decision has two plausible continuations — a construction choice,
+a palette, a fur recipe — do not wrestle the dilemma on one canvas: fork,
+paint both, compare the review images, keep one. Small decisions count;
+forks are mid-priced by design (too many = hard to track, too few = the
+agent faces avoidable dilemmas).
+
+The law: **forks diverge, never merge.** Paint stacking is not
+commutative, so there is no canvas merge — a fork farm produces studies
+and a verdict, and the loser is archived, not deleted (it is decision
+memory: tried, rejected, why).
+
+A project is its log, so forking is a file-level copy with no VCS
+machinery:
+
+    python3 tools/fork.py projects/fox projects/fox-b --up-to 003 \
+        --why "tail from rump crest instead of loin dip"
+
+- `--up-to N` keeps batches 000..N; omit it to fork at the tip. The
+  truncated batches move to `batches/_undone/` in the child — the
+  abandoned continuation is preserved, not deleted.
+- Every fork gets a `FORK.md` (from / up-to / why / verdict). Fill in
+  `verdict` when the comparison is judged; an un-archived fork with an
+  empty verdict is an open loop.
+- Costs: checkpoints ride along (~38 MB each) — that is the honest price
+  of a fork the agent can keep painting in without a rebuild. Disk is
+  reclaimed by deleting the fork project wholesale once its verdict is
+  recorded (in the winner's FORK.md or the project README).
+
+The manual equivalent, if you want to see the machinery: `cp -a SRC DST`,
+then `paint undo K --project DST` (K = number of batches to drop), then
+write `FORK.md`. `paint undo` already implements "fork at point N" —
+truncation inside a copy *is* branching. `paint status` shows the log;
+`FORK.md` shows the lineage.
+
 ## How determinism is kept
 
 The runner neutralises the engine's four order-dependence hazards:
@@ -182,6 +218,8 @@ kerros/
 │   ├── cli.py              `paint`
 │   └── geometry.py         example geometry helpers (hahmot.py style)
 ├── templates/batch_template.py
+├── tools/
+│   └── fork.py               project fork helper (copy + truncate + FORK.md)
 ├── projects/demo_smoke/    worked example (six batches, one canvas-reading ink)
 └── tests/                  acceptance tests (§12)
 ```
