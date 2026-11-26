@@ -1,6 +1,11 @@
-# FOX3 PLAYBOOK — v1.3 (2026-11-26)
+# FOX3 PLAYBOOK — v1.4 (2026-11-26)
 
-> v1.3 changelog: stage-I exit learnings — §6 gains the "truncated read is
+> v1.4 changelog: stage-II exit learnings — §4 row II gains the log-order/
+> multiply-route mechanics note (MEM-036); §6 gains the reserved-darks rule
+> (MEM-037); §7 gains the frame-declaration + sheet-arbitration merge rules
+> (MEM-040/041); §8 gains the appearance-governs reconciliation rule
+> (MEM-038); §11 gains the channel-order view trap (MEM-039). v1.3
+> changelog: stage-I exit learnings — §6 gains the "truncated read is
 > not a look" + "rebuilds must print" receipt rules (MEM-034); §9 gains
 > MEM-031 (occlusion order decided by reference look BEFORE inking
 > junctions) and MEM-035 (catmull overshoot: double the vertex / split the
@@ -143,6 +148,15 @@ boundary rituals — none optional:
 | **0 select** | reference choice + feasibility + cartoon design notes | torch (this file) | photo chosen, why recorded, feasibility logged, **pair reviews the reference choice blind**, controller-invisible (yours to own) |
 | **I draw** | geometry authorship + landmark check + underdrawing fork farm | stage 0 exit | farm verdict recorded, underdrawing whole-canvas PASS + pair review |
 | **II block** | washes: base masses, coat, whites reserved | stage I exit | whole-canvas vs reference coherent, pair review |
+
+  CORRECTION 2026-11-26 (fox3 stage-II exit, MEM-036/037): "washes under
+  the ink" is a MULTIPLY route, not a layer order — kerros has one canvas
+  and log order is the only stacking (layers are visibility/ghost tags,
+  not buffers); washes paint AFTER the ink as transparent glazes and the
+  committed line multiplies through. And "whites reserved" means reserved
+  in the ZONING sense only: every reserved region still gets its mass
+  value at wash stage (eye = dark almond, nose = dark button) — "leave
+  unpainted" reads as paper holes (MEM-037); only DETAIL defers.
 | **III detail** | fur/texture per taste, face, sock/edge resolution | stage II exit | features read at glance distance, pair review |
 | **IV finish** | light, polish, final gate | stage III exit | final pair review + controller delivery |
 
@@ -241,6 +255,20 @@ You will choose deliberately. Requirements:
    whites passed the washes gate and failed the face gate). When a region's
    value depends on later phases, re-gate it after those phases.
 
+   CORRECTION 2026-11-26 (fox3 stage-II exit, MEM-037): "reserved" regions
+   are NOT "unpainted" regions — a reserved dark (eye, nose) must receive
+   its mass value at wash stage or it reads as a paper hole bitten out of
+   the mass; only detail (catchlight, rims) defers to the detail stage.
+   Gate closeups accordingly: check reserved regions for MASS value, not
+   just checked-off absence.
+
+   Also (MEM-039, stage II): a view script's missing RGB→BGR conversion
+   turns the whole canvas blue and masquerades as a catastrophic paint
+   bug; when converted and unconverted views disagree in channel-order-
+   shaped ways, suspect the script — and make pack generators share ONE
+   conversion code path for whole views and tiles (split paths poisoned
+   reviewer color reads in the stage-II pack).
+
 ## §7 Fresh-eyes review pair (R1)
 
 Two independent reviewers, whole canvas + reference + taste target, zero
@@ -289,6 +317,17 @@ internal gates missed.
   driver's measured overlay/sheet wins those, and the divergence is
   recorded as a contradiction entry either way.
 
+  CORRECTION 2026-11-26 (fox3 stage-II exit, MEM-040/041): two merge
+  additions. (a) Reviewer %W/%H coordinates are FRAME-RELATIVE (canvas vs
+  photo differ ~4%W by the deliberate off-center placement) — briefs must
+  declare the frame; the merge re-expresses fractions into the landmark
+  sheet's frame before judging any proportion claim, or frame mismatch
+  manufactures false defects (glm2's "topline 10%H too low" was one).
+  (b) When the reviewers CONTRADICT EACH OTHER about the reference
+  itself (tail pale-topped vs dark-brush), the overlay-measured sheet
+  arbitrates — measured pixels outrank reviewer priors including when
+  the reviewers disagree with each other; record the contradiction.
+
 ## §8 Worker dispatch (stage execution)
 
 - Workers are free-lane subagents (`grunter` for bounded mechanical batches,
@@ -308,6 +347,14 @@ internal gates missed.
   display fails rather than review from imagination.
 - Dispatch with `background: true` (the harness enforcer exists; don't test
   it). Continuations need the `sessionID` as an emitted argument, not prose.
+
+  CORRECTION 2026-11-26 (fox3 stage-II exit, MEM-038): when a brief's
+  pigment/alpha list and its appearance demand conflict under glaze-only
+  paint (a zone must read PALER than its surroundings), the appearance is
+  the spec and the pigment list the default means: the worker reconciles
+  by holding base pigment back under pale zones and FLAGS it in
+  ASSUMPTIONS; the driver rules and records. Do not "fix" such a conflict
+  by switching to opaque paint.
 
 ## §9 Fork farm (stage I)
 
@@ -369,6 +416,10 @@ both authoritative; the newest wins):
 - Drop a duplicate closing point before `catmull(closed=True)` (cusp trap).
 - Stale `__pycache__` serves old geometry to probes — clear it before
   importing edited modules inline.
+- Checkpoint npys are RGB; `cv2.imwrite` wants BGR (fox3 stage II, MEM-039:
+  an unconverted whole view reads BLUE and looks like a catastrophic paint
+  bug; closeups converted through another path expose it). Pack generators:
+  whole views and tiles share ONE conversion code path.
 
 Harness (learned 2026-11-25/26, this lane):
 - Subagent final messages may not carry the report payload ("the report

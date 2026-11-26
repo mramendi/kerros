@@ -5,10 +5,25 @@
     "w": 2400,
     "h": 1350
   },
-  "review_round": 23,
+  "review_round": 31,
   "layers": [
     {
       "name": "underdrawing",
+      "visible": true,
+      "ghost": 1.0
+    },
+    {
+      "name": "ground",
+      "visible": true,
+      "ghost": 1.0
+    },
+    {
+      "name": "coat",
+      "visible": true,
+      "ghost": 1.0
+    },
+    {
+      "name": "socks",
       "visible": true,
       "ghost": 1.0
     }
@@ -41,10 +56,94 @@
       ],
       "accepted_at": "2026-11-26T15:39:24Z",
       "checkpoint": "checkpoints/001.npy"
+    },
+    {
+      "file": "002_backdrop.py",
+      "layer": "ground",
+      "note": "Value plan only, no subject: a dark sage mass behind the upper body (deepened on the canvas's upper third), a light grass field behind the legs, and a warm contact pool that touches all four paw silhouettes. Both bands are cut by the fox region (body masses + muzzle/nose/ear tips/paws/whites, so the cut is the WHOLE fox -- the protruding muzzle and ear tips are outside the head ellipse) so the glazes stop at the body; edges stay quiet -- the masks' own 60px blur, a large-scale wobble, a low wet edge -- so the split reads at thumbnail without any band edge becoming a subject. Backdrop is a TRANSPARENT glaze: the ink contour reads through it.",
+      "reads_canvas": false,
+      "bbox": [
+        0,
+        0,
+        2400,
+        1350
+      ],
+      "accepted_at": "2026-11-26T17:02:36Z",
+      "checkpoint": "checkpoints/002.npy"
+    },
+    {
+      "file": "003_coat.py",
+      "layer": "coat",
+      "note": "crown, deliberate soft zoning (pale rump, terracotta flank), belly pool, tail bands, upper-leg rust strips. Layer: coat. The body is one continuous warm mass (body_coat() base, unioned with the neck and the head so no mask-root gap opens at the shoulders), then zoned by the photo truth rather than one flat colour: coat_red twice (0.5 then 0.3) as the base build, coat_warm on the shoulder/neck, a reserved cream wedge kept bare on the head, taupe_pale on the rump/haunch (palest body zone), a terracotta flank strip knitting the two, a rust_deep belly pool where the body meets the ground, the brush's dark upper/outer band and mid-rust band, and thin rust_deep strips on the rear edges of the four upper legs (the near hind leg's strip is the stage-I deferred paint decision). All boundaries soft -- no disc edges. Whites (bib/face wedge) and eye/nose stay bare paper for the creams and the face work.",
+      "reads_canvas": false,
+      "bbox": [
+        80,
+        447,
+        1193,
+        1285
+      ],
+      "accepted_at": "2026-11-26T17:37:37Z",
+      "checkpoint": "checkpoints/003.npy"
+    },
+    {
+      "file": "004_creams.py",
+      "layer": "coat",
+      "note": "The white markings are NOT white paper: they are a warm bone family in three thin glazes (0.30 / 0.25 / 0.20), so they build body and read as paint on a fox, never as sticker-white cut-outs. face_cream, muzzle_white, chin_cheek, bib and chest are treated as ONE mask -- the pale mass must read continuous from the mouth down the throat to the chest, and the glazes must stop dead at the mask edges (a bleed past them is the paper-merge defect). The eye and the nose stay bare paper for the stage-III face work. Two faint shadow_warm passes give the family form instead of paste: one under the jaw/cheek, one along the bib's lower points where the cream meets the red.",
+      "reads_canvas": false,
+      "bbox": [
+        736,
+        585,
+        1206,
+        941
+      ],
+      "accepted_at": "2026-11-26T17:53:59Z",
+      "checkpoint": "checkpoints/004.npy"
+    },
+    {
+      "file": "005_socks.py",
+      "layer": "socks",
+      "note": "Layer: socks. The fox's darks: four stockings from their SOCK_Y cuts down, each slightly deeper toward the paw; near-black paw cores; the inner ear cups (an ellipse inside each ear mask, pulled toward the base) with a thin dark band along the outer edge so the far ear reads as a dark blade while the near ear keeps a pale front rim; and the brush tip, painted last. The thin light gap between the tip and the near hind stocking is pre-built geometry -- it is CHECKED numerically after the paint, because dark-on-dark merge is this pair's #2 difficulty. The eye and the nose stay untouched: they are stage-III face work.",
+      "reads_canvas": false,
+      "bbox": [
+        90,
+        454,
+        1143,
+        1310
+      ],
+      "accepted_at": "2026-11-26T18:17:51Z",
+      "checkpoint": "checkpoints/005.npy"
+    },
+    {
+      "file": "006_face_darks.py",
+      "layer": "socks",
+      "note": "The \u00a76 gate's four bounded defects, closed in one pass on the same dark-pigment layer as 005 (log order stacks socks above coat and creams, where the fox's dark masses live). (1) EYE: the `eye` mask was left as bare paper by the earlier batches and at native res reads as a stark white slit bitten out of the head -- a contrast-raised version of the mask becomes a near_black almond (a .90) with a tight wet edge; no catchlight (stage III). (2) NOSE: the pale bulb at the muzzle tip, centred on the `nose` mask but slightly larger than it, becomes the near_black button (a .90); the mask is unioned with a small ellipse so no pale crescent survives beside it. (3) NEAR-EAR CUP: 005's cup sat small and low, leaving the ear's upper third coat-red -- an inset cup plus a soft near_black veil ramped toward the tip bring the near ear into the far ear's dark-blade family, while the mask inset and an inset guard keep the pale front rim and a thin coat edge. (4) TAIL-ROOT WEDGE: the sage backdrop leaks through the notch between the back contour's root corner and the dark brush band's soft top edge, so the band appears to stop short of the root -- a soft ellipse along the notch (and unioned onto the tail mask's root) closes it; rust_deep builds the warm band, then a thin near_black pass brings it to the band's own value, which rust_deep alone cannot reach. Eye and nose are wash masses only; catchlight and face detail are stage III.",
+      "reads_canvas": false,
+      "bbox": [
+        175,
+        458,
+        1192,
+        782
+      ],
+      "accepted_at": "2026-11-26T19:27:02Z",
+      "checkpoint": "checkpoints/006.npy"
+    },
+    {
+      "file": "007_r1fixes.py",
+      "layer": "socks",
+      "note": "The two stage-II reviewers (ds2 #11, glm2 #6) found defects verified on the driver's native-res crops. This batch is the single fix pass (amended brief R1FIX.md, driver-ruled after the worker's pre-paint questions): F1 stray ink lines: the two \"unattached\" lines are the CLOSING BASE EDGES of the closed ear triangles (ear_near base (1012,556)->(934,553); ear_far base (1062,600)->(1005,552)); ink.line draws the full closed path, so the base edge reads as a line across the crown/ear base. They are painted out with a thin colour-matched gouache heal brush: the colour field is an 11-px median of the canvas (thin lines vanish, local tone and the cup edge survive), op .90, 9-px blurred corridor. DEVIATION (driver-approved): WASHES.md's \"no gouache\" guards the committed ink's voice, not defect marks -- a glaze is multiplicative and cannot delete a dark stroke. All anatomical ear and dome edges stay untouched. F1c: the bright paper halo hugging the head's lower-right edge (x1152-1183, y635-699, L up to .92) gets sage_scrub a .6, cut to the backdrop side of the head mask. F2 back-crest gap: between the ink back line (silhouette back segment) and the coat mass top a pale band survived (shoulder hump x700-880: warm .01-.04 = paper; x400-600 pale but warm). coat_red a .40 in a band from just under the line down 80 px, top edge clipped hard to the line (no red halo above it), bottom tapered into the existing coat, lateral ramps to spare the dark rump (x<388) and the neck end. F3 tail-right gutter: the pale vertical strip between the brush and the ham (x336-370, y624-986) gets rust_deep a .45, cut to tail|haunch|leg_hn with a soft boundary -- no new hard band. F4 tail mid band (amended): the defect is hue-flatness, not value. rust_deep a .20 over tail y830-1010 plus .18 on the y800-845 transition (composited as one alpha field), so the mid reads warmer than the near-black top while total L stays ~.44-.48. F5 background/ground value: two quiet canvas-wide passes, fox/cream/eye/nose cut: sage_scrub a .25 on the scrub band, shadow_warm a .18 on the grass band. F6 tail-left salmon sliver: rust_deep a .5 into the salmon band left of the brush's ink contour (corridor 4 px inside to 34 px outside the contour, y598-800), cut to haunch|tail -- the brush's outer edge IS rust-dark in the reference; the sliver must join the tail mass.",
+      "reads_canvas": true,
+      "bbox": [
+        0,
+        0,
+        2400,
+        1350
+      ],
+      "accepted_at": "2026-11-26T21:20:58Z",
+      "checkpoint": "checkpoints/007.npy"
     }
   ],
   "cursor": {
-    "next_batch": 2,
-    "layer": "underdrawing"
+    "next_batch": 8,
+    "layer": "socks"
   }
 }

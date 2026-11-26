@@ -427,9 +427,110 @@ at each other with `links:` in both entries.
   that reproduces the artifact is the guilty one; guides poking past ink
   edges (nose_arc) masquerade as ink defects.
 
+### MEM-036 log order is the stacking; "washes under ink" goes via multiply
+- realm: painting-method · project: fox3 · kind: decision
+- provenance: fox3 stage II, 2026-11-26 — kerros/session.py replay()/accept()
+  source read (ONE canvas, batches in log order, layers = visibility/ghost
+  tags only, SPEC §4.4 "log order is the stacking", no z-reorder exists);
+  STAGE2.md §1
+- links: MEM-002, PATH:projects/fox3/STAGE2.md, PATH:kerros/SPEC.md
+- Body: kerros composites NOTHING: replay executes every batch in log order
+  onto one canvas; manifest layers are per-batch visibility/ghost tags, not
+  buffers. "Washes UNDER the committed ink" is therefore achieved by painting
+  transparent glazes OVER the ink (multiply route — the dark line multiplies
+  through and reads straight through the wash; watercolor line-and-wash
+  canon), never by layer/log surgery. fox2's accepted pipeline did the same
+  implicitly. Layers remain useful as organization/toggle levers only.
+
+### MEM-037 "reserved for later" regions still need their mass value at wash stage
+- realm: painting-method · project: fox3 · kind: defect
+- provenance: fox3 stage II 005 gate — brief said "eye/nose stay UNPAINTED
+  (stage III)"; both read as paper-white bite-outs of the head mass
+  (gate_head.png); fixed as dark masses in 006
+- links: MEM-036, PATH:projects/fox3/STAGE2.md
+- Body: At wash stage, "unpainted" reads as PAPER — a hole bitten out of the
+  mass, not a reserved detail. Any region reserved for a later stage must
+  still receive its MASS value now (eye = dark almond, nose = dark button);
+  only the DETAIL (catchlight, rim highlights) defers. Brief wording rule:
+  "paint the mass value, defer the detail", never "leave unpainted".
+
+### MEM-038 glaze-only paint: when pigment list and appearance conflict, appearance governs
+- realm: painting-method · project: * · kind: decision
+- provenance: fox3 stage II 003 — brief demanded "palest body zone" (rump)
+  with fixed taupe glaze alphas, but transparent glazes only darken; worker
+  held 22% of the base red back under rump_pale (same pigments, same
+  alphas), rump then reads L .482 vs torso .496 + cooler chroma; driver
+  verified and ruled the reconciliation correct
+- links: MEM-036, PATH:projects/fox3/STAGE2.md
+- Body: Under glaze-only painting a zone cannot end up paler than its
+  surroundings unless base pigment is HELD BACK under it. When a brief's
+  pigment/alpha list and its appearance demand conflict, the appearance is
+  the spec and the pigment list is the default means — reconcile by
+  reserving base under pale zones, and flag the conflict (worker did, in
+  ASSUMPTIONS; the driver ruled it).
+
+### MEM-039 a view-pipeline channel bug masquerades as a painting defect
+- realm: harness · project: * · kind: trap
+- provenance: fox3 stage II 006 gate — first view_006.jpg read BLUE (missing
+  RGB→BGR in the whole-view script) while native closeups (converted) were
+  warm and correct; then both R1 reviewers reported tile hue confusion
+  (glm2: "body reads blue-violet in tiles") — pack tiles() had been fed RGB
+  while whole views were converted
+- links: MEM-034, MEM-025, PATH:corpus/MEMORY.md
+- Body: Checkpoint npys are RGB; cv2.imwrite wants BGR. A view script that
+  skips the conversion shows an impossible global hue flip that looks like a
+  catastrophic paint bug. Diagnostic that settles it: views derived through
+  a CONVERTED path (closeups) disagree with the unconverted one in
+  channel-order-shaped ways → suspect the script, re-derive through a second
+  path before believing the image. Corollary: whole views and tile grids
+  must share ONE conversion code path in pack generators — split paths
+  poison reviewer color reads even when shape reads survive.
+
+### MEM-040 reviewer coordinates are frame-relative; declare the frame in the brief
+- realm: harness · project: * · kind: trap
+- provenance: fox3 stage II R1 merge — glm2's "topline ~10%H too low, eye at
+  43–44%W" measured the CANVAS frame against the sheet's PHOTO frame (canvas
+  43.5%W IS photo 47%W — fox placed left-of-center by design); ds2's "far
+  ear" coordinates landed on the near ear; frame-mismatch claims rejected
+  after re-expression (MEM-033), structural findings needed no conversion
+- links: MEM-033, MEM-027, PATH:projects/fox3/LANDMARKS.md
+- Body: %W/%H defect locations are relative to a frame (canvas vs photo;
+  deliberate off-center placement makes them differ by ~4%W). Review briefs
+  must state which frame locations use; the merge must re-express reviewer
+  fractions into the landmark sheet's frame BEFORE judging proportion/
+  carriage claims — otherwise frame mismatch manufactures false defects.
+  Structural findings (stray marks, junctions, coverage gaps) are
+  frame-robust and can be verified directly.
+
+### MEM-041 when reviewers contradict each other about the REFERENCE, the measured sheet arbitrates
+- realm: curriculum · project: fox3 · kind: contradiction
+- provenance: fox3 stage II R1 — glm2 "reference tail is pale-topped, the
+  painting's dark-top band inverts it" vs ds2 "reference tail is a
+  continuous dark brush with a rusty root"; LANDMARKS.md sheet (overlay-
+  measured, ds0/ds1 cross-checked): dark upper/outer band 30–35% of length
+  from root, middle rust, bottom 20–25% black
+- links: MEM-033, MEM-029, PATH:projects/fox3/LANDMARKS.md
+- Body: The two reviewers' models of the reference tail contradict each
+  other; the overlay-measured sheet arbitrates — the painting's tail zoning
+  structure STANDS (neither reviewer's ref model is adopted), and the real,
+  convergent defect (mid-band too pale/washed vs the ref's value, ds2
+  luminance 66% vs 46%) was fixed. MEM-033 applied at the meta level:
+  measured pixels outrank reviewer priors about the reference — including
+  when the reviewers disagree with each other.
+
+### MEM-042 (fox3 stage-II R1 fixes)
+- claim: A boundary-straddling defect heal (median filter across a
+  paint/ink boundary) leaves a muddy patch on the "far" side of the
+  boundary — the fix region must be re-looked at native res AFTER accept,
+  and an artifact that plausibly reads as form (temple shadow) may be
+  accepted with an explicit integration note instead of re-worked.
+- realm: painting-method · project: fox3 · kind: defect-class
+- provenance: stage-II 007 gate, g7_ears closeup, 2026-11-26; driver's
+  own native-res look; stage-III fur pass owns re-integration.
+
 ---
 
-Seed set: 35 entries. Realm census: painting-method 22 · harness 8 ·
-curriculum 5. The fox3 driver extends
+Seed set: 42 entries. Realm census: painting-method 27 · harness 9 ·
+curriculum 6. The fox3 driver extends
 this file; the SQL+vector store migrates from it (entries → rows, kind →
 dictionary table, links → edge table, realm/project/provenance → columns).

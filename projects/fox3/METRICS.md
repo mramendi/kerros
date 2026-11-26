@@ -13,6 +13,7 @@ numbers.
 | Exit | Pair findings | Not already logged by internal gates | Running recall |
 |------|---------------|--------------------------------------|----------------|
 | I | 13 (ds1) + 8 (glm1, overlapping) | 2 (head-reads-small with no stop; nose/jaw orphan dash) — the other convergent defects were already caught/being fixed in the R1 gate round in progress when the reviews landed | 11/13-class caught internally (2 missed by gates, caught by pair) |
+| II | 13 (glm2) + 13 (ds2) | 5 adopted-class items my gates had not logged: stray ink line into empty green right of the head (both reviewers); tail-right pale gutter; back-crest line-to-paint gap; tail mid-band too pale (ds2 luminance receipt); background/ground ~8–10% L too light (ds2 receipt) | stage-II internal gates caught 3 blocking defects pre-pair (eye/nose paper holes, near-ear cup, tail-root wedge) but missed the 5 above — recall this stage ≈ 3/8-class; the pair remains load-bearing |
 
 ## Redos
 
@@ -21,12 +22,17 @@ numbers.
 | 1 | 000_heads (parent) | far-ear base corners floated ~118px above the crown line (seated at overlay y 540; crown there ~570-635) — detached-read at thumbnail | yes — caught in my own gate before any fork painted |
 | 2 | 001×3 (a,b,c) | shared-geometry gate defects: silhouette throat crossed the face, legs open-bottomed (no toe lines), back_arc/neck_back double-lined the crown rise | yes — one redo fixed all three forks (shared geometry), caught pre-pair |
 | 3–10 | parent 000+001 ×4 redo cycles (fix7–fix10) | R1-merge topology restructure + occlusion order flip (MEM-031: hn leg IN FRONT of tail) + catmull corner fixes (MEM-035) + nose-arc spur | yes — each redo issued from a cited view; the alternative (painting on a doubled ribbon/phantom edge) is fox2's failure |
+| 11 | 002_backdrop v1 | brief's 9-mask fox-cut missed nose/ear tips — sage washed onto them (worker's own numeric audit caught it; extended the cut) | yes — worker-caught, inside cap |
+| 12 | 003_coat v1 | worker improvised a 3-value rust scheme instead of the brief's zoning list (no rump taupe/flank/belly/tail bands/leg strips) — caught by its own look against the brief | yes — spec deviation self-caught; same cycle also fixed union-over-bib, tail paper hole, rump falloff direction |
+| 13 | 006_face_darks | (near-redo) worker dry-run previews caught soft-smudge eye / pale crescent nose / warm-lens wedge BEFORE accept — no accepted redo needed | n/a — dry-run discipline avoided the redo |
 
 ## Brief corrections (worker-caught spec/doc defects)
 
 | # | what the worker caught | fixed where |
 |---|------------------------|-------------|
-| | | |
+| 1 | WASHES.md "eye/nose stay UNPAINTED (stage III)" produced paper-white bite-outs — reserved ≠ unpainted (005 gate defect 1, fixed in 006) | brief wording rule MEM-037; PLAYBOOK §4/§6 corrections |
+| 2 | WASHES.md "rump = palest zone" + fixed taupe alphas impossible under glaze-only paint — worker held base back, flagged in ASSUMPTIONS | ruled correct (MEM-038); PLAYBOOK §8 correction |
+| 3 | WASHES.md fox-cut mask list (9 masks) missed nose/ear tips — sage on the nose at 002 v1 | worker extended the cut inline (no geometry edit); brief lesson folded into MEM-037's class (spec completeness for cuts) |
 
 ## Stage-0 prediction vs outcome (scored at stage IV)
 
@@ -46,6 +52,8 @@ Outcome: (at stage IV)
 | 1 | HSV-mask bbox/probe numbers for fox body landmarks (stage-0 prep; warm background bracken flooded the mask — bbox spanned the whole frame) | probe declared VOID; landmark sheet built from gridded eyeball + closeup views; truth deferred to the §9 landmark-overlay check |
 | 2 | `verify: OK — 2 checkpoints bit-exact` after adopting fork C almost stood as the adoption gate | bit-exact proves determinism, not quality — the verdict issued from the regenerated whole-canvas view (adopt_whole.png) LOOKED at, verify recorded as support only |
 | 3 | fix5 whole-canvas "pre-R1 ghost" PANIC almost triggered a blind re-author | pixel-stat probe + geometry introspection proved the checkpoint held the R1-fixed state — the downscale read was wrong; lesson recorded MEM-034 (a verdict needs a cited look, and thin 2px lines vanish at thumbnail scale — closeups at native res are the instrument for line-level verdicts) |
+| 4 | 006 whole view read BLUE — almost issued as a catastrophic paint defect | channel-order reasoning (closeups warm + converted, whole blue + unconverted) identified the VIEW script as the defect; re-derived through the converted path and re-looked before any verdict (MEM-039) |
+| 5 | R1 merge: glm2's "topline 10%H too low / eye 43–44%W" claims almost adopted as defects | frame re-expression (canvas 43.5%W IS photo 47%W) + sheet check rejected them (MEM-040); ds2's measurements + the sheet stand |
 
 ## Stage-0 review hit-rate (scored at stage IV)
 
@@ -76,6 +84,30 @@ merged at stage-0 exit — 8 convergent items in STAGE0.md): (merged
 - Process receipts (MEM-034): fix4 verdict written from a truncated image
   read (no look) — caught by the fix5 whole-canvas contradiction; two
   rebuild chains ran with swallowed output. Both rules now in PLAYBOOK §6.3b.
+
+## Stage-II interim notes (2026-11-26, stage exit)
+
+- Wash mechanics settled from engine source (MEM-036): one canvas, log
+  order the only stacking; multiply route adopted (glazes over committed
+  ink); layers = organization tags only. 4 wash batches + 1 gate-fix batch
+  + 1 R1-fix batch (007 in flight at ledger-update time; its receipt lands
+  in STAGE2.md §8).
+- Worker relay: 2 grunter dispatches, 2 accepted redos (both inside cap,
+  both worker-caught), verify OK 7/7, 2 ASSUMPTIONS ruled by driver
+  (rump hold-back MEM-038; far-ear blade — verified good).
+- My gates: 005 CONDITIONAL PASS (3 blocking defects, all fixed in 006 —
+  eye/nose reserved-as-paper = brief spec defect MEM-037; near-ear cup;
+  tail-root wedge), 006 PASS.
+- R1 pair (stage exit): ds2 13 findings + glm2 13 — merged per MEM-033/
+  040/041: 5 adopted (stray line, back-crest gap, tail gutter, tail
+  mid-band value, background value) → batch 007; proportion/carriage
+  claims rejected on frame re-expression + sheet (topline-height, tail-
+  structure-inverted, chest-keel-V, eye-position); contradictions
+  recorded (MEM-041). Reviewer tile color reads were poisoned by the
+  pack's channel bug (MEM-039 corollary) — noted, shape reads unaffected.
+- Proxy-temptation events #4–#5 logged (blue-view panic; frame-mismatch
+  adoption near-miss). Zero proxy-issued verdicts: every gate/merge verdict
+  cites a viewed image + region.
 
 Driver-under-grade events (the pair mechanism catching the rubric):
 Round A — d1 near-frontal head graded "mild 3/4" by driver, "~70–90°
