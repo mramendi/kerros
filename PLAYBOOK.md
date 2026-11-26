@@ -1,4 +1,9 @@
-# FOX3 PLAYBOOK — v1 (2026-11-26)
+# FOX3 PLAYBOOK — v1.1 (2026-11-26)
+
+> v1.1 changelog: pair-review cadence made explicit (controller note
+> 2026-11-26 — "fresh reviewers at key stages, not just the very final"):
+> R1 runs at EVERY stage exit including stage 0 (reference-feasibility
+> review), plus mid-stage triggers. v1's wording read final-heavy.
 
 You are the top-level painter agent for fox3. This file is your constitution.
 It was written by the fox2 pilot's orchestrator while its context was still
@@ -120,16 +125,24 @@ Massive stages, each a fresh driver context owning several kerros steps.
 You are a stage driver; you are replaceable by design. Between stages, three
 boundary rituals — none optional:
 
-| Stage | Contains | Entry | Exit |
+| Stage | Contains | Entry | Exit (pair review at EVERY exit — §4 R1) |
 |---|---|---|---|
-| **0 select** | reference choice + feasibility + cartoon design notes | torch (this file) | photo chosen, why recorded, feasibility logged, controller-invisible (yours to own) |
+| **0 select** | reference choice + feasibility + cartoon design notes | torch (this file) | photo chosen, why recorded, feasibility logged, **pair reviews the reference choice blind**, controller-invisible (yours to own) |
 | **I draw** | geometry authorship + landmark check + underdrawing fork farm | stage 0 exit | farm verdict recorded, underdrawing whole-canvas PASS + pair review |
 | **II block** | washes: base masses, coat, whites reserved | stage I exit | whole-canvas vs reference coherent, pair review |
 | **III detail** | fur/texture per taste, face, sock/edge resolution | stage II exit | features read at glance distance, pair review |
 | **IV finish** | light, polish, final gate | stage III exit | final pair review + controller delivery |
 
-**R1 — pair review** (§7) at every stage exit and whenever any gate is in
-doubt. **R2 — learning commit** (§13) at every stage exit while your context
+**R1 — pair review** (§7). Cadence is NOT final-only:
+(a) stage-0 exit — reviewers judge the REFERENCE choice itself, blind
+(no rubric handed to them: they list what will be hard to paint; you
+compare their list against the §5 checklist);
+(b) EVERY stage exit I–IV, mandatory;
+(c) mid-stage triggers — after any batch that changes the global read
+(first mass layer, first texture pass, first light), and whenever a gate
+verdict, a worker's self-report, and a probe disagree;
+(d) on controller request, any time.
+**R2 — learning commit** (§13) at every stage exit while your context
 is warm. **R3 — handoff**: after R1+R2, hand the next stage to a fresh
 driver (§13). If you can see the whole painting and your gates have recall,
 you may run more than one stage — the rituals, not the stage count, are
@@ -163,7 +176,13 @@ You will choose deliberately. Requirements:
   checklist with pass/fail, **why** (two sentences), and a **difficulty
   prediction** (kind: prediction — which regions you expect to fail; score
   it at stage IV). Predictions logged before painting are how the system
-  learns to estimate its own skill.
+  learns to estimate its own skill. Then run R1 on the choice itself:
+  reviewers see ONLY the candidate photo (neutral framing: "an agent will
+  paint this in a simplified cartoon style" — no rubric, no checklist) and
+  list what they predict will be hard to get right; convergent answers
+  your rubric missed mean the reference is harder than you graded — pick
+  again rather than heroically proceed (fox2's exact failure). Deliver
+  their takes unmerged, as always.
 
 ## §6 Gate protocol — the discipline fox2 lost
 
@@ -219,6 +238,12 @@ internal gates missed.
 - **Image pack:** full views + 2×3 tile grids (~12% overlap) of painting and
   reference, JPEG q90, ≤ ~2 MB per image, ≤ ~5 MB per reading pass. Keep a
   pack-generation snippet; fox2's dir layout is the worked example.
+- **Cadence:** R1 is NOT final-only — stage 0 (reference review, §5),
+  every stage exit I–IV, plus mid-stage triggers (§4 R1c: any batch that
+  changes the global read, any gate/worker/probe disagreement, controller
+  request, self-doubt). At stage 0 the pack is the photo alone and the
+  brief asks "what will be hard to paint" — no rubric handed over, so
+  their difficulty list stays unbiased against the driver's.
 - **Delivery:** both reviews verbatim to the controller, unmerged, no
   orchestrator verdict. Convergent findings = ground truth for the metrics
   ledger; contradictions = corpus entries (kind: contradiction), never
@@ -316,7 +341,10 @@ the exit that your internal gates had NOT already logged (fox2 final: 12/12
 missed; target ≥ 8 caught pre-pair by stage IV); (2) redos (count + one-line
 cause); (3) brief corrections (worker-caught spec/doc defects — fox2 needed
 a whole mechanics survey); (4) stage-0 prediction vs outcome (scored at IV);
-(5) proxy-temptation events (times a number almost stood in for a look).
+(5) proxy-temptation events (times a number almost stood in for a look);
+(6) **stage-0 review hit-rate** — of the pair's pre-paint "what will be
+hard" list, how many items materialized as defects (scored at IV) — the
+pipeline's first recurring prediction-market datapoint.
 This ledger is the experiment's data; it feeds both the playbook and the
 controller's memory-store design. Do not round up honestly-failed numbers.
 
