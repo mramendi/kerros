@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "fox3",
+  "canvas": {
+    "w": 2400,
+    "h": 1350
+  },
+  "review_round": 0,
+  "layers": [
+    {
+      "name": "underdrawing",
+      "visible": true,
+      "ghost": 1.0
+    }
+  ],
+  "batches": [],
+  "cursor": {
+    "next_batch": 0,
+    "layer": "underdrawing"
+  }
+}

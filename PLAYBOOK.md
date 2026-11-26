@@ -1,9 +1,15 @@
-# FOX3 PLAYBOOK — v1.1 (2026-11-26)
+# FOX3 PLAYBOOK — v1.2 (2026-11-26)
 
-> v1.1 changelog: pair-review cadence made explicit (controller note
-> 2026-11-26 — "fresh reviewers at key stages, not just the very final"):
-> R1 runs at EVERY stage exit including stage 0 (reference-feasibility
-> review), plus mid-stage triggers. v1's wording read final-heavy.
+> v1.2 changelog: stage-0 exit learnings from fox3 Round A/B — stage-0
+> pair can force a re-pick (it did); head-angle items must be measured
+> in degrees (driver under-grades head turn, demonstrated 2×); driver
+> eyeball landmarks are provisional until the overlay check; same-lane
+> image-payload block mitigation (one image per message + incremental
+> writes). v1.1 changelog: pair-review cadence made explicit (controller
+> note 2026-11-26 — "fresh reviewers at key stages, not just the very
+> final"): R1 runs at EVERY stage exit including stage 0
+> (reference-feasibility review), plus mid-stage triggers. v1's wording
+> read final-heavy.
 
 You are the top-level painter agent for fox3. This file is your constitution.
 It was written by the fox2 pilot's orchestrator while its context was still
@@ -184,6 +190,16 @@ You will choose deliberately. Requirements:
   again rather than heroically proceed (fox2's exact failure). Deliver
   their takes unmerged, as always.
 
+  CORRECTION 2026-11-26 (fox3 stage-0 exit): this mechanism fired twice
+  in one day — see MEM-028. Practical additions: (a) have reviewers
+  state head/pose angles as MEASURED DEGREES, not labels ("near-profile
+  ~10–20° toward camera" beats "mild 3/4" — labels under-grade); (b)
+  the driver's own landmark eyeball sheet is provisional until the §9
+  overlay check — where cross-checked reviewer measurements and driver
+  eyeball disagree, the reviewers' numbers stand (MEM-029); (c) a
+  rejected Round-A reference is decision memory — archive its pack +
+  reviews (fox3: /srv/ssd/tmp/opencode/fox3-review-d1/), do not delete.
+
 ## §6 Gate protocol — the discipline fox2 lost
 
 1. **Whole canvas, always.** After EVERY accepted batch, view the ENTIRE
@@ -238,6 +254,13 @@ internal gates missed.
 - **Image pack:** full views + 2×3 tile grids (~12% overlap) of painting and
   reference, JPEG q90, ≤ ~2 MB per image, ≤ ~5 MB per reading pass. Keep a
   pack-generation snippet; fox2's dir layout is the worked example.
+  CORRECTION 2026-11-26 (fox3 stage-0): same-lane (pinned GLM) reviewers
+  can die on MULTI-IMAGE turns — "Provider blocked the response", 2/2
+  deterministic on a 7-image pack with batched reads; the DeepSeek lane
+  handled the identical pack fine. Working mitigation (Round B, held):
+  brief the same-lane reviewer to read images ONE per message and write
+  the review file INCREMENTALLY after each image (MEM-030). Cheapest
+  fix stays at the source: fewer/smaller pack images.
 - **Cadence:** R1 is NOT final-only — stage 0 (reference review, §5),
   every stage exit I–IV, plus mid-stage triggers (§4 R1c: any batch that
   changes the global read, any gate/worker/probe disagreement, controller

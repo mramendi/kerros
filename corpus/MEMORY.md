@@ -296,7 +296,65 @@ at each other with `links:` in both entries.
 
 ---
 
-Seed set: 26 entries. Realm census: painting-method 18 · harness 5 ·
-curriculum 3. The fox3 driver extends
+### MEM-027 head-grade divergence is below paint resolution
+- realm: painting-method · project: fox3 · kind: contradiction
+- provenance: fox3 stage-0 blind pair, 2026-11-26 — review-ds0.md
+  ("near-profile turned ~10–20° toward camera") vs review-glm0.md
+  ("genuine 3/4, muzzle angled a few degrees off profile"), same photo
+- links: PATH:/srv/ssd/tmp/opencode/fox3-review/review-ds0.md,
+  PATH:/srv/ssd/tmp/opencode/fox3-review/review-glm0.md, MEM-022
+- Body: The two reviewers LABEL the same head differently (≤~20° vs "a
+  few degrees" off profile) while ranking it #1 difficulty identically.
+  Label-only divergences that would not change any paint decision are
+  recorded, not refereed; structural divergences still go back to the
+  pair per §2. Practical test: would different labels pick different
+  colors/shapes? If no, it is a label.
+
+### MEM-028 stage-0 pair review is load-bearing (two catches, one day)
+- realm: curriculum · project: fox3 · kind: decision
+- provenance: fox3 stage-0 exit, 2026-11-26; STAGE0.md two-round record;
+  METRICS driver-under-grade events
+- links: MEM-021, MEM-009, PATH:projects/fox3/STAGE0.md
+- Body: The blind stage-0 pair caught the driver under-grading head turn
+  TWICE in one day (d1: near-frontal graded "mild 3/4" → reference
+  rejected, re-picked by the reviewers' own criterion; p2: mild 3/4
+  graded "strict profile" → kept, head made the most-scrutinized region).
+  Stage-0 pair review is not ceremony — it is the only instrument that
+  caught these. Stage-0 head-angle items must be MEASURED in degrees, not
+  labeled; this driver has a demonstrated under-grading bias on head turn.
+
+### MEM-029 driver eyeball landmarks are provisional until overlay
+- realm: painting-method · project: fox3 · kind: defect
+- provenance: fox3 stage-0 prep, 2026-11-26 — driver LANDMARKS.md v1
+  (grid-eyeball) vs pair cheat-sheets; tail-tip closeup
+  /srv/ssd/tmp/opencode/fox3_calib/tailtip_check.jpg
+- links: PATH:projects/fox3/LANDMARKS.md, MEM-028
+- Body: Driver's grid-eyeball landmark sheet carried four real errors the
+  pair's measured cheat-sheets caught: tail root placed mid-rump (it is
+  HIGH on the back contour — MEM-009's class), "pale tip" expectation
+  imported from fox2's photo (this tail tip is DARK), paw y-values beyond
+  frame height, fore paws merged into one. Rule: driver eyeball sheets
+  are provisional INPUT to the §9 overlay check; cross-checked reviewer
+  measurements win wherever they disagree; expectations imported from
+  past projects ("tails have pale tips") are not observations.
+
+### MEM-030 same-lane image-payload blocks and the working mitigation
+- realm: harness · project: * · kind: trap
+- provenance: fox3 stage-0, 2026-11-26 — two consecutive
+  "Provider blocked the response" failures (7-image pack, batch reads);
+  Round-B retry with mitigation succeeded (7 images, review-glm0.md
+  complete)
+- links: MEM-025, MEM-026, PATH:PLAYBOOK.md
+- Body: The pinned GLM same-lane reviewer can die on multi-image turns
+  ("Provider blocked the response", deterministic-looking, not transient —
+  2/2 on pack payloads). Working mitigation: instruct ONE image read per
+  message + incremental writes of the review file after each image; the
+  reviewer then completes the same pack. Cheapest fix at the source:
+  smaller/fewer pack images (CLAUDE.md §9 payload discipline).
+
+---
+
+Seed set: 31 entries. Realm census: painting-method 20 · harness 6 ·
+curriculum 5. The fox3 driver extends
 this file; the SQL+vector store migrates from it (entries → rows, kind →
 dictionary table, links → edge table, realm/project/provenance → columns).
