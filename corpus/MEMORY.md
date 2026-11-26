@@ -1,0 +1,302 @@
+# CORPUS — fox lane memory store, seed v1 (2026-11-26)
+
+Entry format (playbook §3): one claim per entry; evidence lives in separate
+entries/files connected via `links:`; corrections are new entries that name
+what they correct; provenance = a check that was actually run. This file is
+the pre-SQL form of the store: entries → rows, kind → dictionary table,
+links → edge table, realm/project/provenance → columns. Keep bodies
+parseable.
+
+Realm dictionary (open): painting-method | painting | harness | curriculum
+Kind dictionary (open): recipe | defect | trap | verdict | prediction |
+contradiction | decision
+
+Link conventions: MEM-<id> = another entry here; PATH: = a file path
+(relative to /srv/ssd/repos/kerros/ unless absolute). Evidence pairs point
+at each other with `links:` in both entries.
+
+---
+
+## painting-method · recipes
+
+### MEM-001 contour-first underdrawing grammar
+- realm: painting-method · project: fox2 · kind: recipe
+- provenance: fox2 fork farm verdict — three grammars farmed, all verify-OK
+- links: MEM-009, PATH:projects/fox2/studies/FORK_c.md,
+  PATH:projects/fox2/studies/FORK_a.md, PATH:projects/fox2/studies/FORK_b.md
+- Body: For cartoon foxes, author the underdrawing as ONE continuous
+  contour silhouette (tail→arc→chest→belly→rump→tail) rather than raw
+  polylines or mass rings; it produced the fewest, most confident marks and
+  won fox2's farm. Re-test under a cartoon taste target before canonizing
+  (fox2's target was realistic).
+
+### MEM-002 committed ink outline policy for cartoon targets
+- realm: painting-method · project: * · kind: recipe · status: prediction
+- provenance: kettu storybook article — wobbly ink pen line structurally
+  held its cartoon silhouettes; fox2 ghosted its pencil to 0.18 and
+  structural defects survived 14 gates
+- links: MEM-003, MEM-010, PATH:projects/fox2/studies/review-ds.md ("cutout
+  look" finding)
+- Body: HYPOTHESIS to farm in fox3: a COMMITTED ink contour (not ghosted
+  pencil) carries silhouette structure for cartoon style and acts as a
+  whole-image coherence device. Unproven; stage I farm decides.
+
+### MEM-003 whole-canvas gate after every batch
+- realm: painting-method · project: fox2 · kind: recipe
+- provenance: fox2 gate-log autopsy — final gate viewed a 502×482 region
+  crop; 12/12 defects found only by fresh whole-canvas reviewers;
+  mask-space pixel probe said "fixed" while pixels said detached
+- links: MEM-010, MEM-005, PATH:projects/fox2/stages/013.png
+- Body: After EVERY accepted batch, view the ENTIRE current canvas beside
+  the reference and issue the gate verdict from that view with pixel-cited
+  receipts. `accept`'s review images are region crops and round-numbered —
+  regenerate full-canvas views from checkpoints yourself. An eye on the
+  whole canvas ISSUES verdicts; numbers may only SUPPORT them.
+
+### MEM-004 fresh-eyes review pair protocol
+- realm: painting-method · project: fox2 · kind: recipe
+- provenance: 2026-11-25 pair run — two independent reviewers, one pass,
+  12/12 fox2 defects found; reviews archived verbatim
+- links: PATH:projects/fox2/studies/review-ds.md,
+  PATH:projects/fox2/studies/review-glm.md, PATH:docs/review-brief-template.md
+- Body: At stage exits, dispatch two independent reviewers (different model
+  lineages; GLM-lineage + DeepSeek-lineage) with a NEUTRAL brief: whole
+  canvas + reference + taste target, painting-first viewing order, no
+  history/verdicts/defect-dictionary, declared medium facts, hard fences
+  vs repos/memory/sibling reviews. Deliver unmerged; convergent findings =
+  ground truth; contradictions = corpus entries, not referee calls.
+  Controller keeps final human verdict.
+
+### MEM-005 fresh-context workers from written briefs
+- realm: painting-method · project: fox2 · kind: recipe
+- provenance: fox2 relay — 5 worker dispatches, all verify-OK, zero shared
+  context with the orchestrator
+- links: PATH:projects/fox2/PILOT.md, PATH:projects/fox2/WASHES.md,
+  PATH:projects/fox2/FUR.md, PATH:projects/fox2/FACE.md, PATH:projects/fox2/TAIL.md
+- Body: Spec-only worker dispatch works at Flash level: brief = taste
+  target verbatim + measured geometry + relevant traps + look-decide loop
+  with redo cap + structured report contract. Workers CAN and SHOULD view
+  images (region crops + whole canvas for placement) and must STOP if
+  display fails rather than imagine.
+
+### MEM-006 reference feasibility gate (phase zero)
+- realm: curriculum · project: fox2→fox3 · kind: recipe
+- provenance: controller's own review (2026-11-26): the reference itself —
+  artistic near-frontal 3/4 — was a rookie choice a human beginner would
+  also fail; fox2 then "heroically measured" instead of rejecting
+- links: MEM-011, MEM-013, PATH:projects/fox2/reference/ (photo, local)
+- Body: Choosing the reference is a skill gate: standing side profile or
+  mild 3/4, full body, separable legs, tail as one readable plume with
+  visible tip, uncluttered background, even light, head ≤ ~1/4 body length.
+  Record WHY chosen + a difficulty prediction before painting; artistic
+  poses are later-curriculum. Photo required (anti-tracing + structure
+  truth), construction from measurements only.
+
+### MEM-007 handoffs pass distillates, never history
+- realm: painting-method · project: fox2→fox3 · kind: recipe
+- provenance: fox2's polluted-orchestrator autopsy (this lane, 2026-11-25/26)
+- links: MEM-010, MEM-012
+- Body: Stage boundaries cross ONLY distilled artifacts (corpus entries,
+  metrics, briefs, manifests) — never raw conversation history. The
+  orchestrator's compounding priors ("whites are correct") were promoted
+  into later briefs in fox2; fresh-context workers were clean, the
+  through-line of judgment was not.
+
+### MEM-008 append-only geometry + records
+- realm: painting-method · project: fox2 · kind: recipe
+- provenance: fox2 mechanic — stale v1-copied mask coordinates caused a
+  KeyError detour; undo preserved honesty of the record
+- links: PATH:projects/fox2/README.md (traps list)
+- Body: Geometry dicts are append-only: never edit old coordinates, add
+  new measured entries (fox2: saddle, root_bridge, throat_seat2) and mark
+  stale ones frozen. Same for memory records (corrections are new entries).
+  Enables honest history and survives context death.
+
+## painting-method · defects (dictionary; each = one named failure mode)
+
+### MEM-009 raccoon-tail
+- realm: painting-method · project: fox2 · kind: defect
+- provenance: review pair, both reviewers independently, top-ranked
+- links: PATH:projects/fox2/studies/review-ds.md (defect 1),
+  PATH:projects/fox2/studies/review-glm.md (defect 1), MEM-011, MEM-002
+- Body: Tail reads as a separate thin banded object ("raccoon-like",
+  "scarf/feather"), square-cut base, paper gap to rump, unresolved tip.
+  THE beginner-killer region (also storybook v1's "red plate"). Fix
+  directions: construct tail as ONE plume mass rooted IN the rump
+  silhouette, band integration over banding, tip resolved. Both the fox2
+  construction AND its repair (007 numeric probe) failed; only fresh
+  whole-canvas eyes saw it.
+
+### MEM-010 half-width-edge
+- realm: painting-method · project: fox2 · kind: defect
+- provenance: worker A's own catch, verified at gate fix 002
+- links: PATH:projects/fox2/batches/002_tail_edges.py, MEM-009
+- Body: An "edge" stroke path drawn along a mass's spine reads HALF the
+  intended width — edges must be offset ~half the band width from the
+  spine. (fox2: tail drawn on tail_top spine → ~half-width band.)
+
+### MEM-011 mask-root-gap
+- realm: painting-method · project: fox2 · kind: defect
+- provenance: washes gate probe (19,228 px paper gap between tail-band and
+  torso masks) — but note: the probe's "fix" did not make the ROOT read
+  seated; see MEM-009
+- links: MEM-009, MEM-013, PATH:projects/fox2/batches/007_saddle_bridge.py
+- Body: Wash masks that meet like contour lines do leave paper gaps at
+  appendage roots — mask geometry must OVERLAP at roots. Pixel-count
+  overlap is necessary, not sufficient: re-check the ROOT REGION visually
+  after dependent layers.
+
+### MEM-012 disc-seams
+- realm: painting-method · project: fox2 · kind: defect
+- provenance: review pair (haunch + cheek discs read pasted-on); fox2's
+  5th hatch pass claimed to fix, pair disagreed
+- links: PATH:projects/fox2/studies/review-ds.md,
+  PATH:projects/fox2/studies/review-glm.md
+- Body: Mass-ellipse washes leave hard-edged discs; softening passes may
+  not survive later layers. Break edges while building the mass (edge
+  variation in the mask), not only with a late texture pass.
+
+### MEM-013 sticker-whites / paper-merge
+- realm: painting-method · project: fox2 · kind: defect
+- provenance: review pair (forehead patch misplaced vs reference; face
+  whites "placed right, valued wrong" — passed washes gate, failed face
+  gate); whites also merge with paper elsewhere
+- links: PATH:projects/fox2/studies/review-ds.md,
+  PATH:projects/fox2/studies/review-glm.md, MEM-016
+- Body: Reserved whites need (a) correct placement measured from the
+  reference, (b) a value pass once surrounding layers change (cream glaze
+  pre-light), (c) boundary treatment so they don't read as stickers or
+  merge into paper. Gate whites AFTER dependent phases.
+
+### MEM-014 stick-legs
+- realm: painting-method · project: fox2 · kind: defect
+- provenance: review pair — legs = featureless black sticks, no paws, one
+  leg floating above its shadow
+- links: PATH:projects/fox2/studies/review-ds.md, MEM-015
+- Body: Legs need mass taper at joints, paw articulation, and ground
+  contact (shadow touching paw). Cartoon simplification ≠ tube limbs;
+  "the fox must visibly stand."
+
+### MEM-015 floating-shadow
+- realm: painting-method · project: fox2 · kind: defect
+- provenance: review pair — snow ellipses not touching feet
+- links: MEM-014
+- Body: Contact shadows must intersect the object's silhouette edge;
+  detached ellipses read as floating objects.
+
+### MEM-016 pinprick-eyes
+- realm: painting-method · project: fox2 · kind: defect
+- provenance: review pair (both); cartoon-scale exaggeration permitted by
+  taste target would have helped
+- links: PATH:projects/fox2/studies/review-glm.md, MEM-013
+- Body: Eyes drawn true-to-photo scale read too small for cartoon; scale
+  expressive features to the taste target, not the photo.
+
+### MEM-017 knob-ears
+- realm: painting-method · project: fox2 · kind: defect
+- provenance: review pair (both)
+- links: PATH:projects/fox2/studies/review-ds.md
+- Body: Ears rounded into hemispheres with paint escaping the outline;
+  cartoon fox needs clean tall triangles with interior kept simple.
+
+## painting-method · verdicts (evidence entries)
+
+### MEM-018 fox2 gate-recall baseline (the number to beat)
+- realm: painting-method · project: fox2 · kind: verdict
+- provenance: METRICS baseline from fox2's full run + pair review
+- links: MEM-004, MEM-009, PATH:projects/fox2/README.md
+- Body: fox2's internal gates caught 0/12 defects later found by the
+  fresh-eyes pair; 4 justified redos during painting; 1 pre-paint geometry
+  defect caught by landmark-overlay check (that gate WORKED). fox3 A/B
+  target: internal-gate recall ≥ 8/12-equivalent before pair review.
+
+### MEM-019 storybook comparison is NOT an A/B
+- realm: painting-method · project: * · kind: verdict
+- provenance: survey of kettu-paintings/storybook + article, 2026-11-25
+- links: MEM-006, MEM-002
+- Body: storybook foxes (curled sleeping pose, no legs, ink outline, human
+  art direction by Johannes, no reference photo, uncounted iterations)
+  outread fox2, but the comparison is confounded by pose difficulty, human
+  involvement, model lineage, iteration count. Usable evidence for
+  MEM-002/003/006, not for "loops beat phasing".
+
+### MEM-020 GLM-lineage driver blind spots recur
+- realm: harness · project: fox2 · kind: verdict
+- provenance: same lane, same session: clobbered the same memory-file
+  heading twice ~40 messages apart; issued a final PASS from a 502×482
+  crop; overrode reviewer-contradicting evidence with numeric probes
+- links: MEM-003, MEM-007
+- Body: The GLM Flash lane, when warm and polluted, systematically
+  over-trusts its own priors (proxy substitution, self-confirmation).
+  Structural mitigations (whole-canvas gates, fresh-eyes pairs, distillate
+  handoffs) are required, not optional. Same lane with cold context +
+  receipts performed well (workers, landmark check) — pollution, not
+  capability, is the variable.
+
+## curriculum · predictions (score these at fox3 stage IV)
+
+### MEM-021 fox3 difficulty prediction (stage-0 seed; next driver re-predicts)
+- realm: curriculum · project: fox3 · kind: prediction
+- provenance: distilled from fox2 + review pair + storybook evidence;
+  to be replaced by the fox3 driver's own pre-paint prediction
+- links: MEM-009, MEM-006
+- Body: Baseline prediction for an EASY reference (side profile): tail-root
+  seating remains the #1 risk (MEM-009); then leg-ground contact (MEM-014/
+  015); whites placement (MEM-013). If the easy reference removes the pose
+  class entirely, recall should jump mainly from structure defects
+  disappearing — watch whether VALUE/INTEGRATION defects persist, which
+  would separate "hard reference" from "weak perception" as causes.
+
+### MEM-022 taste convergence across model families
+- realm: curriculum · project: fox3 · kind: prediction
+- provenance: controller ruling 2026-11-26 (two families holding the same
+  verbal anchor is sufficient)
+- links: MEM-004
+- Body: GLM driver + DeepSeek reviewers sharing only a VERBAL taste anchor
+  ("cute recognizable cartoonish fox"; picture-book test) will converge
+  enough for gate decisions. FALSIFIABLE: if the fox3 pair's style verdicts
+  diverge structurally, this prediction is contradicted — record it and
+  the taste anchor needs an image exemplar set, not just words.
+
+## harness · traps
+
+### MEM-023 review image numbering is round-based
+- realm: harness · project: kerros · kind: trap
+- provenance: fox2 worker reports + gate logs
+- links: PATH:kerros/CLAUDE.md
+- Body: `accept` review images number by review ROUND, not batch index —
+  they diverge after any undo. Use the paths accept prints; never infer.
+
+### MEM-024 marks images show darkening only
+- realm: harness · project: kerros · kind: trap
+- provenance: fox2 012 light batch gate
+- links: PATH:kerros/CLAUDE.md
+- Body: `marks` overlays only show darkening; lighten-only batches
+  (screen/gouache) need `_after` images or a measured ΔL.
+
+### MEM-025 silent failures in engine and harness
+- realm: harness · project: kerros · kind: trap
+- provenance: fox2 stages/ write silently failed (missing dir); probe
+  served stale __pycache__; subagent report absent from final message
+- links: PATH:kerros/CLAUDE.md
+- Body: Known silent-failure sites: cv2.imwrite on missing dirs (mkdir
+  stages/ first), stale __pycache__ in inline probes (clear before import),
+  subagent final messages that omit the payload (recover via
+  read_session(sessionID)). Never trust a "written/accepted" print for an
+  image you haven't opened.
+
+### MEM-026 model pin + background discipline
+- realm: harness · project: * · kind: trap
+- provenance: this lane, 2026-11-25/26
+- links: MEM-020
+- Body: Same-lane reviewer pin is `deeprelay/deeprelay/glm-5.3-flash`
+  (doubled provider prefix; bare form rejected by the subagent tool).
+  Subagent dispatches default `background: true`; continuations must embed
+  `sessionID` as an emitted argument, not prose.
+
+---
+
+Seed set: 26 entries. Realm census: painting-method 18 · harness 5 ·
+curriculum 3. The fox3 driver extends
+this file; the SQL+vector store migrates from it (entries → rows, kind →
+dictionary table, links → edge table, realm/project/provenance → columns).
