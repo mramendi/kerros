@@ -5,7 +5,7 @@
     "w": 2400,
     "h": 1350
   },
-  "review_round": 0,
+  "review_round": 23,
   "layers": [
     {
       "name": "underdrawing",
@@ -13,9 +13,38 @@
       "ghost": 1.0
     }
   ],
-  "batches": [],
+  "batches": [
+    {
+      "file": "000_heads.py",
+      "layer": "underdrawing",
+      "note": "R1 fix: head block split at the near ear (crown passes behind it), stop added at the brow, ears broadened close-set. Face guides unchanged (eye/nose/tear).",
+      "reads_canvas": false,
+      "bbox": [
+        898,
+        457,
+        1180,
+        806
+      ],
+      "accepted_at": "2026-11-26T15:39:23Z",
+      "checkpoint": "checkpoints/000.npy"
+    },
+    {
+      "file": "001_c_inkline.py",
+      "layer": "underdrawing",
+      "note": "MEM-002 hypothesis (storybook evidence): a cartoon target wants a committed line -- the ink contour structurally holds the silhouette in a way ghosted pencil does not. R1 fix round: single-coverage silhouette (open path jaw->crown; belly fur curtain owns the leg tops -- leg edges sliced from the spines at emergence), tail = silhouette's lead-edge climb (sag->root) + tail_brush ink contour (root->outer->tip cap->lead stub; near hind leg IN FRONT of the brush per ref hn/tail crop, so the lead edge below y1130 is uninked), face+ears INKED over the pencil block (ds#8), paw-arc toes derived from the leg spines.",
+      "reads_canvas": false,
+      "bbox": [
+        92,
+        457,
+        1182,
+        1291
+      ],
+      "accepted_at": "2026-11-26T15:39:24Z",
+      "checkpoint": "checkpoints/001.npy"
+    }
+  ],
   "cursor": {
-    "next_batch": 0,
+    "next_batch": 2,
     "layer": "underdrawing"
   }
 }

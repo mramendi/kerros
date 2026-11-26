@@ -1,5 +1,12 @@
-# FOX3 PLAYBOOK — v1.2 (2026-11-26)
+# FOX3 PLAYBOOK — v1.3 (2026-11-26)
 
+> v1.3 changelog: stage-I exit learnings — §6 gains the "truncated read is
+> not a look" + "rebuilds must print" receipt rules (MEM-034); §9 gains
+> MEM-031 (occlusion order decided by reference look BEFORE inking
+> junctions) and MEM-035 (catmull overshoot: double the vertex / split the
+> turn; isolate candidate paths to attribute artifacts); §7 gains the
+> merge rule MEM-033 (structural findings adopt wholesale; measured pixels
+> beat reviewer proportion priors; divergences → contradiction entries).
 > v1.2 changelog: stage-0 exit learnings from fox3 Round A/B — stage-0
 > pair can force a re-pick (it did); head-angle items must be measured
 > in degrees (driver under-grades head turn, demonstrated 2×); driver
@@ -225,6 +232,11 @@ You will choose deliberately. Requirements:
    verify (`verify` proves determinism, not quality), review-round
    numbering (≠ batch index after any undo — use the paths accept prints).
    Probes may SUPPORT a verdict; an eye on the whole canvas must ISSUE it.
+   3b. **Receipt discipline for views (MEM-034, fox3 stage-I):** an image
+   read that returns truncated is NOT a look — recover with trace_read or
+   re-read before narrating anything about it. Pipeline rebuild chains
+   (undo/accept/verify) must print their steps; a fully-swallowed chain
+   (`>/dev/null 2>&1`) cannot distinguish "rebuilt" from "no-op".
 4. **Gate after dependents:** values change as layers stack (fox2's face
    whites passed the washes gate and failed the face gate). When a region's
    value depends on later phases, re-gate it after those phases.
@@ -270,7 +282,12 @@ internal gates missed.
 - **Delivery:** both reviews verbatim to the controller, unmerged, no
   orchestrator verdict. Convergent findings = ground truth for the metrics
   ledger; contradictions = corpus entries (kind: contradiction), never
-  silently refereed by you.
+  silently refereed by you. Merge rule (MEM-033, fox3 stage-I): structural
+  findings (junctions, topology, missing parts, committed-line policy)
+  adopt wholesale; reviewer claims about the reference's PROPORTION or
+  CARRIAGE are generic-prior priors unless they cite pixels — the
+  driver's measured overlay/sheet wins those, and the divergence is
+  recorded as a contradiction entry either way.
 
 ## §8 Worker dispatch (stage execution)
 
@@ -307,6 +324,15 @@ internal gates missed.
 - Geometry is append-only, measured from landmark overlays (draw the planned
   coordinates ON the reference and LOOK — fox2's check caught two defects
   pre-paint), never copied from fox1/fox2 coordinates.
+- Fox3 stage-I results (2026-11-26, MEM-031/032/035): committed-ink
+  contour-first WON the farm (C; ghosted-pencil A runner-up, mass-rings B
+  archived 2nd loss) — the storybook hypothesis held. Before inking any
+  limb/tail/body junction, LOOK at the reference and decide occlusion ORDER
+  (who is in front); wrong order costs multi-round fixes. Underdrawing
+  topology = single coverage (one owner per visible line; MEM-032). Catmull
+  overshoot at sharp corners: double the corner vertex / split the turn
+  across intermediate points; attribute artifacts by rendering candidate
+  paths in isolation (MEM-035).
 
 ## §10 Defect dictionary (seeded; full entries in corpus/MEMORY.md)
 

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "name": "fox3-a",
+  "canvas": {
+    "w": 2400,
+    "h": 1350
+  },
+  "review_round": 4,
+  "layers": [
+    {
+      "name": "underdrawing",
+      "visible": true,
+      "ghost": 1.0
+    }
+  ],
+  "batches": [
+    {
+      "file": "000_heads.py",
+      "layer": "underdrawing",
+      "note": "shared head block for all fox3 underdrawing variants.",
+      "reads_canvas": false,
+      "bbox": [
+        851,
+        457,
+        1181,
+        786
+      ],
+      "accepted_at": "2026-11-26T05:58:51Z",
+      "checkpoint": "checkpoints/000.npy"
+    },
+    {
+      "file": "001_body.py",
+      "layer": "underdrawing",
+      "note": "contour-first: one continuous body silhouette + four legs.",
+      "reads_canvas": false,
+      "bbox": [
+        93,
+        544,
+        1001,
+        1272
+      ],
+      "accepted_at": "2026-11-26T06:15:40Z",
+      "checkpoint": "checkpoints/001.npy"
+    }
+  ],
+  "cursor": {
+    "next_batch": 2,
+    "layer": "underdrawing"
+  }
+}

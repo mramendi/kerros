@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "name": "fox3-c",
+  "canvas": {
+    "w": 2400,
+    "h": 1350
+  },
+  "review_round": 4,
+  "layers": [
+    {
+      "name": "underdrawing",
+      "visible": true,
+      "ghost": 1.0
+    }
+  ],
+  "batches": [
+    {
+      "file": "000_heads.py",
+      "layer": "underdrawing",
+      "note": "shared head block for all fox3 underdrawing variants.",
+      "reads_canvas": false,
+      "bbox": [
+        851,
+        457,
+        1181,
+        786
+      ],
+      "accepted_at": "2026-11-26T05:58:51Z",
+      "checkpoint": "checkpoints/000.npy"
+    },
+    {
+      "file": "001_c_inkline.py",
+      "layer": "underdrawing",
+      "note": "MEM-002 hypothesis (storybook storybook evidence): a cartoon target wants a committed line -- the ink contour structurally holds the silhouette in a way ghosted pencil does not. Geometry is IDENTICAL to A; only the outline policy differs: silhouette + legs get wobbly ink (the storybook pen), while the measured construction stays pencil.",
+      "reads_canvas": false,
+      "bbox": [
+        93,
+        544,
+        1014,
+        1273
+      ],
+      "accepted_at": "2026-11-26T06:15:45Z",
+      "checkpoint": "checkpoints/001.npy"
+    }
+  ],
+  "cursor": {
+    "next_batch": 2,
+    "layer": "underdrawing"
+  }
+}

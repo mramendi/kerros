@@ -1,4 +1,4 @@
-# fox3 — landmark working sheet (stage-I prep; overlay check still pending)
+# fox3 — landmark working sheet (stage-I prep; OVERLAY CHECK DONE 2026-11-26)
 
 Sources: `/srv/ssd/tmp/opencode/fox3_calib/p2_finegrid.jpg` (5%-step grid,
 driver eyeball) CROSS-CHECKED against the Round-B pair's measured
@@ -10,10 +10,31 @@ tail root placed mid-rump instead of on the back contour; paw y-values
 beyond frame height; fore paws merged into one). Original photo pixels,
 4288×2848. Percentages are of full frame (W×H = 4288×2848).
 
-**Still to do at stage I:** the §9 landmark-overlay check (draw planned
-coords ON the reference, LOOK, correct) — this sheet is input to that
-check, not a substitute. Near-ear-tip x has a known open discrepancy
-(driver 45%W vs ds 41%W) — settle it on the overlay.
+**§9 OVERLAY CHECK (2026-11-26, stage-I driver): DONE — sheet VERIFIED.**
+Planned coords drawn ON the full-res reference
+(`/srv/ssd/tmp/opencode/fox3-stage1/overlay_full.jpg` + head closeup
+`overlay_head.jpg`) and LOOKED at. Results:
+
+1. **Near-ear-tip x SETTLED: ds's 41%W confirmed; driver's 45%W REJECTED**
+   (on the overlay the driver triangle's apex floats in the gap right of
+   the near ear, ds's triangle tracks the ear's leading edge; overlay
+   reads the apex at ~41.5%W — cartoon geometry uses 41.5%W). Near ear
+   leans back slightly (tip ~1.5–2%W behind base center).
+2. **Head angle MEASURED (MEM-028 mandate): muzzle axis (eye→nose) drops
+   35.9° below horizontal** — inside the pair's 35–40° band, shallow end.
+   Head turn: **mild 3/4, ~10–20° toward camera** (ds's measured grade;
+   one visible eye + far ear as a narrow dark blade both confirm; glm's
+   "a few degrees" remains the recorded MEM-027 label divergence).
+   Low carriage confirmed: skull top only ~3.5%H above the back line,
+   eye ~7%H below it. DO NOT LEVEL THE MUZZLE stands.
+3. Confirmed on overlay: head square (~536×541 px), eye/nose/chin dots,
+   tail root HIGH on the back contour, tail spine/width/dark-tip box,
+   paw boxes, chest floor, belly sag, fox span (x 1–53%W, y 34–96%H).
+4. Minor corrections applied below: back contour's rump end reads ~43%H
+   (the level-42 claim rode ~1%H high at the rump; shoulder apex ~41.4%H
+   at x ≈ 36%W); bib cream boundary passes ~45.5%W just behind the eye,
+   angling to ~43.5%W at the jaw corner, then 43.5–44%W down the throat;
+   far ear tip ~(51%W, 34.75%H).
 
 Conversion to canvas when authored: canvas 2400×1350, photo 4288×2848 →
 fit-height scale 1350/2848 = 0.474; canvas = (orig_x × 0.474 + offset,
@@ -34,14 +55,17 @@ sits left-of-center with looking room right (ds: do NOT center the fox).
 - Back line: level at y ≈ 42% H (1196) from rump (x ≈ 10% W, 429) to
   withers (x ≈ 33% W, 1415), high point at the shoulder (~41.5% H);
   rump drops ~2–3% H below shoulder. One shallow arc, no sharp withers.
-  Skull top only ~3% H below... above back? ds: skull top ~38.5% H —
-  the head is carried FORWARD at back level, not up (low-carried head).
-- Ears: near ear base ~(42–44.5% W, 41% H), tip ~(41% W, 34.5% H) [DRIVER
-  DISCREPANCY: my grid read near tip at 45% W — settle on overlay],
-  near-vertical, dark inner cup, pale front rim. Far ear: base ~(47–50%
-  W, 40% H), tip ~(51% W, 35% H) — forward-leaning ~20–30°, narrow black
-  back (a blade, not a second full ear). Tips ~10% W apart, level.
-  Ear height ≈ 7% H ≈ 37% of head length.
+  [Overlay: rump end ~43% H, shoulder apex ~41.4% H at x ≈ 36% W —
+  shallow asymmetric arc, rump lower than shoulder, confirmed.] Skull
+  top only ~3.5% H above back (38.5% H) — the head is carried FORWARD
+  at back level, not up (low-carried head).
+- Ears: near ear base ~(42–44.5% W, 41% H), tip ~(41.5% W, 34.5% H)
+  [OVERLAY-SETTLED 2026-11-26: ds's 41%W confirmed, driver's 45%W
+  rejected — overlay refines to 41.5%W; near-vertical, leaning back
+  slightly], dark inner cup, pale front rim. Far ear: base ~(47–50%
+  W, 40% H), tip ~(51% W, 34.75% H) [overlay] — forward-leaning
+  ~20–30°, narrow black back (a blade, not a second full ear). Tips
+  ~9.5% W apart, level. Ear height ≈ 7% H ≈ 37% of head length.
 - Eye (ONE visible): (47% W, 49% H) = (2015, 1396) — small dark almond,
   ~2.5% W across (≈1/5–1/6 of head length; glm reads 1/6–1/7), dark
   tear-line toward the muzzle (fox-specific — keep in any stylization).
@@ -54,10 +78,14 @@ sits left-of-center with looking room right (ds: do NOT center the fox).
   536 px; head height without ears (skull 38.5% H → chin 57.5% H) ≈
   541 px — the head is SQUARE in profile before the ears.
 - Face split: cream wedge starts just under the eye, widens down jaw and
-  throat; orange/cream boundary passes just below the eye; lower half of
-  head cream, crown orange. One continuous pale mass mouth → chest.
+  throat; orange/cream boundary passes just below the eye [overlay:
+  ~45.5% W just behind the eye, angling to ~43.5% W at the jaw corner];
+  lower half of head cream, crown orange. One continuous pale mass
+  mouth → chest.
 - Neck→chest→bib: chest floor ~66% H; cream bib's front edge x ≈ 43–44%
-  W, lowest point ~66% H (~8% W forward of the front-leg attachment);
+  W [OVERLAY-REFINED 2026-11-26: ~45.5% W just behind the eye, angling
+  to ~43.5% W at the jaw corner, then 43.5–44% W down the throat],
+  lowest point ~66% H (~8% W forward of the front-leg attachment);
   bib hangs in long soft points (scallop where the photo has them).
 - Belly: sags to ~68.5% H at x ≈ 25–30%, rises to ~66% at the groin;
   fur clumps → scalloped edge truer than a hard curve.

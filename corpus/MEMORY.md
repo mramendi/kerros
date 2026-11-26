@@ -353,8 +353,83 @@ at each other with `links:` in both entries.
   smaller/fewer pack images (CLAUDE.md §9 payload discipline).
 
 ---
+### MEM-031 occlusion beats symmetry: read WHO is in front before inking junctions
+- realm: painting-method · project: fox3 · kind: defect
+- provenance: fox3 stage-I R1 fix rounds 2–6, 2026-11-26 — EMERGE(1065) put
+  the near hind leg BEHIND the tail; ref crop
+  /srv/ssd/tmp/opencode/fox3-stage1/ref_hn_tail.jpg shows the leg IN FRONT
+  (rust fur abuts the brush on both sides, tip tuft behind the leg)
+- links: MEM-017, MEM-009, PATH:projects/fox3/STAGE1.md
+- Body: At every limb↔tail↔body junction the driver must LOOK at the
+  reference and decide occlusion ORDER before deriving edge cuts — not
+  infer it from symmetry or from where lines are "tidy". The wrong order
+  produces either a leg floating inside the brush mass or a phantom lead
+  edge drawn through the leg. Two flips in one stage (tail-in-front, then
+  leg-in-front) cost 3 fix rounds; a 10-second crop look settles it.
 
-Seed set: 31 entries. Realm census: painting-method 20 · harness 6 ·
+### MEM-032 single coverage: every visible line is owned by exactly one stroke
+- realm: painting-method · project: fox3 · kind: decision
+- provenance: fox3 stage-I R1 merge, 2026-11-26 — doubled tail ribbon
+  (silhouette + tail_bottom double-cover), doubled chin line (jaw_guide
+  retracing the ink chin), rump contour drawn through the brush mass
+- links: MEM-019, PATH:projects/fox3/geometry.py, PATH:projects/fox3/STAGE1.md
+- Body: The underdrawing topology that finally gated: ONE open silhouette
+  path owns every exterior contour segment; interior boundaries are guides
+  that START where the exterior stroke ends (jaw_guide starts at the
+  notch, never retraces chin); mass interiors (tail brush) get their own
+  contour only for edges the silhouette does not draw (tail_brush owns
+  outer edge + tip cap + lead stub). Rule: before accepting, list each
+  drawn line and its owner; any line with two owners or zero owners is a
+  defect.
+
+### MEM-033 measured pixels beat reviewer priors (contradiction class)
+- realm: curriculum · project: fox3 · kind: decision
+- provenance: fox3 stage-I R1 merge, 2026-11-26 — both R1 reviewers
+  read the reference head as high-carried, muzzle ~27°, "raise the head";
+  three independent pixel measurements (stage-0 pair ×2 + §9 overlay
+  35.9°) all say low-carried 35–40°. Also ds1's tail "reads 2–3%W" vs
+  measured 163px = 6.8%W (width briefly widened to 195 on the claim,
+  REVERTED to measured)
+- links: MEM-027, MEM-028, PATH:projects/fox3/STAGE1.md
+- Body: Reviewer defect reports on PROPORTION/CARRIAGE of the reference
+  are priors from a generic fox unless they cite pixels; a driver-side
+  pixel measurement of the actual photo outranks them. Operational merge:
+  adopt structural findings (junctions, topology, missing parts) wholesale;
+  hold measurement claims to the sheet; record the divergence as a
+  contradiction entry. A measurement that loses to a reviewer's eyeball
+  is the driver-under-grade failure mode in reverse (MEM-028 symmetry).
+
+### MEM-034 a truncated image read is not a look (receipt discipline)
+- realm: harness · project: * · kind: trap
+- provenance: fox3 stage-I, 2026-11-26 — fix4_rump verdict written from a
+  truncated result without trace_read; caught when fix5's whole canvas
+  contradicted the claim; also rebuild chains with swallowed output
+  (>/dev/null 2>&1) left state indistinguishable from no-op
+- links: MEM-030, PATH:projects/fox3/STAGE1.md §6
+- Body: Two harness rules validated the hard way: (1) an image read that
+  comes back truncated is NOT evidence — recover it via trace_read or
+  re-read; never narrate what it "showed". (2) Pipeline rebuild chains
+  must print their steps (undo/accept/verify lines); a `&&`-chain with
+  all output swallowed proves nothing happened even when it did.
+
+### MEM-035 catmull overshoot at sharp turns: double the vertex, split the turn
+- realm: painting-method · project: * · kind: trap
+- provenance: fox3 stage-I fix rounds 7–10, 2026-11-26 — beak/knot at the
+  tail-root 150° corner and a spur at the nose tip; root fixed by
+  intermediate points + doubled corner vertex, nose spur was NOT head_front
+  (isolation render proved clean) but the nose_arc V's right arm crossing
+  the profile line
+- links: MEM-032, PATH:projects/fox3/geometry.py
+- Body: Catmull through a sharp direction change overshoots into a loop/
+  beak. Fix: (1) double the corner vertex (zero tangent), (2) split wide
+  turns across 2–3 intermediate points. Attribution method that worked:
+  render each candidate path IN ISOLATION on a scratch canvas — the path
+  that reproduces the artifact is the guilty one; guides poking past ink
+  edges (nose_arc) masquerade as ink defects.
+
+---
+
+Seed set: 35 entries. Realm census: painting-method 22 · harness 8 ·
 curriculum 5. The fox3 driver extends
 this file; the SQL+vector store migrates from it (entries → rows, kind →
 dictionary table, links → edge table, realm/project/provenance → columns).
