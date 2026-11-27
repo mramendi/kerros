@@ -61,8 +61,10 @@ You (an agent) are starting a painting in a fresh context. This section is
 the map; [`CLAUDE.md`](CLAUDE.md) is the **canonical loop protocol** — read
 it before batch 000 and follow it at the canvas; the pitfalls below are
 cross-referenced, not duplicated. [`projects/demo_smoke/`](projects/demo_smoke)
-is the worked example; `projects/fox/` is a full real session (11 batches,
-3 undos, with per-stage images and a project README).
+is the worked example. **The fox paintings** — three full agent-painted
+sessions (fox, fox2, fox3) plus the experiment playbook and defect corpus
+that drove them — live on the [`fox-nov2026`](https://github.com/mramendi/kerros/tree/fox-nov2026)
+branch (see *Experiments* below); main keeps only the engine and the demo.
 
 ### 1. Set up the session
 
@@ -81,7 +83,7 @@ is the worked example; `projects/fox/` is a full real session (11 batches,
    e.g. `underdrawing → snow/ground → body → socks → fur → face → sparkle →
    light`. One intent per batch; the log order is the physical stacking.
 
-### 2. Geometry pitfalls (bit us on the fox; cheap to avoid)
+### 2. Geometry pitfalls (bit us on the fox paintings; cheap to avoid)
 
 - Float masks are arrays, not bools: **combine with `np.maximum`**, never
   `|` (TypeError at exec time).
@@ -131,8 +133,9 @@ Additional hard-won mechanics:
   wrong (with `geometry.py` line receipts), what the reference actually
   shows, and the construction plan that fixes it. A human painter does this
   between versions subconsciously; an agent must write it down or the next
-  context repaints the same mistakes. (Fox v1's study lives in the box's
-  agent-memory `notes/drawing-fox.md`.)
+  context repaints the same mistakes. (A worked example — fox v1's study and
+  the v2 it produced — is on the `fox-nov2026` branch: `projects/fox2/PILOT.md`
+  and `projects/fox2/README.md`.)
 
 ### 5. Rebuilding after a determinism fix
 
@@ -160,7 +163,7 @@ memory: tried, rejected, why).
 A project is its log, so forking is a file-level copy with no VCS
 machinery:
 
-    python3 tools/fork.py projects/fox projects/fox-b --up-to 003 \
+    python3 tools/fork.py projects/demo_smoke projects/demo-b --up-to 003 \
         --why "tail from rump crest instead of loin dip"
 
 - `--up-to N` keeps batches 000..N; omit it to fork at the tip. The
@@ -221,12 +224,39 @@ kerros/
 ├── tools/
 │   └── fork.py               project fork helper (copy + truncate + FORK.md)
 ├── projects/demo_smoke/    worked example (six batches, one canvas-reading ink)
+│                           (the fox experiment sessions live on branch fox-nov2026)
 └── tests/                  acceptance tests (§12)
 ```
 
 A project contains `manifest.json`, `batches/`, `checkpoints/` (float32
 `.npy`, ~38 MB each, regenerable and gitignored), `review/` (check images,
 gitignored) and `render.png` (the current view).
+
+## Experiments (the fox paintings)
+
+Main carries only the engine and the worked example. The full experiment
+record — what this machine was *built to test* — lives on the
+**[`fox-nov2026`](https://github.com/mramendi/kerros/tree/fox-nov2026)**
+branch:
+
+- `projects/fox/`, `projects/fox2/`, `projects/fox3/` — three complete
+  agent-painted sessions (11 / 12 / 15 accepted batches), including
+  per-batch stage images, project READMEs and post-mortems.
+- `PLAYBOOK.md` — the stage pipeline constitution the fox sessions ran
+  under (v1.5.0, grown through four stages of after-action corrections).
+- `corpus/MEMORY.md` — 52 numbered lessons (MEM-001..052): painting
+  recipes, defect dictionary, reviewer-merge rules, traps, each with
+  receipts.
+- `projects/fox3/STAGE0..STAGE4.md` — the per-stage experiment records:
+  gates, pair reviews, defects found and rejected, prediction scoring.
+
+The branch is the same code lineage as main (no code divergence, only
+additions) — `git diff main fox-nov2026 -- kerros/ tests/` is empty.
+
+```bash
+git clone https://github.com/mramendi/kerros && cd kerros
+git checkout fox-nov2026        # the fox experiment archive
+```
 
 ## Provenance and license
 
