@@ -1,5 +1,10 @@
-# FOX3 PLAYBOOK — v1.4 (2026-11-26)
+# FOX3 PLAYBOOK — v1.4.1 (2026-11-26)
 
+> v1.4.1 changelog: stage-III exit learnings — §8 gains four brief-
+> discipline corrections (mask-roster/signature verification MEM-045,
+> geometry-anchored regions MEM-047, measurable zero-guards MEM-049,
+> stop-and-ask-as-win). Corpus grows MEM-043..049.
+>
 > v1.4 changelog: stage-II exit learnings — §4 row II gains the log-order/
 > multiply-route mechanics note (MEM-036); §6 gains the reserved-darks rule
 > (MEM-037); §7 gains the frame-declaration + sheet-arbitration merge rules
@@ -355,6 +360,18 @@ internal gates missed.
   by holding base pigment back under pale zones and FLAGS it in
   ASSUMPTIONS; the driver rules and records. Do not "fix" such a conflict
   by switching to opaque paint.
+
+  CORRECTION 2026-11-26 (fox3 stage-III exit, MEM-045/047/049): brief
+  discipline additions. (1) Verify mask rosters and op signatures from
+  source (grep geometry.py quoted keys; read api.py) before the brief
+  cites them — never from memory. (2) Express regions in canvas px
+  anchored to geometry (mask bboxes, mask scans, accepted-batch formulas),
+  not frame-relative fractions, and probe each region once at native res
+  before the brief ships. (3) Prefer measurable zero-guards ("0 changed
+  px outside X", per-band before/after means) over prose caution in
+  acceptance criteria. (4) Stop-and-ask rounds are wins: a worker that
+  halts on an incoherent spec surfaces a driver defect for free — rule
+  its questions in writing, amend the brief, continue the SAME session.
 
 ## §9 Fork farm (stage I)
 

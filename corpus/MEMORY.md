@@ -530,7 +530,89 @@ at each other with `links:` in both entries.
 
 ---
 
-Seed set: 42 entries. Realm census: painting-method 27 · harness 9 ·
-curriculum 6. The fox3 driver extends
+### MEM-043 (fox3 stage-III / angle-units lineage receipt)
+- claim: When porting tuned constants across projects (fox2→fox3 hatch
+  angles), the binding fact is the SOURCE project's accepted semantics,
+  not the apparent unit — fox2's brief stated verbatim "the engine reads
+  radians; that quirk is part of the tuned look". Porting them verbatim
+  (and ruling an angle-units assumption on that receipt) preserves the
+  approved appearance; "correcting" them would silently change the look.
+- realm: painting-method · project: fox3 · kind: recipe
+- provenance: fox2 FUR.md brief (verbatim quote), stage-III relay-A
+  ASSUMPTION 1, 2026-11-26.
+
+### MEM-044 (fox3 stage-III / feathering fix-forward)
+- claim: A worker-honestly-flagged under-powered pass (sock-top
+  feathering round 1) is fixed FORWARD by a second stronger pass with a
+  new seed, not by redoing the accepted batch — conditional-PASS gates
+  name the fix-forward route explicitly and the record keeps both
+  batches (009 conditional → 010 strengthens).
+- realm: painting-method · project: fox3 · kind: method
+- provenance: stage-III gate 009→010, g10_sockf before/after, 2026-11-26.
+
+### MEM-045 (engine / mask-roster drift)
+- claim: Geometry mask names drift between projects and grow over a
+  project's life (fox3: `tail` exists, `tail_brush` does not; `torso`,
+  `haunch`, `neck`, `rump_pale`, `shoulder_warm`…). A brief that cites
+  masks FROM MEMORY will hand the worker a NameError batch; verify the
+  roster (grep the quoted keys of geometry.py) and cite live names in
+  every brief. Same for op signatures — recover from api.py, don't
+  recall.
+- realm: painting-method · project: fox3 · kind: trap
+- provenance: relay-D stop Q2 (worker caught `tail_brush`), geometry.py
+  grep, 2026-11-26.
+
+### MEM-046 (engine / canvas_reading marker-first)
+- claim: A batch that reads the canvas must call `ctx.canvas_reading()`
+  BARE as the first statement of `commands(ctx)` (marker), then pull
+  content from the injected `cv` (e.g. `canvas = np.array(cv,
+  dtype=np.float32, copy=True)`; `lum = canvas.mean(axis=2)`) — content
+  does not come from the call's return. The 007-pattern; a brief that
+  writes `canvas = ctx.canvas_reading()` produces a worker stop-and-ask.
+- realm: painting-method · project: fox3 · kind: trap
+- provenance: relay-D stop Q1, 007_r1fixes source, FUR4.md amendment,
+  2026-11-26.
+
+### MEM-047 (fox3 stage-III / calibrate regions against the mask, not the frame)
+- claim: Region formulas built from frame-relative coordinates (reviewer
+  %x/%y or eyeballed fractions) land wrong when the subject occupies a
+  different frame fraction — the reference fox fills ~45% of its frame,
+  the canvas fox ~55%, so same-fraction crops miss. Express regions in
+  canvas px anchored to geometry (mask bboxes, torso-scan y-ranges,
+  accepted-batch region formulas) and verify each region with one
+  native-res probe before the brief ships.
+- realm: painting-method · project: fox3 · kind: trap
+- provenance: back-rim reference compare (naive fraction crop hit
+  foliage), relay-D stop round, verify_r1.py, 2026-11-26.
+
+### MEM-048 (fox3 stage-III / paper-vs-wash premise check)
+- claim: Before "filling" a pale band between painted regions, check the
+  band's VALUES: a pale READ can be (a) bare paper (fill it) or (b)
+  wash-value paint whose paleness is a green-grey cast against darker
+  neighbours (tint it). Diagnose by sampling the band's RGB against its
+  neighbours at native res. The rump/tail saddle bands were (b) — a
+  lum-gated paper-fill pass measured 31 changed px and fixed nothing;
+  three warm band-tint glazes closed them.
+- realm: painting-method · project: fox3 · kind: defect-class
+- provenance: relay-D stop Q4 + recalibrated P2 receipts (0.510→0.476
+  withers, 0.475→0.440 thigh), 2026-11-26.
+
+### MEM-049 (fox3 stage-III / zero-change criteria surface spec defects for free)
+- claim: Writing "0 changed pixels outside region X" style acceptance
+  criteria into a batch turns accidental contamination AND wrong region
+  premises into loud, cheap failures: relay B's tail-tip criterion
+  caught 611 px of contamination (one guarded redo fixed it), and relay
+  D's 0-changed-px report on P2 exposed the paper-premise defect before
+  any paint harm. Prefer measurable zero-guards over prose caution in
+  every batch spec.
+- realm: painting-method · project: fox3 · kind: method
+- provenance: relay-B ASSUMPTION 2 (611→4 px), relay-D P2 receipt,
+  2026-11-26.
+
+---
+
+Seed set: 49 entries. Realm census: painting-method 33 · harness 9 ·
+curriculum 6 · kind mix: trap 10 · defect-class 7 · method 9 · recipe 2
+(approx). The fox3 driver extends
 this file; the SQL+vector store migrates from it (entries → rows, kind →
 dictionary table, links → edge table, realm/project/provenance → columns).

@@ -5,7 +5,7 @@
     "w": 2400,
     "h": 1350
   },
-  "review_round": 31,
+  "review_round": 38,
   "layers": [
     {
       "name": "underdrawing",
@@ -24,6 +24,11 @@
     },
     {
       "name": "socks",
+      "visible": true,
+      "ghost": 1.0
+    },
+    {
+      "name": "fur",
       "visible": true,
       "ghost": 1.0
     }
@@ -140,10 +145,94 @@
       ],
       "accepted_at": "2026-11-26T21:20:58Z",
       "checkpoint": "checkpoints/007.npy"
+    },
+    {
+      "file": "008_fur.py",
+      "layer": "fur",
+      "note": "One fresh ink instance per pass: (1) warm dark back grain sweeping head\u2192tail over the coat above the mid-body, head and ears cut out; (2) vertical flank/belly hang below the ribcage; (3) tail hairs running along the brush, also seating the tail-root junction; (4) pale bone strokes on the bib boundary that break the clean ellipse read without leaving the bib; (5) taupe re-grain that re-integrates the haunch disc while keeping the rump the palest body zone (MEM-038: appearance governs); (6) short crown strokes that re-grain the accepted dome-right heal patch into temple fur shading \u2014 the cream wedge is cut, and the Y ramp keeps the eye/nose masses clean. Seeds 501-506 literal. The committed ink contour and wash masses stay visible through all strokes (line-and-wash).",
+      "reads_canvas": false,
+      "bbox": [
+        96,
+        504,
+        1155,
+        1164
+      ],
+      "accepted_at": "2026-11-26T21:51:17Z",
+      "checkpoint": "checkpoints/008.npy"
+    },
+    {
+      "file": "009_edgeres.py",
+      "layer": "fur",
+      "note": "Layer: fur. The accepted stockings are BAND CUTS on the leg spines: straight horizontal sock tops that read as hard boundaries. Two rust-grain hatch passes feather them (rust hairs crossing the cut, not a new band), and two quiet shadow_warm glazes place the articulation hints the reference shows: the hock tick on the hind pair (a .12) and a quieter elbow/knee hint on the front pair (a .10). Seeds 511-514 literal. No ink, no gouache, no geometry edits: rust hairs only where the legs already are, and the paws stay untouched.",
+      "reads_canvas": false,
+      "bbox": [
+        210,
+        952,
+        819,
+        1116
+      ],
+      "accepted_at": "2026-11-26T22:14:37Z",
+      "checkpoint": "checkpoints/009.npy"
+    },
+    {
+      "file": "010_sockfeather2.py",
+      "layer": "fur",
+      "note": "Layer: fur. Relay A's feather (seeds 511/512, op .35, length 22, band +-40 px) softened the stocking cuts but they still read near-straight at 1:1. Fix forward with a stronger pass concentrated at the boundary and crossing it steeply: longer fur_sock hairs (length 34, band +-20 px, angle 85) that START on the leg above the cut and tail across it, front pair then hind pair. Then two thin shadow_warm glazes (a .08) just above each cut -- a band on the leg side only, fading to zero at both its edges -- so the fur darkens toward the boot and the value step knocks back. Seeds 521-524 literal. Leg masks only: socks, paws and tail_tip are untouched. Redo note: the raw hn/hf band overlaps the tail tip's dark corner (tail_tip \u2229 band, x ~226-265); a 5 px dilation of tail_tip is subtracted from both hind regions so no hair or glaze reaches the tail -- the tail/sock light gap must survive at 0 changed px.",
+      "reads_canvas": false,
+      "bbox": [
+        216,
+        1020,
+        823,
+        1106
+      ],
+      "accepted_at": "2026-11-26T22:55:12Z",
+      "checkpoint": "checkpoints/010.npy"
+    },
+    {
+      "file": "011_facedetail.py",
+      "layer": "fur",
+      "note": "designed tear-line, and light last. Layer: fur. The eye and nose already carry their MASS value (batches 006/007); this batch adds DETAIL only. Order matters: shading glazes first (a warm socket ring so the eye sits IN the face; a near_black unifying glaze that deepens the almond and mutes the pencil ticks inside it; a soft jaw band where the creams meet the jaw; a faint low-muzzle warmth so the muzzle reads as volume), then the ONE designed ink mark -- the fox tear-line from the eye's lower rim toward the muzzle (geometry.ink_paths()[\"tear_line\"], applied mid-body at op .75 because the gouache must sit above it), and light LAST: a whisper of cream top-light on the nose button's upper-left and ONE small catchlight in the almond's upper-forward area (fox faces right). Seeds 531-537 literal. No new ink beyond the tear-line; creams stay one connected mass; nothing on the cream edges.",
+      "reads_canvas": false,
+      "bbox": [
+        904,
+        568,
+        1198,
+        799
+      ],
+      "accepted_at": "2026-11-26T23:01:37Z",
+      "checkpoint": "checkpoints/011.npy"
+    },
+    {
+      "file": "012_backrim.py",
+      "layer": "fur",
+      "note": "ONE screen pass riding the gate-approved back band of accepted 008_fur: the pale warm rim the reference shows where light catches the top edge of the coat \u2014 narrow, brightest over the rump/hip, narrowing forward, gone under the neck. Head, ears and creams are cut; the strip narrows with the Y ramp and the X ramp fades it out by x=1050. Seed 541 literal (screen). Quiet by design: a value bridge at whole-view scale, not a stripe.",
+      "reads_canvas": false,
+      "bbox": [
+        119,
+        452,
+        1058,
+        778
+      ],
+      "accepted_at": "2026-11-26T23:33:21Z",
+      "checkpoint": "checkpoints/012.npy"
+    },
+    {
+      "file": "013_r1fix2.py",
+      "layer": "fur",
+      "note": "R1 fixes: coat unify, three band tints, contact shadow, tip bridge.",
+      "reads_canvas": true,
+      "bbox": [
+        83,
+        529,
+        1302,
+        1350
+      ],
+      "accepted_at": "2026-11-27T01:10:30Z",
+      "checkpoint": "checkpoints/013.npy"
     }
   ],
   "cursor": {
-    "next_batch": 8,
-    "layer": "socks"
+    "next_batch": 14,
+    "layer": "fur"
   }
 }

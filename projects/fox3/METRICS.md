@@ -117,3 +117,35 @@ profile" by driver, "mild 3/4" by both → reference KEPT (inside the
 allowed class), under-grade recorded, head promoted to most-scrutinized
 region. Pattern: this driver under-grades head turn; stage-I overlay
 must measure head angle explicitly, not eyeball it.
+
+## Stage-III interim notes (2026-11-27, stage exit)
+
+- Painting: 5 worker dispatches (A fur/edges, B sock-feather-2+face,
+  C back-rim, D R1-fixes), 7 accepted batches (008–013 + redo), verify
+  OK 14/14 cumulative bit-exact. All multiply-route; no gouache needed
+  (the ruled-deviation path stayed unused).
+- Worker redos: 1 total (B's tail_tip guard — criterion-governed,
+  611→4 px contamination). Driver spec defects caught pre-paint: 5
+  (B tail-tip kiss; D's four stop-round findings — canvas_reading
+  marker, mask roster, roll sign, paper-premise MEM-048). All fixed in
+  briefs; none survived to a gate.
+- Stop-and-ask wins: B 2 assumptions ruled; D 1 stop round (4 findings),
+  recalibrated brief + same-session continuation — the Q4 recalibration
+  (band-tint instead of paper-fill) is the stage's biggest pre-paint save.
+- My gates: 008 PASS / 009 conditional (fix-forward 010) / 010+011 PASS
+  / 012 PASS / 013 PASS — every verdict a viewed native-res image +
+  region (zero proxy-issued verdicts; proxy temptations declined: 0).
+- R1 pair (stage-III exit, checkpoint 012): r1a (DeepSeek lineage) 15
+  defects, r1b (glm-5.3-flash) 13 — strong independent agreement on
+  seams/halos/contact/tip. Merge: 5 ADOPT (all pixel-verified in native
+  crops before adoption: haunch paper seam, coat value step, withers/
+  tail halos, paw contact, tip boundary) / 7 REJECT (committed geometry,
+  stage-0 pushes, style) / 6 DEFER (construction lines, sub-threshold
+  bleed, garnish). Reviewer coordinates re-expressed by anchor before
+  verification (MEM-040); sheet not needed — no contradiction escalated.
+- New proxy-temptation near-miss: the naive same-fraction reference
+  crop for the back-rim judged foliage as "reference" — caught by
+  reading the crop before believing it (MEM-047). No verdict issued.
+- Prediction ledger (stage-0 §37 items scored at stage IV, unchanged
+  this stage; fur-texture prediction: grain direction ~top-to-bottom on
+  flank reads well at 1:1 — row-IV final gate to score).
