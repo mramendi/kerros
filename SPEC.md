@@ -414,7 +414,7 @@ through them.
 ### 4.5 Checkpoints
 
 - After every accepted batch: `np.save` the canvas to `checkpoints/NNN.npy`
-  (float32, ~38 MB for 2400×1350×3 — fine on /srv/ssd).
+  (float32, ~38 MB for 2400×1350×3 — fine on a scratch disk).
 - `undo [n]`: truncate the last n batches from the manifest, MOVE their batch
   files to `batches/_undone/` (recoverable, out of the log — never-accepted
   drafts are unrelated to undo and stay where they are), DELETE the orphaned
@@ -426,7 +426,9 @@ through them.
   compares every computed checkpoint against the stored one, **bit-exactly**
   (`np.array_equal`), reporting the first mismatching batch index. Never
   writes to the project (non-destructive). This is the determinism test
-  (§12 item 1).
+  (§12 item 1). With no stored checkpoints at all, verify replays the log,
+  reports the clean replay, and exits 0 with a warning pointing at
+  `paint rebuild` — the fresh-clone state.
 
 ---
 
@@ -720,6 +722,9 @@ paint log [n]                              # manifest as readable list (slugs,
 paint verify                               # §4.5: full from-scratch re-render in
                                            #   a temp dir, bit-exact checkpoint
                                            #   comparison, non-destructive
+paint rebuild                              # replay the log and (re)generate every
+                                           #   checkpoint + render.png (checkpoints
+                                           #   are gitignored derived state)
 ```
 
 - `accept <file>` requires the filename to match `NNN_slug.py` with
@@ -928,9 +933,9 @@ images likewise.
 
 ### 13.1 Source
 
-- Engine: `akvarelli.py` from `kettu-paintings` (clone at
-  `/srv/ssd/repos/kettu-paintings`, HEAD `a55b18b260bc6a7771d57e3f6739d0470360fada`,
-  2 commits, 22 Nov 2026; upstream README: "Code and paintings by Kettu
+- Engine: `akvarelli.py` from `kettu-paintings` (HEAD
+  `a55b18b260bc6a7771d57e3f6739d0470360fada`, 2 commits, 22 Nov 2026;
+  upstream README: "Code and paintings by Kettu
   (Claude, made by Anthropic) together with Johannes Koski, 2026. Shared
   under the MIT License").
 - `LICENSE` = upstream MIT text; Kerros adds a line:

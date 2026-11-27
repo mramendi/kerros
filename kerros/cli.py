@@ -115,6 +115,11 @@ def build_parser():
     s = sub.add_parser("verify", help="full from-scratch re-render, bit-exact comparison")
     _add_common(s, suppress=True)
 
+    s = sub.add_parser("rebuild", help="replay the log and (re)generate every "
+                       "checkpoint + render.png — for fresh clones, checkpoints "
+                       "are gitignored")
+    _add_common(s, suppress=True)
+
     return p
 
 
@@ -307,13 +312,30 @@ def cmd_verify(args):
     data = {"match": bool(result.match),
             "first_mismatch": result.first_mismatch,
             "checked": result.checked}
+    if result.stored == 0:
+        data["stored"] = 0
+        text = ("verify: no stored checkpoints — the log replayed clean "
+                "(%d batch(es)); run `paint rebuild` to generate them"
+                % result.checked)
+        return data, [text], [], 0, text
+    data["stored"] = result.stored
     if result.match:
         text = "verify: OK — %d checkpoint(s) reproduced bit-exactly" % result.checked
         return data, [], [], 0, text
     text = ("verify: MISMATCH — first differing batch %s (%d checkpoint(s) checked)"
             % ("%03d" % result.first_mismatch if result.first_mismatch is not None
                else "?", result.checked))
+    if result.missing > 0:
+        text += ("\nnote: %d checkpoint(s) missing — `paint rebuild` regenerates "
+                 "the full set" % result.missing)
     return data, [], [text], 2, text
+
+
+def cmd_rebuild(args):
+    session = _open_session(args)
+    result = session.rebuild()
+    text = "rebuild: OK — %d checkpoint(s) written from the log" % result.batches
+    return {"batches": result.batches}, [], [], 0, text
 
 
 # --------------------------------------------------------------------- human
@@ -366,6 +388,7 @@ _HANDLERS = {
     "review": cmd_review,
     "log": cmd_log,
     "verify": cmd_verify,
+    "rebuild": cmd_rebuild,
 }
 
 

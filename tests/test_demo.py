@@ -2,24 +2,43 @@
 
 from __future__ import annotations
 
+import shutil
 import subprocess
 
 import numpy as np
+import pytest
 
 from helpers import REPO, run_paint
 
 DEMO = REPO / "projects" / "demo_smoke"
 
 
-def test_demo_exists_and_verify_exits_zero():
+@pytest.fixture(scope="session")
+def demo_ready(tmp_path_factory):
+    """The demo path with checkpoints present (a fresh clone is rebuilt in scratch)."""
+    sources = sorted((DEMO / "batches").glob("[0-9][0-9][0-9]_*.py"))
+    last = DEMO / "checkpoints" / ("%03d.npy" % (len(sources) - 1))
+    if last.is_file():
+        yield DEMO
+        return
+    root = tmp_path_factory.mktemp("demo_smoke")
+    shutil.copy(DEMO / "manifest.json", root / "manifest.json")
+    shutil.copytree(DEMO / "batches", root / "batches")
+    shutil.copy(DEMO / "render.png", root / "render.png")
+    proc = run_paint(["--project", root, "rebuild"])
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    yield root
+
+
+def test_demo_exists_and_verify_exits_zero(demo_ready):
     assert DEMO.is_dir()
     sources = sorted((DEMO / "batches").glob("[0-9][0-9][0-9]_*.py"))
     assert 4 <= len(sources) <= 6
-    proc = run_paint(["--project", DEMO, "verify"])
+    proc = run_paint(["--project", demo_ready, "verify"])
     assert proc.returncode == 0, proc.stdout + proc.stderr
 
 
-def test_demo_replay_and_render_are_deterministic(workdir):
+def test_demo_replay_and_render_are_deterministic(workdir, demo_ready):
     sources = sorted((DEMO / "batches").glob("[0-9][0-9][0-9]_*.py"))
     root = workdir / "replay"
     assert run_paint(["init", root]).returncode == 0
@@ -30,8 +49,8 @@ def test_demo_replay_and_render_are_deterministic(workdir):
 
     # The log, replayed, is the painting: bit-exact against the demo's
     # accepted-state checkpoint (the worked example's ground truth).
-    stored = DEMO / "checkpoints" / ("%03d.npy" % (len(sources) - 1))
-    assert stored.is_file(), "demo checkpoints must be present for verify"
+    stored = demo_ready / "checkpoints" / ("%03d.npy" % (len(sources) - 1))
+    assert stored.is_file(), "demo checkpoints must be present after demo_ready"
     fresh = np.load(root / "checkpoints" / stored.name)
     assert np.array_equal(fresh, np.load(stored))
 
