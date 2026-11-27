@@ -14,6 +14,7 @@ numbers.
 |------|---------------|--------------------------------------|----------------|
 | I | 13 (ds1) + 8 (glm1, overlapping) | 2 (head-reads-small with no stop; nose/jaw orphan dash) — the other convergent defects were already caught/being fixed in the R1 gate round in progress when the reviews landed | 11/13-class caught internally (2 missed by gates, caught by pair) |
 | II | 13 (glm2) + 13 (ds2) | 5 adopted-class items my gates had not logged: stray ink line into empty green right of the head (both reviewers); tail-right pale gutter; back-crest line-to-paint gap; tail mid-band too pale (ds2 luminance receipt); background/ground ~8–10% L too light (ds2 receipt) | stage-II internal gates caught 3 blocking defects pre-pair (eye/nose paper holes, near-ear cup, tail-root wedge) but missed the 5 above — recall this stage ≈ 3/8-class; the pair remains load-bearing |
+| IV | 23 (ds 038: 11 + glm 038: 12, snapshot state; ds's post-merge self-edit → 10 final items, see STAGE4 §6) | 1 (rump-peak topline bleed — dark warm wash crossing the committed ink contour onto the backdrop, ΔG=41 probed; halo class) | 0/1-class: the stage's only real defect was found by the pair, not the internal gates — the zone sat outside every pre-gate closeup frame (framing gap, → MEM-050). 22/23 findings rejected on receipts (coordinate drift, committed-design relitigations, native-res dissolutions). ds self-edit items (chin/nape/roach/edges) natively verified + rejected; roach refuted by ink probe. One pair, two text states — no second pair |
 
 ## Redos
 
@@ -43,7 +44,18 @@ belly shadow) · 3 tail hang (straight-down plume behind hind leg, high
 root) · 4 silhouette policy (fluffy vs clean, scallop-where-clumps) ·
 5 coat zoning + background value plan · 6 stylization trade (lean photo
 vs cute target).
-Outcome: (at stage IV)
+Outcome: (at stage IV) 2/6 fully materialized as defects (3 tail-root
+wedge at stage II, fixed 006; 4 silhouette topology at stage I, fixed
+pre-accept; 5 as the stage-II value defects 007 F4/F5), 1 partial
+(3: one real defect — root wedge — plus a persistent "flat plank"
+fidelity note rejected on committed structure at both stage-III and
+stage-IV pairs), 3 not materialized (1 head construction neutralized
+by the 35.9° measurement; 2 dark-on-dark separation held everywhere
+via geometry light-gaps; 6 stylization trade resolved deliberately —
+"thin front legs" reads are fidelity notes on committed geometry).
+Plus the stage-III interim fur-grain prediction: flank grain
+~top-to-bottom reads well at 1:1 — CONFIRMED at the row-IV closeups
+(g5_headright, d7). Verdicts itemized in STAGE4.md §7.
 
 ## Proxy-temptation events (times a number almost stood in for a look)
 
@@ -59,7 +71,12 @@ Outcome: (at stage IV)
 
 Pair's pre-paint "what will be hard" list (stage-0 blind reviews,
 merged at stage-0 exit — 8 convergent items in STAGE0.md): (merged
-2026-11-26) → items materialized as defects: __/__ (at IV)
+2026-11-26) → items materialized as defects: 6/8 (5–6/8 depending on
+#2's counting: #3 tail hang, #4 silhouette, #5 zoning/value, #7
+ground contact, #8 background value, plus #2's leg half; #2's
+dark-on-dark half held). Every materialized item was caught and fixed
+before stage IV — the pair's difficulty list predicted where the
+paint would actually leak.
 
 ## Stage-I interim notes (2026-11-26, updated at the R1 gate)
 
@@ -149,3 +166,38 @@ must measure head angle explicitly, not eyeball it.
 - Prediction ledger (stage-0 §37 items scored at stage IV, unchanged
   this stage; fur-texture prediction: grain direction ~top-to-bottom on
   flank reads well at 1:1 — row-IV final gate to score).
+
+## Stage-IV interim notes (2026-11-27, stage exit)
+
+- Phases 1–3 (pre-pair): driver closeup pass on committed 013 — 9
+  native closeups, all clean; mass-completeness MEM-037 PASS with 9
+  receipts (no dark at bare wash value); light logic COMPLETE (topline
+  rim, contact shadows, backdrop diagonal, ground band all present and
+  consistent); pre-pair §6 gate PASS. Polish relay skipped pre-pair.
+- R1 pair (round 038, checkpoint 013): ds-038 (DeepSeek lane) 11
+  findings, glm-038 (deeprelay glm-5.3-flash) 12 — merged claim-by-
+  claim against geometry source + driver-regenerated native crops +
+  numeric probes: 1 ADOPT (rump-peak topline bleed, ΔG=41 — halo
+  class), 22 REJECT with receipts (tail plank/seam/value-inverted =
+  committed structure + stage-0 item-3 attachment + r1a precedent;
+  crown patch = backdrop between ears; ankle pale bands refuted
+  numerically — hind strip probed DARKER than sock; back band =
+  committed 008/012 paint; face/ears/proportions = accepted design
+  MEM-033; contact tone refuted at all four feet). Reviewer-vs-
+  reviewer contradiction (tail fused vs seam) dissolved at native res
+  (MEM-040/041 arbitration).
+- Harness event (novel): dispatching driver session died mid-review —
+  its two reviewers were resumed by sessionID and DELIVERED to disk;
+  a second driver incarnation resumed, drafted §7 + merge-prep (one
+  bad pre-ruling: rump bleed called "sub-threshold" — refuted by
+  probe, corrected in STAGE4.md §6), then died before the merge; a
+  third incarnation (this record's author) completed §6/§7 from the
+  delivered reviews + own re-verification. The resumed ses_de5565*
+  sessions WERE the gate pair (ds/glm-038 themselves) — driver #3's
+  first record miscounted them as a second pair; one pair, two text
+  states (merge snapshot vs ds's post-merge self-edit), reconciled in
+  STAGE4 §6. Lesson → MEM-050, MEM-051.
+- Paint: batch 014_rumphalo (single masked screen lift, seed 601,
+  zero-guards on silhouette/ink/tail) dispatched to grunter from
+  FUR5.md — receipt + final §6 gate on checkpoint 014 lands in
+  STAGE4.md §8/§6.

@@ -5,7 +5,7 @@
     "w": 2400,
     "h": 1350
   },
-  "review_round": 38,
+  "review_round": 39,
   "layers": [
     {
       "name": "underdrawing",
@@ -229,10 +229,24 @@
       ],
       "accepted_at": "2026-11-27T01:10:30Z",
       "checkpoint": "checkpoints/013.npy"
+    },
+    {
+      "file": "014_rumphalo.py",
+      "layer": "fur",
+      "note": "fox3 stage-IV: lift the 008-family back-band halo above the rump-peak topline back to the sage field (screen-only, masked, seed 601).",
+      "reads_canvas": true,
+      "bbox": [
+        259,
+        552,
+        402,
+        587
+      ],
+      "accepted_at": "2026-11-27T02:40:44Z",
+      "checkpoint": "checkpoints/014.npy"
     }
   ],
   "cursor": {
-    "next_batch": 14,
+    "next_batch": 15,
     "layer": "fur"
   }
 }

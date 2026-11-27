@@ -609,10 +609,52 @@ at each other with `links:` in both entries.
 - provenance: relay-B ASSUMPTION 2 (611→4 px), relay-D P2 receipt,
   2026-11-26.
 
+### MEM-050 (fox3 stage-IV / a region in no closeup frame is unverified regardless of gate count)
+- claim: The stage-IV pre-pair pass read 9 native closeups + whole
+  views, all gates clean — yet the stage's ONE real defect (rump-peak
+  topline bleed crossing the ink contour) sat in a zone no closeup
+  framed (the tail-band crop framed the band's inner side; the
+  contour-crossing side was outside every frame); the pair's wider
+  reviewer frame caught it. Gate protocol: enumerate silhouette- and
+  contour-ADJACENT wash zones from geometry before building the
+  closeup set, and require one frame per zone — a region that appears
+  in no closeup is unverified no matter how many gates passed.
+- realm: harness · project: fox3 · kind: trap
+- provenance: stage-IV recall row (internal 0/1), merge crop d4 vs
+  g5_tailband framing, METRICS.md recall table, 2026-11-27.
+
+### MEM-051 (fox3 stage-IV / driver death mid-review: records must re-verify predecessors, not inherit them)
+- claim: A driver session died after dispatching its reviewers; the
+  reviewers were resumed by sessionID and DELIVERED to disk; a second
+  incarnation resumed, drafted merge-prep with one bad pre-ruling
+  ("sub-threshold feather class" for a ΔG=41 bleed — refuted by the
+  probe), then died before merging; a third completed the merge from
+  the delivered reviews + own re-verification. A partially-ruled
+  record left by a dead predecessor is INPUT, not authority — every
+  pre-ruling must be re-verified against regenerated views/probes
+  before it enters the merge; and reviewer files at shared paths must
+  be snapshotted before any resumed session can overwrite them.
+- realm: harness · project: * · kind: method
+- provenance: STAGE4.md §6 CORRECTION entry, merge_source/ snapshots,
+  session-probe of the foreign driver's reviewers, 2026-11-27.
+
+### MEM-052 (fox3 stage-IV / reviewer value-language claims are probed, not just looked at)
+- claim: A reviewer's value claim ("pale band breaking dark
+  continuity at the ankle") was refuted by sampling in the OPPOSITE
+  direction — the "pale strip" probed DARKER than the sock above it
+  (45 vs 65 RGB mean): natural wash accumulation, no discontinuity.
+  For merge arbitration of value-language findings, the native-res
+  LOOK shows what is there, but a region MEAN probe settles the
+  claimed direction (paler/darker than what, by how much) — sample
+  before ruling, the same discipline MEM-048 applies to premises.
+- realm: harness · project: fox3 · kind: method
+- provenance: ds-038 #5 refuted by probe (hind-ankle strips), merge
+  probe receipts in STAGE4.md §6, 2026-11-27.
+
 ---
 
-Seed set: 49 entries. Realm census: painting-method 33 · harness 9 ·
-curriculum 6 · kind mix: trap 10 · defect-class 7 · method 9 · recipe 2
+Seed set: 52 entries. Realm census: painting-method 33 · harness 12 ·
+curriculum 6 · kind mix: trap 12 · defect-class 7 · method 12 · recipe 2
 (approx). The fox3 driver extends
 this file; the SQL+vector store migrates from it (entries → rows, kind →
 dictionary table, links → edge table, realm/project/provenance → columns).

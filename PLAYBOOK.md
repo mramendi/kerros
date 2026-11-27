@@ -1,5 +1,12 @@
-# FOX3 PLAYBOOK — v1.4.1 (2026-11-26)
+# FOX3 PLAYBOOK — v1.5.0 (2026-11-27)
 
+> v1.5.0 changelog: stage-IV exit learnings — §6 gains the closeup-
+> coverage rule (enumerate contour-adjacent wash zones from geometry;
+> a region in no closeup frame is unverified, MEM-050); §7 gains the
+> value-probe merge rule (reviewer value-language claims are settled by
+> region-mean probes, not looks alone, MEM-052). Corpus grows
+> MEM-050..052.
+>
 > v1.4.1 changelog: stage-III exit learnings — §8 gains four brief-
 > discipline corrections (mask-roster/signature verification MEM-045,
 > geometry-anchored regions MEM-047, measurable zero-guards MEM-049,
@@ -274,6 +281,16 @@ You will choose deliberately. Requirements:
    conversion code path for whole views and tiles (split paths poisoned
    reviewer color reads in the stage-II pack).
 
+   CORRECTION 2026-11-27 (fox3 stage-IV exit, MEM-050): a whole view +
+   nine clean native closeups still gated 0/1 on the stage's one real
+   defect — the rump topline bleed sat in a zone NO closeup framed
+   (the tail-band crop framed the band's inner side only). The closeup
+   set is not free-form: enumerate every silhouette- and contour-
+   ADJACENT wash zone from geometry (mask bboxes + committed-ink
+   contour) BEFORE building frames, one frame per zone, both sides of
+   every committed contour. A region that appears in no closeup frame
+   is unverified regardless of how many gates passed.
+
 ## §7 Fresh-eyes review pair (R1)
 
 Two independent reviewers, whole canvas + reference + taste target, zero
@@ -332,6 +349,15 @@ internal gates missed.
   itself (tail pale-topped vs dark-brush), the overlay-measured sheet
   arbitrates — measured pixels outrank reviewer priors including when
   the reviewers disagree with each other; record the contradiction.
+
+  CORRECTION 2026-11-27 (fox3 stage-IV exit, MEM-052): value-language
+  findings ("pale band", "too dark", "inverted") are settled by a
+  region-MEAN probe — claimed direction (paler/darker than what, by
+  how many channels) — not by looks alone: ds-038's "pale ankle band
+  breaking dark continuity" probed DARKER than the sock above it
+  (45 vs 65 RGB mean; wash accumulation, no discontinuity). Look
+  shows what is there; the probe settles the claim's direction.
+  MEM-048's premise discipline, applied to reviewer claims.
 
 ## §8 Worker dispatch (stage execution)
 
