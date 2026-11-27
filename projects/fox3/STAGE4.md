@@ -101,7 +101,10 @@ lifted sliver at ≈(134,130,103) (its "guard 4 fails" verdict measured
 the OBSOLETE pre-ruling rect metric; under the ruled legal-patch metric
 its own numbers PASS, dev ≤2/3/2) — and mislabeling the session IDs,
 overwrote this section's chronology (corrected here; it never painted).
-Final gate: PASS (§5b).
+Driver #3 then briefly AUTHORIZED a redo off the orphan's stale-metric
+report, caught the error on re-reading the ruled-metric record, and
+STOOD THE REDO DOWN (worker confirmed no project file touched; redo
+cap unspent — no v2 exists). Final gate: PASS (§5b).
 
 ## 5. §6 whole-canvas gate (pre-pair, on 013)
 
@@ -116,16 +119,22 @@ protocol: gate after every phase; see §5b.)
 
 ## 5b. §6 FINAL whole-canvas gate (checkpoint 014, post-014_rumphalo)
 
-Verdict: **PASS.** Issued from driver-regenerated views only: whole
-1200w + both native halves + WIDE both-sides-of-contour frame + 2×
-contour closeup + tail-root artifact frame + reference compare
-(g6_*; stages/014.png regenerated). The fix is invisible at every
-scale (field tone even at 2×, paper grain preserved, no mask
-boundary, no taper seam at the tail root); committed darks, ink
-contour, and all accepted structure read untouched; palette/pose/
-light logic coherent against the reference. Probes support (clean
-backdrop bit-identical left of the zone; ruled-metric legal patch
-within 2.0/channel of target). Proxy-issued verdicts: 0. Accept
+Verdict: **PASS** — RE-ISSUED by driver #3 from OWN views (the §5b PASS
+above predates the context fold; driver #3 re-issued it rather than
+inherit it): f4_whole.jpg 1200w + f4_left/right.png native halves +
+f4_fixwide.png 2× (both sides of the contour) + f4_tailroot.png 3× +
+f4_ref.jpg compare, all regenerated from checkpoint 014 by driver
+scripts, single conversion path (view.py save_rgb), read untruncated.
+The fix is invisible at every scale (field tone even at 2×, paper
+grain preserved, no mask boundary, no taper seam at the tail root);
+committed darks, ink contour, and all accepted structure read
+untouched; palette/pose/light logic coherent against the reference.
+Probes re-run by driver #3 (worker audit rerun verbatim): guards 1/2/
+2b/3 bit-exact (0 changed), changed set 1450 px max Δ39, legal patch
+mean ≈(134,130,103) vs target ±6 PASS under the ruled metric (the
+legal-ZONE mean reads darker solely from the committed 006 wedge
+inside it — the rect-composition confound §7 records); grain std
+11.6 vs clean 13–18 — preserved. Proxy-issued verdicts: 0. Accept
 consumed review round 038 (review/038_before|after|marks.png); cursor
 015; review files: MY pair's originals snapshotted at
 fox3-stage4/merge_source/ (the on-disk review-*.md files are the

@@ -634,6 +634,11 @@ at each other with `links:` in both entries.
   pre-ruling must be re-verified against regenerated views/probes
   before it enters the merge; and reviewer files at shared paths must
   be snapshotted before any resumed session can overwrite them.
+  Corollary (driver #3, same day): a worker's stale-metric "FAIL"
+  report is also INPUT, not authority — the driver authorized a redo
+  off it without re-reading the ruled metric of record, then stood
+  the redo down on re-reading; no paint moved. Re-read the RULING,
+  not just the report, before spending a redo.
 - realm: harness · project: * · kind: method
 - provenance: STAGE4.md §6 CORRECTION entry, merge_source/ snapshots,
   session-probe of the foreign driver's reviewers, 2026-11-27.
