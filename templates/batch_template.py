@@ -22,8 +22,9 @@ def commands(ctx):
     # statement of commands() (SPEC §5.3), and makes the batch order-dependent.
     #
     # TODO: one region, one intent.  Example:
+    #   from kerros.geometry import distance_field
     #   sky = api.poly_mask([(0, 640), (2400, 640), (2400, 500), (0, 500)], blur=4)
-    #   ctx.set_reach(sky)
+    #   ctx.set_reach(distance_field(sky))  # reach wants distance-to-edge in PIXELS, NOT the 0..1 mask (mask as reach = paints ~nothing)
     #   api.glaze(cv, sky, (0.78, 0.84, 0.93), a=0.5, seed=101)
     #
     # Seeds: gouache() and screen() REQUIRE an explicit seed= (the wrapper

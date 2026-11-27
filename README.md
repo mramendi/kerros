@@ -20,7 +20,9 @@ the loop protocol an agent follows at the canvas.
 ## Quickstart
 
 Python **3.13** is required (the box's default `python3` is 3.9 and has no
-OpenCV). The venv is local and not committed. Dependencies are in
+OpenCV). (pyproject's floor is 3.10, but 3.13 is the only proven
+environment — use it unless you enjoy debugging wheel availability.) The
+venv is local and not committed. Dependencies are in
 [`requirements.txt`](requirements.txt) (proven pins; `pyproject.toml` carries
 the loose ranges) — **install them before first use**:
 
@@ -29,15 +31,18 @@ cd kerros
 python3.13 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/pip install -e .
+source .venv/bin/activate
 .venv/bin/paint --version
 ```
 
-`paint` lives at `kerros/.venv/bin/paint`; no shell-profile changes are made.
+With the venv active (or via `.venv/bin/paint` from the repo root), `paint`
+is on PATH; the examples below use bare `paint` for brevity.
 
 ```bash
 paint init projects/my_painting                 # canvas pinned 2400x1350
 paint --project projects/my_painting batch new sky
 #   edit batches/000_sky.py (one region, one intent, explicit seeds)
+#   (set LAYER to your layer name — `accept` creates the layer)
 paint --project projects/my_painting audit  projects/my_painting/batches/000_sky.py
 paint --project projects/my_painting accept projects/my_painting/batches/000_sky.py
 #   READ the 2-3 review PNGs printed by accept
@@ -54,6 +59,14 @@ paint --project projects/my_painting review --full                 # check image
 Every command accepts `--json` and emits
 `{"ok", "command", "data", "warnings", "errors"}`. Exit codes: `0` ok,
 `1` usage, `2` audit/verify/accept failure, `3` manifest/IO error.
+
+### First run: prove the install on the demo
+
+The demo's checkpoints are derived state and gitignored, so a fresh clone
+ships without them and `paint verify` will say so. Run
+`paint rebuild --project projects/demo_smoke` (~20 s), then
+`paint verify --project projects/demo_smoke` → "OK — 6 checkpoint(s)
+reproduced bit-exactly" — the determinism proof.
 
 ## Using kerros end to end (agent guide)
 
@@ -116,7 +129,7 @@ Additional hard-won mechanics:
   few per turn** and end the turn after big reads — providers cap request
   size (base64 images ride in every request until context folds them), and
   a 413/content-filter failure mid-painting is almost always payload, not
-  censorship (see the box incident notes).
+  censorship.
 
 ### 4. Finish honestly
 
@@ -138,6 +151,10 @@ Additional hard-won mechanics:
   and `projects/fox2/README.md`.)
 
 ### 5. Rebuilding after a determinism fix
+
+The one-command version: `paint rebuild` replays the log and regenerates
+every checkpoint + render.png from scratch; the recipe below is the
+preserve-the-records variant.
 
 Accepted checkpoints are derived state. After fixing a batch's seeds (or
 any content fix that can't go on top): preserve the session record
@@ -275,8 +292,13 @@ clip and the missing `Ink.clear()` are kept deliberately). MIT — see
 .venv/bin/python -m pytest
 ```
 
+Run `paint rebuild --project projects/demo_smoke` first if you cloned fresh
+(the demo ships without checkpoints); the suite regenerates them into a
+scratch copy itself, and honors `KERROS_TMP_DIR` for scratch placement.
+
 The suite implements SPEC §12 items 1–10 (cross-process determinism, undo,
 toggle/ghost, double-composite protection, ghost proportionality, seedless
 audit, audit cases, CLI contract, ink-order safety, demo smoke). Test
-projects are created under `/srv/ssd/tmp/opencode/kerros-tests` so the ~38 MB
-checkpoints stay off the small root disk.
+projects are created under `$KERROS_TMP_DIR/kerros-tests` (default:
+`<system tempdir>/kerros-tests`) so the ~38 MB checkpoints stay off the repo
+checkout and, on the box, off the small root disk.

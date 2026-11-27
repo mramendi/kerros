@@ -471,6 +471,13 @@ class VerifyResult:
     match: bool
     first_mismatch: int | None
     checked: int
+    stored: int
+    missing: int
+
+
+@dataclass
+class RebuildResult:
+    batches: int
 
 
 # --------------------------------------------------------------------- session
@@ -837,6 +844,8 @@ class Session:
         try:
             canvas = engine.new_canvas()
             checked = 0
+            stored = 0
+            missing = 0
             first = None
             for i, entry in enumerate(self.batches):
                 self._execute_batch(self.batch_path(entry), canvas, index=i, ghost=1.0)
@@ -844,18 +853,41 @@ class Session:
                 stored_path = self.checkpoint_path(i)
                 ok = False
                 if stored_path.exists():
+                    stored += 1
                     try:
-                        stored = np.load(stored_path)
+                        disk = np.load(stored_path)
                     except (OSError, ValueError):
-                        stored = None
-                    ok = (stored is not None and stored.shape == canvas.shape
-                          and np.array_equal(stored, canvas))
+                        disk = None
+                    ok = (disk is not None and disk.shape == canvas.shape
+                          and np.array_equal(disk, canvas))
+                else:
+                    missing += 1
                 if not ok and first is None:
                     first = i
                 checked += 1
-            return VerifyResult(match=first is None, first_mismatch=first, checked=checked)
+            return VerifyResult(match=first is None, first_mismatch=first,
+                                checked=checked, stored=stored, missing=missing)
         finally:
             shutil.rmtree(tmpdir, ignore_errors=True)
+
+    # -- rebuild ----------------------------------------------------------
+    def rebuild(self):
+        """Replay the log from scratch and regenerate every checkpoint + render.png.
+
+        The log is the painting: checkpoints and the rendered view are derived
+        state (gitignored), so a fresh clone regenerates them here.  Never
+        touches review/ or manifest.json.
+        """
+        if not self.batches:
+            raise BatchError("nothing to rebuild — the log has no batches")
+        self.checkpoints_dir.mkdir(parents=True, exist_ok=True)
+        normalize_engine_globals()
+        canvas = engine.new_canvas()
+        for i, entry in enumerate(self.batches):
+            self._execute_batch(self.batch_path(entry), canvas, index=i, ghost=1.0)
+            np.save(self.checkpoint_path(i), canvas)
+        self.render()
+        return RebuildResult(batches=len(self.batches))
 
     # -- layer / batch file helpers ---------------------------------------
     def layer_new(self, name):
