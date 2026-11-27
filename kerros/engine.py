@@ -1,6 +1,6 @@
 # Kerros vendored engine.
 # Source: akvarelli.py from the kettu-paintings project (storybook/akvarelli.py),
-#         https://github.com/mramendi/kettu-paintings (local clone: /srv/ssd/repos/kettu-paintings)
+#         https://github.com/johanneskoski/kettu-paintings
 # Commit: a55b18b260bc6a7771d57e3f6739d0470360fada (2026-11-22)
 # License: MIT — Copyright (c) 2026 Johannes Koski and Kettu (Claude)
 # This file is a VERBATIM copy of the upstream file: the comment block above is

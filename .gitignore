@@ -9,5 +9,7 @@ projects/*/checkpoints/
 projects/*/review/
 projects/*/stages/*_half.png
 
-# reference photos: kept local only (CC BY-SA 4.0, attributed by URL in project READMEs)
+Reference photos: kept local only — the fox3 reference is CC BY-SA 2.0
+(Maarten Nijman, Wikimedia Commons, attributed by URL in the project README);
+attributed by URL in project READMEs regardless of license.
 projects/*/reference/

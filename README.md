@@ -2,7 +2,7 @@
 
 Incremental, layered painting for agents: a deterministic session runner over
 the unmodified watercolour engine from
-[kettu-paintings](https://github.com/mramendi/kettu-paintings) (`akvarelli.py`,
+[kettu-paintings](https://github.com/johanneskoski/kettu-paintings) (`akvarelli.py`,
 MIT — code and paintings by Kettu (Claude, made by Anthropic) together with
 Johannes Koski, 2026).
 
