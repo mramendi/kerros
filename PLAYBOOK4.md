@@ -415,6 +415,16 @@ Added from the fox3-exit / A/B sessions:
 - **STATE.md ≤4096 bytes is a hard cap** — measure before claiming;
   promote stale items to the journal instead of hoarding (fox3's driver
   needed three trims and one dishonest commit message to learn this).
+- **Web research dispatches; it never runs in the driving context**
+  (controller, 2026-11-28): search-in-main is a context-explosion culprit —
+  "FULLY FETCH, read past truncation" turns one honest lookup into a
+  multi-hundred-KB page in the primary's context, while a dispatched
+  researcher absorbs the page mass in its own foldable context and returns
+  claim lines + URLs. Default leg `general` (free ladder, web allowed);
+  `skill-reviewer-*` for craft/anatomy sources. Inline websearch/webfetch
+  only for one statable fact per question — the same bright line as source
+  research. A guide survey (§5bis) IS a dispatch: hand the researcher the
+  source-coverage checklist with the question.
 
 ## §12 Metrics ledger (carried + rejection-rate row)
 
