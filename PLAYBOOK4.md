@@ -711,8 +711,11 @@ stays. Corrections are read as part of the section.
 
 ---
 
-— v2.0.0-draft.3 2026-11-28 (draft.1 same day; draft.2 from the
-controller's human review of draft.1 — subject-scoped guides, merged
+— v2.0.0-draft.4 2026-11-28 (draft.4: later-exit doubt → skill-reviewer
+seats mandatory, capped clarification continuations "let teachers do their
+work" — controller; draft.3 2026-11-28 from the agentic Sonnet plan-review;
+draft.2 from the controller's human review of draft.1 — subject-scoped
+guides, merged
 guide+selection stage with applicability loop-back, exit-candidate-only
 three-seat review with three-call cap; draft.3 from the agentic Sonnet
 plan-review — occlusion-pass artifact + acceptance test, stage-I
