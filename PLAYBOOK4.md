@@ -1,4 +1,8 @@
-# FOX4 PLAYBOOK — v2.0.0-draft.5 (2026-11-28)
+# FOX4 PLAYBOOK — v2.0.0-draft.6 (2026-11-28)
+
+> **draft.6 changelog (controller, 2026-11-28):** FE adoption commit
+> discipline — corpus-first, playbook amendments only at stage exits, atomic
+> commits (no uncommitted governing-file edits: git is the only history).
 
 > **draft.5 changelog (controller, 2026-11-28):** live process-improvement
 > channel added — `PROCESS-FEEDBACK.md` (project root, append-only, no
@@ -677,14 +681,33 @@ phases, gates, merge dispositions, metrics, handoff notes). Commit the
 arc repo. Local-only unless the controller has opened the remote.
 
 **PROCESS-FEEDBACK.md disposition (NEW — controller directive
-2026-11-28):** the R2 commit MUST read `PROCESS-FEEDBACK.md` (project
-root) and disposition EVERY entry made since the last R2: **adopt** (→
-a PLAYBOOK4/corpus amendment, cited in the R2 record), **reject** (→
-reason recorded in the R2 record), or **defer to controller** (→ listed
-in the stage record's open questions). The file itself is never edited —
-dispositions live in the R2 record, referenced by FE number. This is the
-loop that makes live complaints become process changes *during* the arc,
-not only at post-mortems; entries with no disposition are an R2 failure.
+2026-11-28; commit-discipline sharpening same day):** the R2 commit MUST
+read `PROCESS-FEEDBACK.md` (project root) and disposition EVERY entry
+made since the last R2: **adopt** (→ amendment, cited in the R2 record),
+**reject** (→ reason recorded in the R2 record), or **defer to
+controller** (→ listed in the stage record's open questions). The file
+itself is never edited — dispositions live in the R2 record, referenced
+by FE number. This is the loop that makes live complaints become process
+changes *during* the arc, not only at post-mortems; entries with no
+disposition are an R2 failure.
+
+**Adoption commit discipline (controller: "edits without commits lose
+history"):**
+- **Adopts default to the CORPUS, not the playbook.** A adopted FE lands
+  as a corpus atom (MEMORY.md entry with receipts) — the append-only,
+  numbered, post-mortem-proven home for process learning. Playbook text
+  is NOT the default destination for mid-arc learning.
+- **PLAYBOOK4.md is never edited mid-stage.** Playbook amendments from
+  FE adopts batch at STAGE EXITS only (R2/stage record), as ONE commit
+  per exit with a draft-bump changelog naming the FE numbers. Exception
+  (narrow): a friction that is actively harmful — it invalidated a gate
+  or forced a redo — may be fixed immediately, still as an atomic
+  commit citing the FE.
+- **No uncommitted edits, ever.** Any agent that edits PLAYBOOK4.md (or
+  any governing file) MUST commit (+push) in the same action; a session
+  that dies holding uncommitted governing-file edits has failed the
+  discipline (HANDOFF.md cannot see what git does not hold). Working-
+  tree-only changes to governing files are lost history.
 
 ## §14 Handoff (R3) (carried — controller ruling: keep it)
 
@@ -741,18 +764,20 @@ stays. Corrections are read as part of the section.
 
 ---
 
-— v2.0.0-draft.4 2026-11-28 (draft.4: later-exit doubt → skill-reviewer
-seats mandatory, capped clarification continuations "let teachers do their
-work" — controller; draft.3 2026-11-28 from the agentic Sonnet plan-review;
-draft.2 from the controller's human review of draft.1 — subject-scoped
-guides, merged
-guide+selection stage with applicability loop-back, exit-candidate-only
-three-seat review with three-call cap; draft.3 from the agentic Sonnet
-plan-review — occlusion-pass artifact + acceptance test, stage-I
-construction-floor gate, one-artifact exit candidate, loop-back cap 2,
-rejection-class-(b) circularity guard, two extra recall triggers, bench
-rows, per-stage handoff test — plus the controller's seat-softening:
-observed profiles, role-blind consumption). Written by the fox3 stage-IV
-driver lineage (GLM 5.3 Flash lane), distilled from the fox3 arc (15
-batches, 4 stages, 52 corpus entries, one five-way reviewer A/B) and
-the fox4 planning thread with the controller. Torch awaits fox4's boot.
+— v2.0.0-draft.6 2026-11-28. Lineage: draft.1 (fox3 stage-IV driver
+lineage, GLM 5.3 Flash lane — distilled from the fox3 arc: 15 batches,
+4 stages, 52 corpus entries, one five-way reviewer A/B, and the fox4
+planning thread with the controller); draft.2 from the controller's
+human review — subject-scoped guides, merged guide+selection stage with
+applicability loop-back, exit-candidate-only three-seat review with
+three-call cap; draft.3 from the agentic Sonnet plan-review —
+occlusion-pass artifact + acceptance test, stage-I construction-floor
+gate, one-artifact exit candidate, loop-back cap 2, rejection-class-(b)
+circularity guard, two extra recall triggers, bench rows, per-stage
+handoff test — plus the controller's seat-softening (observed profiles,
+role-blind consumption); draft.4 (controller) — later-exit doubt →
+skill-reviewer seats mandatory, capped clarification continuations ("let
+teachers do their work"); draft.5 (controller) — PROCESS-FEEDBACK.md
+live improvement channel; draft.6 (controller) — FE adoption commit
+discipline (corpus-first, playbook amendments only at stage exits,
+atomic commits). Torch awaits fox4's boot.

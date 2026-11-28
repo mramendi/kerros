@@ -19,8 +19,9 @@ arc, not only after it (controller directive, 2026-11-28).
    cannot reach this file (permission-scoped); their process friction is
    TRANSCRIBED by the driver with attribution (§7/§8).
 4. **Entries are input, not rulings.** Dispositions happen at R2 (adopt →
-   PLAYBOOK4 amendment / reject with reason / defer to controller), in the
-   R2 record — not by editing this file.
+   a corpus atom, or a playbook amendment at a stage exit per the
+   commit-discipline rules in §13 / reject with reason / defer to
+   controller), in the R2 record — not by editing this file.
 5. A good entry is concrete: what happened, where in the pipeline, what it
    cost, and (if you have one) what would have prevented it.
 
