@@ -1,7 +1,11 @@
-# FOX4 PLAYBOOK — v2.0.0-draft.3 (2026-11-28)
+# FOX4 PLAYBOOK — v2.0.0-draft.4 (2026-11-28)
 
-> **draft.3 changelog (agentic review — claude-sonnet-5.5 via
-> council-challenger contract, store-verified; + controller seat-softening):**
+> **draft.4 changelog (controller, 2026-11-28):** later-exit seats
+> strengthened — ANY doubt or fix-uncertainty calls the skill reviewers,
+> not just standing doubts; clarification CONTINUATIONS added (≤2 per main
+> seat call, counted inside the three-round cap) so teachers can teach.
+> draft.3 changelog (agentic review — claude-sonnet-5.5 via
+> council-challenger contract, store-verified; + controller seat-softening):
 > Sonnet's full GAP/DISAGREE/BENCH review preserved byte-exact at
 > `/srv/ssd/tmp/opencode/fox3-ab/plan-review-PLAYBOOK4-sonnet.md`.
 > ADOPTED (11): §6bis now requires a depth-order OVERLAY drawn on the
@@ -267,7 +271,21 @@ never blindly assuming a fix landed. **Cap: three calls of the review
 round per exit. If no "good enough" is reached after the third, STOP
 and wait for the controller** (do not iterate past the cap, do not
 self-certify). At later exits (II/III/IV) the standard free-lane pair
-suffices; any seat may be added on doubt.
+suffices — **but doubt is a trigger, not a judgment call (draft.4):
+if the driver has ANY doubt about a finding, or is UNSURE HOW TO FIX
+an accepted one, the skill-reviewer seats are called** (the relevant
+seat, or all three if the doubt is structural). A cheap seat call is
+always cheaper than a guessed fix committed to paint.
+
+**Clarification continuations (draft.4 — "let teachers do their work"):
+a review call is not one-shot.** When a seat's finding leaves the driver
+unsure just how to fix it, the driver CONTINUES that seat's session
+(`sessionID` as an emitted argument — never prose intent) and asks the
+follow-up: "how would you fix this, given [the committed constraint]?"
+The teacher explains; the driver applies with judgment. **Budget: at
+most 2 continuations per main seat call** (each counts toward the
+exit's total seat budget, which the three-round cap bounds) — enough
+for the teaching to land, not enough to drift into co-painting.
 
 ## §5 Stage-0 reference selection (carried, tightened)
 
@@ -470,7 +488,11 @@ never Haiku, never a single seat (all three or none). Per exit: call
 the three seats → consume per the protocol below → APPLY accepted
 suggestions → **consider re-calling the seats on the revised state**
 (call again whenever the applied changes were large enough that "fixed"
-is unproven — never blindly assume a fix landed). **Cap: three calls of
+is unproven — never blindly assume a fix landed). **Clarification
+continuations (draft.4):** when unsure HOW to fix an accepted finding,
+continue that seat's session and ask — **at most 2 continuations per
+main seat call**, counted inside the three-round cap (§4). **Cap: three
+calls of
 the review round per exit. After the third without "good enough":
 STOP and wait for the controller** — no fourth call, no
 self-certification, the exit stays open. **The stop is a recorded state
