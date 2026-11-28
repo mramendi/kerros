@@ -1,4 +1,10 @@
-# FOX4 PLAYBOOK — v2.0.0-draft.6 (2026-11-28)
+# FOX4 PLAYBOOK — v2.0.0-draft.7 (2026-11-28)
+
+> **draft.7 changelog (controller, 2026-11-28):** thread step-log —
+> `THREAD-LOG.md` (project root, append-only, one TL-NNN entry per thread
+> tenure; write duty at stage exits + planned thread ends; backfill rule
+> for threads that died suddenly; fox3's ten threads backfilled). The arc
+> gets an overview layer readable without a post-mortem.
 
 > **draft.6 changelog (controller, 2026-11-28):** FE adoption commit
 > discipline — corpus-first, playbook amendments only at stage exits, atomic
@@ -711,6 +717,16 @@ history"):**
 
 ## §14 Handoff (R3) (carried — controller ruling: keep it)
 
+**Thread step-log (NEW, controller 2026-11-28):** `THREAD-LOG.md` at the
+project root is the arc's OVERVIEW layer — one terse TL-NNN entry per
+thread tenure (steps, artifacts, deep-record pointer). Write duty: at
+every stage exit (before the exit commit) and at any planned thread end.
+A thread that dies suddenly gets backfilled at the resuming thread's
+boot (from session store + records, never memory) and the entry notes
+the death. Subagent fleets need no entries — the driver's entry lists
+dispatches with session IDs. HANDOFF.md points at THREAD-LOG.md as the
+first thing a fresh session reads after §0.
+
 The stage handoff is retained exactly; it is what carried fox3 through
 four driver deaths. **Repo-file-only guarantee (NEW — hooks the
 controller's UI-independence thread):** before ANY handoff, everything
@@ -780,4 +796,6 @@ skill-reviewer seats mandatory, capped clarification continuations ("let
 teachers do their work"); draft.5 (controller) — PROCESS-FEEDBACK.md
 live improvement channel; draft.6 (controller) — FE adoption commit
 discipline (corpus-first, playbook amendments only at stage exits,
-atomic commits). Torch awaits fox4's boot.
+atomic commits); draft.7 (controller) — THREAD-LOG.md overview layer
+(one TL entry per thread tenure; fox3's ten threads backfilled).
+Torch awaits fox4's boot.
