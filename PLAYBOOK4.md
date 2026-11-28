@@ -1,5 +1,10 @@
-# FOX4 PLAYBOOK — v2.0.0-draft.4 (2026-11-28)
+# FOX4 PLAYBOOK — v2.0.0-draft.5 (2026-11-28)
 
+> **draft.5 changelog (controller, 2026-11-28):** live process-improvement
+> channel added — `PROCESS-FEEDBACK.md` (project root, append-only, no
+> boot-read mandate); R2 MUST disposition every entry (§13); driver
+> transcribes seat/worker process friction (§7, §8). Improvement
+> pipelines run during the arc, not only at post-mortems.
 > **draft.4 changelog (controller, 2026-11-28):** later-exit seats
 > strengthened — ANY doubt or fix-uncertainty calls the skill reviewers,
 > not just standing doubts; clarification CONTINUATIONS added (≤2 per main
@@ -536,6 +541,12 @@ never silent.
 - **Teach-the-pipeline output section (in every seat brief):** for each
   defect, state the violated rule in one corpus-ready sentence. Reviews
   become lessons (§3).
+- **Process-complaint transcription:** seats are permission-scoped away
+  from the arc repo — so when a seat's answer or behavior shows process
+  friction (a limit that blocked a correct check, a brief ambiguity, a
+  missing material), the DRIVER transcribes it to `PROCESS-FEEDBACK.md`
+  as a `seat <name> (transcribed)` entry with the session ID. Same duty
+  as receipts: attributed, concrete, when noticed.
 - Carried merge rules: frame declaration + re-expression (MEM-040);
   reviewer-vs-reviewer reference contradictions → the measured sheet
   arbitrates (MEM-041); value-language claims → region-mean probes
@@ -564,6 +575,15 @@ MEM-049 measurable zero-guards, stop-and-ask-as-win) and MEM-038
 not authority — before acting on any worker verdict (pass/fail, metric
 readings), re-read the ruling of record; stale-metric reports cost fox3
 a stood-down redo. Driver-side rule; costs nothing.
+
+**Worker process complaints (controller directive 2026-11-28):** workers
+are permission-scoped away from the arc repo — so a worker's
+STATUS/QUESTIONS/ASSUMPTIONS report or stop-and-ask may carry process
+friction (an impossible constraint, a spec defect, a tooling trap). The
+DRIVER transcribes any such friction to `PROCESS-FEEDBACK.md` as a
+`worker (transcribed)` entry citing the worker session — a stop-and-ask
+that reveals a bad brief is a spec-defect receipt (MEM-049) AND a
+process row; both get recorded.
 
 ## §9 Fork farm (carried in full)
 
@@ -655,6 +675,16 @@ corrections (§15 format), metrics (§12), memory journal + STATE pointer
 (§0bis contract), and the stage record (STAGE<N>.md — fox3's format:
 phases, gates, merge dispositions, metrics, handoff notes). Commit the
 arc repo. Local-only unless the controller has opened the remote.
+
+**PROCESS-FEEDBACK.md disposition (NEW — controller directive
+2026-11-28):** the R2 commit MUST read `PROCESS-FEEDBACK.md` (project
+root) and disposition EVERY entry made since the last R2: **adopt** (→
+a PLAYBOOK4/corpus amendment, cited in the R2 record), **reject** (→
+reason recorded in the R2 record), or **defer to controller** (→ listed
+in the stage record's open questions). The file itself is never edited —
+dispositions live in the R2 record, referenced by FE number. This is the
+loop that makes live complaints become process changes *during* the arc,
+not only at post-mortems; entries with no disposition are an R2 failure.
 
 ## §14 Handoff (R3) (carried — controller ruling: keep it)
 
