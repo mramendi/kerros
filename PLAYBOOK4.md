@@ -1,4 +1,14 @@
-# FOX4 PLAYBOOK — v2.0.0-draft.1 (2026-11-28)
+# FOX4 PLAYBOOK — v2.0.0-draft.2 (2026-11-28)
+
+> **draft.2 changelog (controller human review of draft.1, 2026-11-28):**
+> (1) guide scope pinned SUBJECT-SPECIFIC (fox → canid → small-quadruped),
+> general art only as justified fallback (§5bis); (2) stages −0.5 and 0
+> MERGED into one iterative stage — the reference choice now carries a
+> guide-applicability check and can loop back for more guide rows via a
+> CONTINUABLE retriever subagent (§4, §5, §5bis); (3) skill-reviewer runs
+> restricted to stage-exit candidates, ALL THREE seats (never Haiku,
+> never a single seat), with apply→re-call iteration capped at three and
+> a stop-and-wait for the controller (§7).
 
 > **DRAFT for controller review — nothing here binds until fox4 boots.**
 > Written by the fox3 driver lineage after the fox3 arc closed (15 batches,
@@ -9,8 +19,10 @@
 > a fox3 receipt:
 > 1. **Stage −0.5 guide acquisition** (§5bis): fox3's disease was a missing
 >    anatomy baseline — "a child with good brush control but no anatomy
->    baseline" (controller epigraph). Guides enter as a measured, cited,
->    revocable claim table — never a canonized PDF.
+>    baseline" (controller epigraph). SUBJECT-SPECIFIC guides (fox/canid)
+>    enter as a measured, cited, revocable claim table — never a canonized
+>    PDF — acquired iteratively alongside reference choice (one merged
+>    stage, §4).
 > 2. **Review-protocol inversion** (§7): fox3 rejected 44/45 reviewer
 >    findings, several against the project's own self-authored receipts
 >    (circular authority). Fox4 inverts the default: consume, not deliver;
@@ -193,9 +205,8 @@ its artifacts are repo files first (§14) so it never depends on a UI.
 
 | Stage | Contains | Entry | Exit |
 |---|---|---|---|
-| **−0.5 guides** | guide acquisition & comparison → measured sheet + construction procedure (§5bis) | controller brief | claim-table dossier committed; sheet measured on THIS reference; R1 seats review the sheet |
-| **0 select** | reference choice + feasibility + occlusion pass (§6bis) + cartoon design notes | −0.5 exit | photo chosen, feasibility + occlusion logged, **R1 reviews the reference choice blind** |
-| **I draw** | geometry authorship + landmark check + underdrawing fork farm | stage 0 exit | farm verdict; underdrawing whole-canvas PASS + **anatomy-trained seat review (§7) — fox3's failed gate** |
+| **−0.5 + 0 select & guides (MERGED — controller draft.2 ruling)** | subject-specific guide acquisition (§5bis, iterative via continuable retriever) + reference choice + **guide-applicability check on the candidate reference** + feasibility + occlusion pass (§6bis) + cartoon design notes | controller brief | claim-table dossier covers the chosen reference's needs (or documented gap + controller note); sheet measured on THIS reference; occlusion logged; **R1 = all three skill-reviewer seats on the exit candidate (§7)** |
+| **I draw** | geometry authorship + landmark check + underdrawing fork farm | merged −0.5/0 exit | farm verdict; underdrawing whole-canvas PASS + **all-three-seat anatomy review (§7) — fox3's failed gate** |
 | **II block** | washes as MULTIPLY-route glazes (log order is paint order; MEM-036); reserved = zoned, still value-filled (MEM-037) | stage I exit | whole-canvas vs reference coherent; R1 |
 | **III detail** | fur/texture per taste, face, sock/edge resolution | stage II exit | features read at glance distance; R1 |
 | **IV finish** | light, polish, final gate | stage III exit | final R1 + arc record + learning commit |
@@ -205,11 +216,18 @@ exit, mid-stage triggers (any global-read batch; any gate/worker/probe
 disagreement), controller request. R2 learning commit at every exit. R3
 handoff after R1+R2 (§14).
 
-**NEW — review seats at exit:** at stage-0 and stage-I exits the R1 pair
-is one free-lane reviewer (diversity lineage) PLUS one skill-reviewer
-seat (§7) — fox3 proved the free-lane pair alone certifies against its
-own vocabulary. At later exits the standard pair suffices; any seat may
-be added on doubt.
+**NEW — review seats at exit (controller draft.2 ruling):** skill-reviewer
+runs happen at STAGE-EXIT CANDIDATES ONLY (few runs, not ambient) — and
+at a stage-0/I exit candidate the R1 round is **ALL THREE seats**
+(sonnet + kimi + sol; never Haiku in the review round, never a single
+seat). The driver then APPLIES the accepted suggestions and **considers
+re-calling the seats**: if the applied changes were large enough that
+"fixed" is unproven, the seats are called again on the revised state —
+never blindly assuming a fix landed. **Cap: three calls of the review
+round per exit. If no "good enough" is reached after the third, STOP
+and wait for the controller** (do not iterate past the cap, do not
+self-certify). At later exits (II/III/IV) the standard free-lane pair
+suffices; any seat may be added on doubt.
 
 ## §5 Stage-0 reference selection (carried, tightened)
 
@@ -221,25 +239,68 @@ landmarks provisional until the overlay check; rejected references'
 packs archived as decision memory; R1 blind difficulty-listing on the
 choice, convergent misses = pick again.
 
-**Added criterion (fox3 receipt — the tail-between-legs):**
+**Added criteria (fox3 receipts):**
 - [ ] **penalize interleaved occlusion** (parts threading between/behind
   other parts) UNLESS depth-ordering is explicitly planned — the chosen
   fox3 reference carried a three-layer depth sandwich (near leg → tail →
   far leg) that stage 0 graded on outline visibility and never on depth
   topology; the improvisation became untouchable committed structure.
+- [ ] **guide-applicability check (draft.2 — controller ruling):** for
+  each candidate reference, evaluate whether the acquired guide knowledge
+  (§5bis claim table) APPLIES to it — pose showing the structures the
+  guides describe, occlusion complexity within what the construction
+  procedure covers. **Prefer a reference the knowledge can be used for,
+  if at all possible.** A reference that defeats the guides (fox3's tail
+  sandwich is the live example) is a mismatch to be caught HERE, not a
+  challenge to be heroically painted.
 
-## §5bis Stage −0.5 — guide acquisition & comparison (NEW)
+**The loop-back (draft.2 — merged-stage mechanism):** when no candidate
+reference passes feasibility + applicability with the current claim
+table, do NOT settle — loop back and acquire more guide rows targeted
+at the gap ("canid seated-pose construction", "canid occlusion ordering
+for tails between hocks"), via the **continuable retriever subagent**
+(§5bis) — then re-run selection. Guide acquisition and reference
+selection iterate TOGETHER until both pass; that is the merged stage's
+whole point. Only then does stage 0 commit.
+
+## §5bis Guide acquisition & comparison (NEW — runs inside the merged
+## select stage, §4)
 
 **Method (controller ruling, 2026-11-28): search for guides and compare
 candidates, as a human amateur would — never divine one guide and
 canonize it.** The durable artifact is a **claim table**, ~3–5 KB per
 twenty sources; sources are never the context interface.
 
-1. **Broad search → candidate registry.** Every entry: type, URL,
-   license/access, one-line claim summary. Diversity floor: ≥1 codified-
-   anatomy source, ≥1 public-domain plate source, ≥2 independent web
-   tutorials. Registry flags `mirror-unsuitable` for pirate copies —
-   never fetched.
+**Subject scope (draft.2 — controller ruling): guides are SUBJECT-
+SPECIFIC — for fox4, fox or at least canid anatomy/construction guides
+(veteriankey-grade canine anatomy, fox-specific tutorials, canid
+skeleton plates). General art guides are admissible ONLY as fallback
+when a needed claim cannot be sourced subject-specifically, and every
+general-guide row must record WHY the subject-specific search failed —
+the justification is a dossier row, not a vibe.** (Draft.1's registry
+floor admitted "codified-anatomy source" unqualified — a general-artist
+Goldfinger row would have satisfied it while teaching nothing fox-
+specific; controller caught this in human review.)
+
+**The continuable retriever (draft.2):** guide retrieval runs on a
+**subagent kept alive across the merged stage's iterations** —
+dispatched with the source-coverage checklist, it searches, extracts
+claims into the table, and STAYS CONTINUABLE (sessionID returned in
+every report; follow-ups continue the SAME session so its accumulated
+search context — registry state, dead ends, license findings — is
+reused instead of re-paid). It is dropped when the merged stage
+commits. This is the controller's "context holder" idea, scoped to
+exactly one job. Its context is the SEARCH context, not the claim
+table — the table stays the durable artifact in the repo.
+
+1. **Broad search → candidate registry (subject-specific first).** Every
+   entry: type, URL, license/access, one-line claim summary. Diversity
+   floor: **≥2 subject-specific sources (fox or canid — anatomy or
+   construction)**, ≥1 public-domain plate source (canid skeleton:
+   Ellenberger dog plates as the closest PD proxy), ≥2 independent web
+   tutorials **of the subject**; general-art sources only with a recorded
+   per-row justification (see scope above). Registry flags
+   `mirror-unsuitable` for pirate copies — never fetched.
 2. **Claim extraction.** Each candidate's TESTABLE claims as ratio or
    procedure statements — numbers and construction orders, never vibes
    ("cute ears" is not a claim).
@@ -272,11 +333,15 @@ twenty sources; sources are never the context interface.
    are image-first (OCR extracts ~none); anything making the read-fully
    rule unenforceable eventually gets silently violated. Websites fit;
    plates-as-one-shot-measurements bridge to anatomy authority.
-6. **R1 on the sheet** before stage 0: one skill-reviewer seat checks the
-   sheet against its own anatomy knowledge (search-when-unsure is in the
-   seat's prompt); disagreements become dossier rows with the seat's
-   receipt — evidence against the sheet, triggering step 4's re-open —
-   NOT auto-rejections.
+6. **R1 on the sheet, all three seats (draft.2):** before stage-0
+   commitment, the claim table + measured sheet go to ALL THREE
+   skill-reviewer seats (§7 — sonnet, kimi, sol), each checking against
+   its own anatomy knowledge (search-when-unsure is in the seat prompt).
+   Two-seat convergence on a defect = the sheet changes or the loop-back
+   fires (never rejected); single-seat findings get checked against the
+   reference photo. Disagreements become dossier rows with the seat's
+   receipt — evidence, NOT auto-rejections. The sheet review counts as
+   the first of the exit's three allowed seat calls.
 
 ## §6bis Stage-0 occlusion / depth-ordering pass (NEW)
 
@@ -307,6 +372,17 @@ clone name — label crossing is structurally impossible (round-1's swap
 receipt). For multi-seat rounds, dispatch SEQUENTIALLY; **verify the
 producing model from the session store regardless** (dispatch labels are
 cosmetic; fox3's parallel round crossed two of three).
+
+**Run cadence (draft.2 — controller ruling, binding):** skill-reviewer
+runs happen at STAGE-EXIT CANDIDATES ONLY — few runs, never ambient,
+never Haiku, never a single seat (all three or none). Per exit: call
+the three seats → consume per the protocol below → APPLY accepted
+suggestions → **consider re-calling the seats on the revised state**
+(call again whenever the applied changes were large enough that "fixed"
+is unproven — never blindly assume a fix landed). **Cap: three calls of
+the review round per exit. After the third without "good enough":
+STOP and wait for the controller** — no fourth call, no
+self-certification, the exit stays open.
 
 **Protocol (inverted from v1.5.0 §7 — controller ruling):**
 
@@ -470,11 +546,14 @@ distillates.
 - **Controller rulings (standing, updated):** taste target §2 (ratified
   per arc); photo reference required and easy; playbook agent-owned,
   controller-observed; **review protocol per §7 (consume-not-deliver,
-  convergence-never-rejected, vocabulary-gap escalation)**; **guide
-  acquisition per §5bis (search-and-compare, claim table, no canonized
-  PDFs)**; **memory access per §0bis (recall is a duty)**; **handoff
-  retained, repo-file-only**; skill-reviewer seats per §7 table; Opus
-  out; Haiku unseated ambient.
+  convergence-never-rejected, vocabulary-gap escalation; runs at exit
+  candidates only, all three seats, three-call cap then stop-and-wait)**;
+  **guide acquisition per §5bis (SUBJECT-SPECIFIC scope, search-and-
+  compare, claim table, no canonized PDFs; continuable retriever)**;
+  **merged guide+selection stage with guide-applicability check and
+  loop-back (§4/§5, draft.2)**; **memory access per §0bis (recall is a
+  duty)**; **handoff retained, repo-file-only**; skill-reviewer seats
+  per §7 table; Opus out; Haiku unseated ambient.
 - **Yours to decide:** variant grammars, worker dispatching, batch
   sequencing, geometry, gate timing beyond mandates, guide-candidate
   search strategy within the §5bis budget.
@@ -495,7 +574,10 @@ stays. Corrections are read as part of the section.
 
 ---
 
-— v2.0.0-draft.1 written 2026-11-28 by the fox3 stage-IV driver lineage
-(GLM 5.3 Flash lane), distilled from the fox3 arc (15 batches, 4 stages,
-52 corpus entries, one five-way reviewer A/B) and the fox4 planning
-thread with the controller. Torch awaits fox4's boot.
+— v2.0.0-draft.2 2026-11-28 (draft.1 same day; draft.2 from the
+controller's human review of draft.1 — subject-scoped guides, merged
+guide+selection stage with applicability loop-back, exit-candidate-only
+three-seat review with three-call cap). Written by the fox3 stage-IV
+driver lineage (GLM 5.3 Flash lane), distilled from the fox3 arc (15
+batches, 4 stages, 52 corpus entries, one five-way reviewer A/B) and
+the fox4 planning thread with the controller. Torch awaits fox4's boot.
