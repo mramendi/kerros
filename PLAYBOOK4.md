@@ -1,4 +1,28 @@
-# FOX4 PLAYBOOK — v2.0.0-draft.2 (2026-11-28)
+# FOX4 PLAYBOOK — v2.0.0-draft.3 (2026-11-28)
+
+> **draft.3 changelog (agentic review — claude-sonnet-5.5 via
+> council-challenger contract, store-verified; + controller seat-softening):**
+> Sonnet's full GAP/DISAGREE/BENCH review preserved byte-exact at
+> `/srv/ssd/tmp/opencode/fox3-ab/plan-review-PLAYBOOK4-sonnet.md`.
+> ADOPTED (11): §6bis now requires a depth-order OVERLAY drawn on the
+> reference + per-junction construct/simplify table (auditable artifact,
+> not narrative); stage-I exit gates the §2 construction floor item-by-item
+> BEFORE the seat review; "exit candidate" defined as ONE bundle (reference
+> + sheet + occlusion table) in a single R1 call; loop-back capped at 2 with
+> runner-up-reference fallback; rejected references archived like candidates;
+> recall triggers extended (before worker briefs; before relitigation calls);
+> rejection class (b) requires the overlay unchanged-since-finding +
+> independently re-verified (else escalate); bench rows 9–11 (occlusion
+> receipts, review-calls/exit, loop-back count); stop-and-wait becomes a
+> recorded HANDOFF.md state re-presented to the controller; handoff
+> throwaway-boot test per STAGE EXIT (fox3: two deaths inside stage IV);
+> §1 baseline scores marked fox3-internal, not like-for-like.
+> DISAGREED (2, with receipts): seat-role table KEPT but softened —
+> "Observed profile (one A/B — descriptive, NOT a filter)", consumption is
+> role-blind, roles are dispatch hints never vote weights (controller:
+> "less strict, so the agent can learn things that don't meet the exact
+> specialization"); Haiku exclusion kept as controller ruling, not protocol
+> inference.
 
 > **draft.2 changelog (controller human review of draft.1, 2026-11-28):**
 > (1) guide scope pinned SUBJECT-SPECIFIC (fox → canid → small-quadruped),
@@ -109,9 +133,20 @@ code — an ephemeral question-driven recall subagent.**
     this class of moment);
   - **before any rejection of a reviewer finding** (§7 — has this class
     been seen, ruled, or refuted before?);
+  - **before dispatching any worker brief** (the brief-discipline traps
+    MEM-045/047/049 are exactly what memory holds — draft.3 trigger);
+  - **before any "do NOT relitigate" call on a deferred item** (the
+    mechanism that produced fox3's 44/45 rejections — draft.3 trigger);
   - before any stage-0 commitment that will become "committed structure";
   - at any stage exit, on "what did the previous arc say about the next
-    stage's traps?"
+    stage's traps?".
+
+  **NO HIT is a finding, not a pass (draft.3):** a trigger that returns
+  NO HIT is logged as such in the stage record and counted in the recall
+  metrics (§12) — a rising NO-HIT rate means memory has a coverage gap,
+  which is itself a finding. The first boot's reference-selection recall
+  is EXPECTED to be thin until fox4 writes its own facts (§5bis's claim
+  table becomes their memory home).
 - **Write-side contract (carried, now a law):** journal append + STATE
   pointer are ATOMIC — an unpointed write is a lost write. Pre-write
   dedupe probe (grep before writing — fox3's "one pair, two text states"
@@ -133,6 +168,11 @@ METRICS.md`): final gate passed with one real defect found only by fresh
 eyes; reviewer A/B (stage-I materials) shows the residual faults are
 CONSTRUCTION-level, concentrated where fox3 had no anatomy baseline;
 prediction scoring 2 materialized / 1 partial / 3 none; hit-rate 6/8.
+**Baseline honesty (draft.3):** those two scores are fox3-INTERNAL
+(stage-IV scoring against fox3's own review pair) — context, not
+like-for-like targets; fox4's recall and rejection metrics run against
+THREE outside seats, and the like-for-like instrument is bench row 8
+(§12): re-score fox3's stage-I drawing under fox4's seats and sheet.
 
 Success = (a) subject reads correctly **to an anatomy-trained outside
 eye** at stage-I exit (new, §7 — the gate fox3's pixels contradicted),
@@ -206,7 +246,7 @@ its artifacts are repo files first (§14) so it never depends on a UI.
 | Stage | Contains | Entry | Exit |
 |---|---|---|---|
 | **−0.5 + 0 select & guides (MERGED — controller draft.2 ruling)** | subject-specific guide acquisition (§5bis, iterative via continuable retriever) + reference choice + **guide-applicability check on the candidate reference** + feasibility + occlusion pass (§6bis) + cartoon design notes | controller brief | claim-table dossier covers the chosen reference's needs (or documented gap + controller note); sheet measured on THIS reference; occlusion logged; **R1 = all three skill-reviewer seats on the exit candidate (§7)** |
-| **I draw** | geometry authorship + landmark check + underdrawing fork farm | merged −0.5/0 exit | farm verdict; underdrawing whole-canvas PASS + **all-three-seat anatomy review (§7) — fox3's failed gate** |
+| **I draw** | geometry authorship + landmark check + underdrawing fork farm | merged −0.5/0 exit | farm verdict; underdrawing whole-canvas PASS + **driver self-fails the §2 construction floor ITEM BY ITEM (pre-review checklist — review-as-detector arrives too late; draft.3)** + all-three-seat anatomy review (§7) — fox3's failed gate |
 | **II block** | washes as MULTIPLY-route glazes (log order is paint order; MEM-036); reserved = zoned, still value-filled (MEM-037) | stage I exit | whole-canvas vs reference coherent; R1 |
 | **III detail** | fur/texture per taste, face, sock/edge resolution | stage II exit | features read at glance distance; R1 |
 | **IV finish** | light, polish, final gate | stage III exit | final R1 + arc record + learning commit |
@@ -262,6 +302,20 @@ for tails between hocks"), via the **continuable retriever subagent**
 (§5bis) — then re-run selection. Guide acquisition and reference
 selection iterate TOGETHER until both pass; that is the merged stage's
 whole point. Only then does stage 0 commit.
+
+**Loop-back budget (draft.3 — sonnet plan-review):** the loop-back is
+capped at **2 iterations**. A third failure of feasibility +
+applicability means the reference SET is wrong, not the guide table —
+fall back to broadening the candidate set (new search round) and record
+the dead end in the dossier. Indefinite iteration is a stage-0 stall,
+not diligence.
+
+**Rejected-reference archival (draft.3 — closing the loop-back's gap):**
+a reference rejected AT THE APPLICABILITY CHECK gets the same treatment
+as a feasibility reject: its pack is archived as decision memory with
+the failing claim rows attached (which guide requirements it defeated).
+A rejected reference that defeats guides is evidence about the guide
+table's coverage — it feeds §5bis step 3.
 
 ## §5bis Guide acquisition & comparison (NEW — runs inside the merged
 ## select stage, §4)
@@ -343,6 +397,13 @@ table — the table stays the durable artifact in the repo.
    receipt — evidence, NOT auto-rejections. The sheet review counts as
    the first of the exit's three allowed seat calls.
 
+   **Exit candidate defined (draft.3 — sonnet plan-review, resolves the
+   circular entry/exit):** the exit candidate is ONE bundle — chosen
+   reference + measured sheet + occlusion table (§6bis) — reviewed in a
+   SINGLE R1 round on the bundle (that round is call 1 of 3). If the
+   round produces accepted fixes, they are applied and the round may be
+   re-called (calls 2–3) per §7's cadence; trivial fixes need no re-call.
+
 ## §6bis Stage-0 occlusion / depth-ordering pass (NEW)
 
 For EVERY body-part intersection in the chosen reference, enumerate the
@@ -356,16 +417,46 @@ receipt: the flag existed, the vocabulary didn't, the improvisation got
 canonized, and later reviewers' true signals died as "relitigating
 committed design").
 
+**Required outputs (draft.3 — the pass must be auditable, sonnet
+plan-review GAP):**
+1. **The occlusion table** — one row per body-part intersection:
+   intersection → depth order (top to bottom) → construct / simplify →
+   recorded deviation if simplified. This is a stage-0 exit artifact,
+   part of the exit candidate bundle (§4).
+2. **The depth-order overlay** — the depth orders DRAWN ON the reference
+   photo and VIEWED (same mechanism as §9's landmark overlays): arrows or
+   numbered layer tags at each junction. A narrative pass with no drawn
+   artifact is exactly fox3's "adjacency" trap in new clothes.
+3. **Stage-I acceptance test**: the stage-I exit gate includes ZERO
+   reviewer findings on depth-order or tail/leg junctions (bench row, §12);
+   all three seats flagged exactly that junction in fox3.
+4. **Detector placement**: the vocabulary check happens in THIS pass,
+   before any ink — not at R1. If any difficulty in the feasibility list
+   cannot be stated as a depth order or a construct/simplify decision, the
+   pass is not done.
+
 ## §7 Fresh-eyes review (REWRITTEN — the protocol inversion)
 
 **Seats (controller-settled 2026-11-28, after the five-way A/B):**
 
-| Seat | Agent (pinned clone) | Role | Cost/leg |
+| Seat | Agent (pinned clone) | Observed profile (one A/B — descriptive, NOT a filter) | Cost/leg |
 |---|---|---|---|
-| Teaching gate | `skill-reviewer-sonnet` | plain-language violated-rule + fix in construction order; the epistemic cure for self-taught vocabulary | ~$0.09 |
-| Research/audit | `skill-reviewer-kimi` | fetches real sources when unsure (store-verified); deepest notes audit; rebuild orders | ~$0.40 |
-| Measurement | `skill-reviewer-sol` | anchored normalized reads from pure vision; best exclusion instrument | ~$0.10 |
-| Ambient (unseated) | `claude-haiku-5.5` via base `skill-reviewer` | per-batch sanity at ~$0.003 — NEVER carries measurements | ~$0.003 |
+| sonnet | `skill-reviewer-sonnet` | taught in plain language: violated rule + fix in construction order | ~$0.09 |
+| kimi | `skill-reviewer-kimi` | researched when unsure (store-verified fetches); deepest notes audit | ~$0.40 |
+| sol | `skill-reviewer-sol` | densest anchored measurements; also delivered structural reads | ~$0.10 |
+| (haiku — unseated) | `claude-haiku-5.5` via base `skill-reviewer` | ambient sanity at ~$0.003; NEVER carries measurements | ~$0.003 |
+
+**Profiles are memories, not mandates (controller, 2026-11-28):** the
+profile column records what each seat DID in one A/B — it must never
+become a listening filter, an expectation, or a vote weight. Consume
+every seat's every claim on its merits (protocol below): a "measurement"
+seat may deliver the decisive construction finding; a "teaching" seat
+may measure; any seat may surprise. The profiles exist for DISPATCH
+planning (cost, behavior); review consumption is role-blind. If a seat
+repeatedly acts outside its profile, update the profile — that is the
+system learning, not noise. (This supersedes the plan-review's
+DISAGREE #12 disposition: not just "dispatch hints, never vote weights"
+— consumption itself is role-blind.)
 
 Opus is OUT (value test: 13× Kimi for no unique finding). Dispatch by
 clone name — label crossing is structurally impossible (round-1's swap
@@ -382,7 +473,11 @@ suggestions → **consider re-calling the seats on the revised state**
 is unproven — never blindly assume a fix landed). **Cap: three calls of
 the review round per exit. After the third without "good enough":
 STOP and wait for the controller** — no fourth call, no
-self-certification, the exit stays open.
+self-certification, the exit stays open. **The stop is a recorded state
+(draft.3):** it goes into `HANDOFF.md` (§14) as the arc's current
+pending-decision, and a resuming session must RE-PRESENT it to the
+controller before proceeding — a stall is visible and re-presented,
+never silent.
 
 **Protocol (inverted from v1.5.0 §7 — controller ruling):**
 
@@ -407,7 +502,14 @@ self-certification, the exit stays open.
     disguised rejection.
   - Rejection classes, exhaustive: (a) refuted by pixels (probe or crop,
     cited); (b) refuted by an overlay-measured sheet that itself traces
-    to the reference (frame-declared, MEM-040/041); (c) vocabulary-gap
+    to the reference (frame-declared, MEM-040/041) — **and the overlay
+    must be UNCHANGED since the finding and independently re-verified
+    (driver re-measures, or a second seat confirms) before it can
+    refute; a sheet that postdates or contradicts the finding's evidence
+    is grounds for ESCALATION, not rejection** (fox3's sheet was
+    driver-authored with eyeball landmarks and was corrected by the
+    reviewers — STAGE0.md:156-161; the circularity returns through the
+    sheet unless the overlay is re-verified — draft.3); (c) vocabulary-gap
     escalation. Anything else is misfiled.
 - **Teach-the-pipeline output section (in every seat brief):** for each
   defect, state the violated rule in one corpus-ready sentence. Reviews
@@ -509,11 +611,20 @@ Added from the fox3-exit / A/B sessions:
 logged; (2) redos (count + cause); (3) brief corrections; (4) stage-0
 prediction vs outcome (scored at IV); (5) proxy-temptation events;
 (6) stage-0 review hit-rate; **(7) NEW — rejection-rate per exit**
-(rejections/total under §7's classes, per seat and overall); (8) NEW —
+(rejections/total under §7's classes, per seat and overall; computed
+from the merge record, never self-reported); (8) NEW —
 **memory recall probes**: per mandatory-recall trigger, whether memory
 had a relevant fact and whether it changed the decision (the memory
 system's honesty instrument; informs the postgres/store evolution the
-controller is designing).
+controller is designing) — **NO-HITs counted separately; a rising
+NO-HIT rate is a finding, not a pass**; (9) NEW — **occlusion-pass
+receipts**: the §6bis depth table exists at stage-0 exit, and ZERO
+reviewer findings on depth-order or tail/leg junctions at stage-I exit
+(fox3 baseline: one depth sandwich, redone over four cycles); (10) NEW —
+**review calls per exit** (target 1–2 average; zero exits hitting the
+three-call cap); (11) NEW — **stage-0 loop-backs** (≤2 per merged
+select stage, and 100% of them must add claim-table rows — a loop-back
+that adds no rows was churn).
 
 ## §13 Learning commit (R2) (carried, tightened)
 
@@ -534,9 +645,13 @@ project root containing the boot file list + next-stage entry criteria +
 in-flight state. `handoff_session` remains the default trigger, but a
 fresh session booted from §0 with `HANDOFF.md` alone must be fully
 functional — no UI transcript, no scratch context, no session store
-required. Test this once per arc: boot a throwaway session from
-HANDOFF.md only and let it restate the state (cheap insurance, fox3's
-driver-death receipts justify it).
+required. Test this once per STAGE EXIT, not per arc (draft.3 — fox3
+had TWO driver deaths inside stage IV alone; per-arc testing would
+have caught neither): boot a throwaway session from HANDOFF.md only
+and let it restate the state (cheap insurance). HANDOFF.md's
+in-flight state section MUST list any open stop-and-wait state (§7)
+as the top entry — a resuming session re-presents it to the
+controller before proceeding.
 
 Carried rule: never let a stage boundary cross raw history — only
 distillates.
@@ -574,10 +689,15 @@ stays. Corrections are read as part of the section.
 
 ---
 
-— v2.0.0-draft.2 2026-11-28 (draft.1 same day; draft.2 from the
+— v2.0.0-draft.3 2026-11-28 (draft.1 same day; draft.2 from the
 controller's human review of draft.1 — subject-scoped guides, merged
 guide+selection stage with applicability loop-back, exit-candidate-only
-three-seat review with three-call cap). Written by the fox3 stage-IV
+three-seat review with three-call cap; draft.3 from the agentic Sonnet
+plan-review — occlusion-pass artifact + acceptance test, stage-I
+construction-floor gate, one-artifact exit candidate, loop-back cap 2,
+rejection-class-(b) circularity guard, two extra recall triggers, bench
+rows, per-stage handoff test — plus the controller's seat-softening:
+observed profiles, role-blind consumption). Written by the fox3 stage-IV
 driver lineage (GLM 5.3 Flash lane), distilled from the fox3 arc (15
 batches, 4 stages, 52 corpus entries, one five-way reviewer A/B) and
 the fox4 planning thread with the controller. Torch awaits fox4's boot.
