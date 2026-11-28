@@ -79,12 +79,17 @@ the read side was nearly dead: facts were recorded and never fetched at
 decision time. The mechanism is settled (controller, 2026-11-27): **zero
 code — an ephemeral question-driven recall subagent.**
 
-- **The recall agent**: any free-lane subagent (`general`) dispatched with
-  ONE question; it reads STATE.md + the memory index + the relevant notes
-  itself (fresh read every question — the file IS the index, mtime IS the
-  version); answers with claim lines + file:line receipts; then it is
-  dropped. It may RECORD a gap ("memory has nothing on X") — gaps are
-  findings.
+- **The recall agent**: the pinned `recall` subagent (seated in
+  `~/.config/opencode/opencode.json` 2026-11-28: free lane, READ-ONLY +
+  NO WEB — answers from memory only, else the recall metric lies; NO HIT
+  contract; receipts format) dispatched with ONE question; it reads
+  STATE.md + the memory index + the relevant notes itself (fresh read
+  every question — the file IS the index, mtime IS the version); answers
+  with claim lines + file:line receipts; then it is dropped. It may
+  RECORD a gap ("memory has nothing on X") — gaps are findings. (Before
+  the scaffold existed this ran on `general`; the pin exists because
+  discipline drifts and structure endures — the label-crossing,
+  prose-args, and second-uncoordinated-author receipts all say so.)
 - **Mandatory recall triggers** (log the question + top hits in the stage
   record, hit or miss):
   - boot: reference-selection + stage-0 design (§0 step 4);
